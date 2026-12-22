@@ -4,7 +4,7 @@
 |---|---|
 | 依据 | 用户要求（2026-12-22）：「在理解 openai 的算术张量几何的前提下，找到区别于传统方法、能够与 ATG 对接的方法」 |
 | 计划 | `Plan/Phase1.md` V0.2 第一周主交付（V0.2 待审核） |
-| 状态 | 项目方初稿，待审核。无 Lean |
+| 状态 | 第一周审核：通过（B+，有条件；`Audit/Week01_Review.md`）；已按审核意见修订（标「第一周审核后」）。无 Lean |
 | 外部内容 | 凡转述外部论文或外部 Lean 的数学内容，一律为「外部声称，本项目未复核」。本文只转述、不复制，不导入外部代码 |
 | 本项目内容 | §7 的小事实由 `scripts/atg_small_facts_check.py` 精确核对（检验，不是证明）；§8 是本项目的 L0 候选，未证明 |
 
@@ -101,11 +101,19 @@ P_\lambda(T)\le H(T),\qquad \sum_p\mathbb E_{\lambda,p}\bigl[H(T)-P_\lambda(T)\b
 - **直线上的三点 0、1、2**：在 {0,1} 上的 \(d\) 维标签与在 {1,2} 上的 \(d\) 维标签，各自的割积分为 \(\log_2d\)；它们在全部点上的直和，两个阈值区间的割秩都是 \(d+1\)，积分为 \(2\log_2(d+1)\)，大于求和律要求的 \(\log_2d+2\)（\(d>1\)）。
 - **小 Coppersmith–Winograd 张量 \(U\) 与 GHZ \(Y=D_{\{x,w,y\}}(d)\)**（单位正三角形）：每个非平凡割上秩都是 \(d\)；但 \(\mathcal P(U)\le\log_2(d-1)+\tfrac32\log_23\)，而 \(w(Y)=\tfrac32\log_2d\)（[ATG] 引言末段）。
 
-另有一类张量（有限阿贝尔群的子群「码」张量 \(T_C\)）上，割积分与谱值一致（[ATG] :: `app:code`）。GHZ 是码张量；小 CW 不是。**传统方法只在码张量这类对象上与 ATG 对齐。**
+另有一类张量（有限阿贝尔群的子群「码」张量 \(T_C\)）上，割积分与谱值一致（[ATG] :: `app:code`）。GHZ 是码张量；小 CW 不是。**割积分只在码张量这类对象上与 ATG 对齐。**
 
 [EUC] 引言 “Why a spectral point is needed” 段的正方形例子说明，四点上把割秩取几何平均也不是谱点（直和得到 3，可加性要求 \(2\sqrt2\)）。
 
-**结论（L0，本项目判断）**：要与 ATG 对接，候选量必须**本身是谱点型的**（单调、乘法、直和可加），而不是割量的组合。这排除了本项目第一周的高度字典作为对接对象（它是两点情形），也排除了 ANTP-RH 的饱和斜率 \(\iota\)（ANTP-RH `Research/Definitions/Month10_SaturatedSlope.md` 定理 5.1、推论 5.2：不是谱点）。
+**适用范围（第一周审核后加）.** 上面两个反例只说明：**割秩、割积分及其组合**在这些例子里不满足求和律，也不能区分小 CW 与 GHZ。它们不否定全部经典张量不变量（例如 Strassen 支撑泛函本身就是经典的，且不经过割）。小 CW 与 GHZ 的价格差是外部论文的结论，本项目尚未独立重建，仍为「外部声称，本项目未复核」。
+
+**结论（L0，本项目判断）**：要与 ATG 对接，候选量必须**本身是谱点型的**（单调、乘法、直和可加），而不是割量的组合。
+
+**目标公理的地位（第一周审核后加）.** 下列三条是**本项目为对接外部 ATG 价格链设定的目标公理**：
+\[
+\Pi(T\otimes U)=\Pi(T)+\Pi(U),\qquad\Pi(T\oplus U)=\operatorname{soft}_{W(S)}(\Pi(T),\Pi(U)),\qquad T\le U\Rightarrow\Pi(T)\le\Pi(U).
+\]
+它们不是说所有 Strassen 谱点都满足同样带几何参数的直和公式。普通半环谱点 \(\varphi\) 的直和性质是 \(\varphi(T\oplus U)=\varphi(T)+\varphi(U)\)；外部 ATG 的 \(\operatorname{soft}\) 参数来自点集的几何宽度，二者不能混为一谈。另外，「谱点存在」与「给出显式可计算的谱点」是两个问题；本项目需要的是后者，最好带 \(p\)-进局部信息。这排除了本项目第一周的高度字典作为对接对象（它是两点情形），也排除了 ANTP-RH 的饱和斜率 \(\iota\)（ANTP-RH `Research/Definitions/Month10_SaturatedSlope.md` 定理 5.1、推论 5.2：不是谱点）。
 
 ## 7. 本项目核对过的小事实
 
@@ -116,9 +124,9 @@ P_\lambda(T)\le H(T),\qquad \sum_p\mathbb E_{\lambda,p}\bigl[H(T)-P_\lambda(T)\b
 | (a) | 直线三点例：两个割秩都是 \(d+1\)，且 \(2\log_2(d+1)>\log_2d+2\) | \(d=2,\dots,6\) | 通过 |
 | (b) | 三点上权重 \(\theta_k=(s-d_{ij})/s\)（\(s\) 为半周长，\(d_{ij}\) 为对边）非负、和为 1，且 \(s(\theta_i+\theta_j)=d_{ij}\) 对三条边都成立 | 5 个三角形（含等边、3-4-5、退化边比） | 通过 |
 | (c) | 两点值 \(\varphi_c(M)=\sum_jc^{e_j}\)（\(e_j\) 为 \(p\) 处 Smith 指数，\(c=p^{-t}\)）在整映射下单调、Kronecker 积下乘法、直和下可加 | 300 个随机矩阵 | 通过 |
-| (d) | Gibbs 恒等式：\(\max_\pi[H(\pi)-\lambda\ln p\,\mathbb E_\pi v]=\ln\sum_jp^{-\lambda v_j}\)，在 Gibbs 分布处取到，网格最大值不超过它 | 50 例 | 通过 |
+| (d) | **单变量 Gibbs 变分恒等式的辅助检查**：\(\max_\pi[H(\pi)-\lambda\ln p\,\mathbb E_\pi v]=\ln\sum_jp^{-\lambda v_j}\)，在 Gibbs 分布处取到，网格最大值不超过它（浮点网格）。**这不是三点 p-进 Gibbs 支撑泛函的验证**：候选使用多条边缘熵的加权和，是另一个优化问题 | 50 例 | 通过 |
 
-(c) 检验的是外部的两点例子；(b) 说明三点上任一几何泛函对导线的取值可以用一组凸权重 \(\theta\) 与尺度 \(s\) 表示，这是 §8 定义的出发点。脚本是检验，不是证明。
+(c) 检验的是外部的两点例子；(b) 说明三点上任一几何泛函对导线的取值可以用一组凸权重 \(\theta\) 与尺度 \(s\) 表示，这是 §8 定义的出发点。脚本是检验，不是证明。本脚本没有计算任意 \(g\) 下的支撑变化、\(\min_g\) 的值，也没有检验 K0–K3 的任何一般命题；这些在第二周另做（`scripts/gibbs_support_check.py`）。
 
 ## 8. 本项目的候选：p-进 Gibbs 支撑泛函（L0，未证明）
 
@@ -136,11 +144,15 @@ P_\lambda(T)\le H(T),\qquad \sum_p\mathbb E_{\lambda,p}\bigl[H(T)-P_\lambda(T)\b
 
 设三点 \(x_1,x_2,x_3\) 的半周长 \(s>0\)，权重 \(\theta_k\) 如 §7(b)。对非零 \(T\in\mathbb Z_p^{n_1\times n_2\times n_3}\)、\(\lambda>0\)，令
 \[
-\Pi_{p,\lambda}(T)=\min_{g\in\prod_k\mathrm{GL}_{n_k}(\mathbb Z_p)}\ \max_{\pi\in\Delta(\operatorname{supp}gT)}\Bigl[s\sum_{k=1}^3\theta_kH(\pi_k)-\lambda\ln p\ \mathbb E_\pi\,v_p\bigl((gT)_{ijk}\bigr)\Bigr],
+\Pi_{p,\lambda}(T)=\inf_{g\in\prod_k\mathrm{GL}_{n_k}(\mathbb Z_p)}\ \max_{\pi\in\Delta(\operatorname{supp}gT)}\Bigl[s\sum_{k=1}^3\theta_kH(\pi_k)-\lambda\ln p\ \mathbb E_\pi\,v_p\bigl((gT)_{ijk}\bigr)\Bigr],
 \]
-其中 \(\pi_k\) 是 \(\pi\) 的第 \(k\) 个边缘分布，\(H\) 为 Shannon 熵（自然对数）。\(\lambda\to0\) 时形式上回到加权支撑泛函（几何一侧）；\(g\) 只取整可逆变换，使局部一侧依赖于 \(\mathbb Z_p\) 结构。
+其中 \(\pi_k\) 是 \(\pi\) 的第 \(k\) 个边缘分布，\(H\) 为 Shannon 熵（自然对数）。\(g\) 只取整可逆变换，使局部一侧依赖于 \(\mathbb Z_p\) 结构。
+
+**第一周审核后的修订.** 原稿写作 \(\min\)，未证明最小值存在，现改为 \(\inf\)。\(\Pi_{p,0}\) 由同一公式在 \(\lambda=0\) 处独立定义，不默认等于 \(\lambda\downarrow0\) 的极限。最小值的存在性与极限关系见 `Week02/LocalFunctional.md` 定理 1.3、1.4（待审核）。
 
 ### 8.3 已知的一致性（推导简单，待审核）
+
+**第一周审核裁定：K0 的状态是「恒等变换上界已得，最小值等号未证」。** 下列各条都只是 \(g=\mathrm{id}\) 给出的上界；第二周的进展见 `Week02/LocalFunctional.md` §2。
 
 - **标量**：\(\pi\) 为单点，值为 \(-\lambda\ln p\,v_p(c)=-\mathrm{val}(c)\)，与公理 (i) 一致。
 - **共享标签**：取 \(g=\mathrm{id}\)，支撑是对角线，内层最大值在均匀分布处取到，三条边缘熵均为 \(\ln q\)，\(\sum\theta_k=1\)，给出 \(\Pi\le s\ln q=W(S)\ln q\)。反向不等式要对**一切**整基变换 \(g\) 论证（复数域上对单位张量是经典事实，\(\mathbb Z_p\) 上待做）。
@@ -158,7 +170,9 @@ P_\lambda(T)\le H(T),\qquad \sum_p\mathbb E_{\lambda,p}\bigl[H(T)-P_\lambda(T)\b
 | K4 | 整张量上 \(\Pi_{p,\lambda}\le H\)（`Sample.upper` 的形状） | 赋值项在整张量上非正，故 \(\Pi_{p,\lambda}\le\Pi_{p,0}\)；还需 \(\Pi_{p,0}\) 与外部 \(H\) 的比较 |
 | K5 | 三角形上的乘积公式形状（`ProductFormulaAt` 的形状） | 完全未知 |
 | K6 | 区分小 CW 与 GHZ | 预期：\(\lambda\to0\) 时小 CW 的值约为 \(\ln(d-1)\) 加常数，GHZ 为 \(\tfrac32\ln d\)；未计算 |
-| K7 | 为何不落入 `ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod` | 见 §8.5 |
+| K7-a | 列出 `ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod` 的精确对象、假设和结论 | 见 §8.5 |
+| K7-b | 证明候选不属于其直接适用的对象类 | 见 §8.5 |
+| K7-c | 若将来试图从候选导出增长下界，重新检查能否映射回原障碍模型 | 保留为未来风险 |
 | K8 | 文献 | 任意域上的支撑型泛函已有 Alman–Li–Pratt 的边支撑泛函（[EUC] 引言提及）；带赋值项的版本是否已有，未检索（N5 待查） |
 
 ### 8.5 与熵模型障碍的关系（L0）
@@ -168,7 +182,7 @@ ANTP-RH 的障碍定理说的是：主模型上任意密度矩阵族的 gain 不
 1. 对象不同：这里的熵是张量**支撑上的经典分布**的边缘 Shannon 熵，不是密度矩阵的 von Neumann 熵，也不是外部 gain。
 2. 不主张增长下界：\(\Pi_{p,\lambda}\) 本来就被 \(s\ln\operatorname{rank}\) 型量控制，候选的用途是给出**显式局部泛函**，与外部定理 A3 的局部一侧对比，而不是从熵里得到随 \(n\#\) 增长的下界。
 
-因此障碍定理不直接适用；但若以后试图用 \(\Pi_{p,\lambda}\) 构造随素数增长的下界，必须重新面对它。这一段是判断，不是证明。
+**措辞（第一周审核后修订）.** 可以说：该障碍定理的现有假设并未直接涵盖本候选的定义（K7-a、K7-b 完成后，见 `Week02/LocalFunctional.md` §5）。**不可以说**：本候选已经绕开了该障碍——候选既未被证明具有独立的谱点性质，也未被证明能提供任何所需的算术增益。若以后试图用 \(\Pi_{p,\lambda}\) 构造随素数增长的下界，必须重新检查（K7-c）。这一段是判断，不是证明。
 
 ## 9. 本文不声称的事
 
