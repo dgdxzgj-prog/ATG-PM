@@ -1,14 +1,34 @@
-# ATG-PM 第一阶段计划（四周，V0.1）
+# ATG-PM 第一阶段计划（四周，V0.2 待审核）
 
 | 项 | 内容 |
 |---|---|
-| 依据 | 用户立项意见（2026-12-22）；用户决定：p-adic / Arakelov 优先，量子信息仅限秩型不变量，第一阶段不写 Lean |
-| 审核 | V0 计划审核：**有条件通过，B+**，修订后启动（[`Audit/Phase1_PlanReview.md`](../Audit/Phase1_PlanReview.md)）。V0.1 按七项修订清单修改，修改处标「V0.1」 |
+| 依据 | 用户立项意见（2026-12-22）；用户决定：p-adic / Arakelov 优先，量子信息仅限秩型不变量，第一阶段不写 Lean。**V0.2 依据**：用户要求「在理解 openai 的算术张量几何的前提下，找到区别于传统方法、能够与 ATG 对接的方法」 |
+| 审核 | V0 计划审核：**有条件通过，B+**，修订后启动（[`Audit/Phase1_PlanReview.md`](../Audit/Phase1_PlanReview.md)）。V0.1 按七项修订清单修改，修改处标「V0.1」。**V0.2 改动见 §0，待审核；审核前不开始第二周** |
 | 周期 | 2026-12-22 起第一周；四周 |
 | 前身引用 | ANTP-RH 只读，按 `文件路径 :: 声明名` 引用，保留原证明级别 |
 | 交付形式 | 手写证明（Markdown）、可独立复算的 Python 脚本、审计文档。无 Lean |
 
 **RH 未由本项目证明。** 第一阶段不以 RH 为目标；任何结果都不写成 RH 进展。
+
+---
+
+## 0. V0.2 改动（待审核）
+
+**原因.** 读外部论文后确认：V0.1 的主线（高度字典、L1/L2 局部 Smith 公式、G1/G2 张量积高度）都属于**割 / 子式 / 高度**这一传统路线。外部 ATG 自己在 [ATG] `sec:rank-estimates` 里已经走过这条路线，并说明它缺少求和律、不能区分小 CW 与 GHZ（`Foundations/ATG_Understanding.md` §6）。第一周的高度字典只是外部两点例子的高度版本。照 V0.1 继续，第二、三周的结果大概率都是经典字典，且与 ATG 的核心（谱泛函）接不上。
+
+**改动.**
+
+| 项 | V0.1 | V0.2 |
+|---|---|---|
+| 第一周主交付 | 定义表、高度字典 | **`Foundations/ATG_Understanding.md`**（ATG 的对象、两个估计、与传统方法的分界）；定义表、高度字典降为两点背景 |
+| 第二周 | L1、L2 局部 Smith 公式 | **显式局部泛函**：候选 p-进 Gibbs 支撑泛函的 K0–K4、两点情形的分类（哪些是外部已有的） |
+| 第三周 | G1、G2、G3（高度） | **三点精确计算**：小 CW、GHZ、W 张量上的候选值；K5、K6；与割积分的差 |
+| 第四周 | 审计 | 不变 |
+| G1–G3、L1、L2 | 主线 | **移出主线**，保留在附录 A 备查；只在新主线需要时调用 |
+
+**判据不变.** §2 的 N1–N5、A1–A5、两栏最终报告照旧，不放宽。
+
+**边界调整（须审核同意）.** §4 原写「不研究统计物理」「不做熵型量子信息模型」。候选泛函使用张量支撑上经典分布的 Shannon 熵与 Gibbs 变分原理，这是凸分析工具，不是统计物理模型；它与 `not_sqrt_log_lower_bound_primeMod` 的关系按章程第 5 条先写在 `ATG_Understanding.md` §8.5。若审核认为这仍越界，第二周退回附录 A 的 L1、L2。
 
 ---
 
@@ -97,39 +117,36 @@ A1 未取得而 A2–A5 合格时，写作「研究任务执行合格；未取�
 3. **e(T) 的定位**：外部 gain 是两种几何张量价格之差。写清它与 §1 的高度量是否同类，只做陈述层比较，不复核外部证明。
 4. **谱几何与统计物理的进入条件**（各一页，不开展研究）：写出这两个方向在第二阶段启动前必须先具备的具体可证命题形状；第一阶段不做。
 
-**交付**：`Foundations/Definitions.md`、`Foundations/HeightDictionary.md`、`Foundations/EntryConditions.md`。
+**交付**：`Foundations/Definitions.md`、`Foundations/HeightDictionary.md`、`Foundations/EntryConditions.md`。**V0.2 追加主交付**：`Foundations/ATG_Understanding.md` 与 `scripts/atg_small_facts_check.py`；前三份降为两点背景。
 **终止条件**：§1 的高度公式若在核对中出错，停止第二、三周的 Arakelov 部分，改为只做 p-adic 部分，并记录原因。
 
-### 第二周：p-adic 方向——局部公式
+### 第二周（V0.2）：显式局部泛函
 
-**目标**：把 P58、P60 的局部问题在 \(\mathbb Z_{(p)}\) 上一次处理掉。
+**目标**：对 `Foundations/ATG_Understanding.md` §8 的候选 \(\Pi_{p,\lambda}\)，把能证的公理证出来，证不出的给出反例或明确卡点。
 
-1. **候选命题 L1（Kronecker 积的局部精确公式）**：设 \(A,B\) 为整数矩阵，在 \(\mathbb Z_{(p)}\) 上的 Smith 指数分别为 \(a_1\le\dots\le a_r\)、\(b_1\le\dots\le b_{r'}\)。则对每个 \(t\)，\(v_p(d_t(A\otimes B))\) 等于多重集 \(\{a_i+b_j\}\) 中最小的 \(t\) 个之和。
-   证明思路：\(\mathbb Z_{(p)}\) 是离散赋值环，\(A=UDV\)，\(A\otimes B=(U\otimes U')(D\otimes D')(V\otimes V')\)，行列式因子在可逆变换下不变；\(D\otimes D'\) 每行每列至多一个非零元，其 \(t\) 阶行列式因子可直接算出。
-   **V0.1**：`LocalFormulas.md` 必须用一张表区分 \(d_t\)、\(v_p(d_t)\)、`MinorDvd`、\(w_p^{(t)}\)，并说明 L1 **不是** ANTP-RH 中已被反例否定的朴素公式 \(w^{(rs)}(M\otimes N)=s\,w^{(r)}(M)+r\,w^{(s)}(N)\)（`ATNP/Tensor/KroneckerRank.lean :: minorDvd_two_diag`、`not_minorDvd_two_diag_kronecker_one`）；应当用 L1 解释该反例。
-2. **候选命题 L2（直和的局部公式）**：对 \(0\le t\le\operatorname{rk}A+\operatorname{rk}B\)，\(v_p(d_t(A\oplus B))=\min\bigl\{v_p(d_s(A))+v_p(d_u(B)) : s+u=t,\ 0\le s\le\operatorname{rk}A,\ 0\le u\le\operatorname{rk}B\bigr\}\)，即 P58 的直和高精度公式。**V0.1**：沿用第一周冻结的约定（\(d_0=1\)，超秩为 0，\(v_p(0)=+\infty\)）；\(t>\operatorname{rk}A+\operatorname{rk}B\) 时两边均为 \(+\infty\)，单独说明；\(s=0\) 或 \(u=0\) 的边界逐一检查。
-3. **Frobenius 放大**：用 L1 重新计算 `frobPair` 的 Kronecker 幂，回答「张量幂下局部精度增长多快」，与 `frobPair_precision_iff` 对照。
-4. **复算模型**：`scripts/local_smith.py`，精确整数 Smith 标准形，随机与穷举两种检验，自带判定。脚本是检验，不是证明。
+1. **K0**：共享标签、导线、对角张量上 \(\min_g\) 在 \(g=\mathrm{id}\) 处取到。
+2. **K3（直和）**：分块 Gibbs 分解，证明直和取 \(\operatorname{soft}_s\)。
+3. **K1（整限制单调）**、**K2（张量积可加）**：先试两点；三点只要求写清卡点。K2 若只能得到次可加，照实记录，候选降为「上界型泛函」。
+4. **K4**：整张量上 \(\Pi_{p,\lambda}\le\Pi_{p,0}\) 的证明，与外部 `Sample.upper` 形状逐项对比（外部一侧「外部声称，本项目未复核」）。
+5. **两点分类**：两点情形下候选与外部例子 \(\log\sum_j|d_j|_p^\lambda\) 是否相同；**相同则明确记为外部已有**，不计本项目结果。
+6. **K8 文献**：检索支撑泛函、边支撑泛函（Alman–Li–Pratt）、带赋值项的变体；写明检索范围。
+7. **脚本**：`scripts/gibbs_support_check.py`，小维数精确或可控精度计算；检验，不是证明。
 
-**交付**：`Week02/LocalFormulas.md`（L1、L2 手写证明）、脚本及运行记录。
-**预期与诚实标注**：L1、L2 大概率是经典交换代数事实（N5 不满足），作为局部字典记录。它们若成立，ANTP-RH 的 P58、P60 可在重启时据此处理；本项目不修改 ANTP-RH。
+**交付**：`Week02/LocalFunctional.md`、脚本及运行记录。
+**终止条件**：K0 或 K3 出现反例，则候选不满足 ATG 公理，停止第三周的候选计算，改为报告反例并回到附录 A。
 
-### 第三周：Arakelov 方向——全局公式与双边估计
+### 第三周（V0.2）：三点精确计算
 
-**目标**：把第二周的局部公式与阿基米德一侧拼成全局公式，然后找第一个可能满足 N4 的结果。
+**目标**：在三点上检验候选能否做到传统方法做不到的事（§6 的两条分界）。
 
-1. **候选命题 G1（张量积下的高度公式）**：对子空间 \(V\subset\mathbb Q^n\)、\(W\subset\mathbb Q^{n'}\)，
-   \(\log H(V\otimes W)=\dim W\cdot\log H(V)+\dim V\cdot\log H(W)\)。
-   等价地，归一化高度（斜率）在张量积下可加。证明分两半：局部一半由第二周 L1 的顶阶情形给出，阿基米德一半由 Gram 行列式的 Kronecker 公式给出。**V0.1 假设须写明**：\(\mathbb Q^n\otimes\mathbb Q^{n'}=\mathbb Q^{nn'}\) 取标准基 \(e_i\otimes e'_j\)；标准整数格 \(\mathbb Z^n\otimes\mathbb Z^{n'}=\mathbb Z^{nn'}\)；标准欧氏内积（使 \(e_i\otimes e'_j\) 正交规范）；需证明饱和性 \((V\otimes W)\cap\mathbb Z^{nn'}=(V\cap\mathbb Z^n)\otimes(W\cap\mathbb Z^{n'})\)，不得默认。预先定位为经典字典。
-2. **候选命题 G2（张量积不产生净增益）**：对行满秩 \(A\)（\(r\) 行）、\(B\)（\(r'\) 行），记局部量 \(\ell=\log d_{\mathrm{top}}\)、阿基米德量 \(g=\log\operatorname{covol}L(\cdot)=\frac12\log\det(\cdot\,\cdot^{\mathsf T})\)。由 L1 顶阶情形与 Gram 行列式的 Kronecker 公式，\(\ell(A\otimes B)=r'\ell(A)+r\ell(B)\)，\(g(A\otimes B)=r'g(A)+rg(B)\)。
-   **V0.1 退化情形**：对整数行满秩矩阵 \(0\le\ell\le g\)，且 \(g=0\) 时 \(\ell=0\)，比值为 \(0/0\)。主陈述改为不含除法的交叉形式：对任意 \(\lambda\ge0\)，若 \(\ell(A)\le\lambda g(A)\) 且 \(\ell(B)\le\lambda g(B)\)，则 \(\ell(A\otimes B)\le\lambda g(A\otimes B)\)；比值形式只在 \(g(A),g(B)>0\) 时作为推论给出。
-   **V0.1 定位**：按 §2.1 的三步评估，不自动计为 N4。
-3. **G3：三展平高度关系（V0.1 升为独立探索任务）**。对 \(T\in\mathbb Z^{a\times b\times c}\)，展平 \(M_1(T)\in\mathbb Z^{a\times bc}\)、\(M_2(T)\in\mathbb Z^{b\times ac}\)、\(M_3(T)\in\mathbb Z^{c\times ab}\)，\(H_i(T)=H(\operatorname{Row}_{\mathbb Q}M_i(T))\)。研究：(a) 三个高度之间是否有普遍关系；(b) 是否有严格不等式而非恒等式；(c) 哪些结构导致等号（含 \(T\) 为 Kronecker / 直和分解的情形，可由 G1 与直和公式核对）；(d) 是否存在不可分解张量，使三个高度之间出现矩阵（二阶）情形无法表现的关系；(e) 这种关系能否联系外部 ATG 的几何 gain（陈述层，外部声称，本项目未复核）。小维数穷举只用来找反例和提出猜想，不作为一般定理的证明。第三周把重点放在这里：寻找 ATG 区别于经典高度理论之处，而不只是验证 G1、G2。
-4. **饱和斜率的对照**：ANTP-RH 第十个月的 \(\iota\) 不满足乘积公式。用本周框架说明 \(\iota\) 与高度、斜率的关系：是同一个量的局部部分、不同的量，还是无关。
-5. **量子信息（仅限秩型不变量）**：整数系数纯态的 Schmidt 秩在模 \(p\) 约化下下降的素数，其 \(\log p\) 之和不超过高度型量。这是 `prod_le_natAbs_of_rank_drop` 的重述，按 N5 记为经典字典；只有出现超出重述的结论时才进一步研究。
+1. **小 CW 与 GHZ**（K6）：单位正三角形上，\(\lambda\to0\) 与 \(\lambda>0\) 两种情形的候选值；与三个割秩、割积分逐项对照。
+2. **W 张量**：同上；W 张量不是码张量，是割积分与谱值可能分离的第二个例子。
+3. **直线三点例**：候选值是否满足求和律，而割积分不满足。
+4. **K5（乘积公式形状）**：在小例子上数值探查 \(\sum_p\)（局部亏量）与 \(\lambda h_\infty\) 的关系；只报告现象与猜想，不写成定理。
+5. **饱和斜率 \(\iota\) 的对照**：保留为一段说明（\(\iota\) 不是谱点，与候选是不同对象）。
 
-**交付**：`Week03/GlobalFormulas.md`、`Week03/TwoSidedTable.md`（按 §2.3 为每个候选量填表）、复算脚本。
-**终止条件**：G1 或 G2 出现反例，则暂停 G3，先分析反例。
+**交付**：`Week03/ThreePoint.md`、复算脚本。
+**终止条件**：小 CW 与 GHZ 上候选值的差不随维数增长，则候选在「区分传统方法」这一点上失败，照实记录。
 
 ### 第四周：阶段审计与决策
 
@@ -146,8 +163,8 @@ A1 未取得而 A2–A5 合格时，写作「研究任务执行合格；未取�
 ## 4. 不做的事
 
 - 不写 Lean；不修改 ANTP-RH 仓库。
-- 不研究谱几何、非交换几何、统计物理（第一阶段只写进入条件）。
-- 不做熵型量子信息模型，除非先说明如何绕开 `not_sqrt_log_lower_bound_primeMod`。
+- 不研究谱几何、非交换几何、统计物理（第一阶段只写进入条件）。**V0.2**：张量支撑上经典分布的 Shannon 熵与 Gibbs 变分原理作为凸分析工具使用，不构成统计物理研究；须经审核同意（§0）。
+- 不做熵型量子信息模型，除非先说明如何绕开 `not_sqrt_log_lower_bound_primeMod`（候选泛函的说明见 `Foundations/ATG_Understanding.md` §8.5）。
 - 不复制、不导入外部 `openai/math`。
 - 不把经典字典、数值吻合或物理解释写成新成果；不写成 RH 进展。
 
@@ -159,5 +176,46 @@ A1 未取得而 A2–A5 合格时，写作「研究任务执行合格；未取�
 | G2 成立，但只说明张量积路线走不通 | 中 | 这本身是障碍型结论，按 N4 评估 |
 | G3（3 阶张量三展平高度）没有可证的形状 | 高 | 只报告穷举结果与猜想，不硬写定理 |
 | 外部价格与高度量无法在陈述层对齐 | 中 | A3 照实写「不同对象」 |
+| V0.2 候选只是上界型（K2 只得次可加） | 高 | 照实降级；仍可作为外部局部泛函的显式上界记录，不计 A1 |
+| V0.2 候选在两点或三点上已被文献覆盖（K8） | 中 | 按 N5 记为已知，计入第一栏 |
+| \(\min_g\) 难以精确计算，第三周只能给出上界 | 中 | 只报告上界与 \(g=\mathrm{id}\) 处的值，不写成精确值 |
+
+---
+
+## 附录 A：V0.1 原第二、三周（V0.2 移出主线，保留备查）
+
+以下文字照 V0.1 保留，不再作为主线任务。
+
+### A · 第二周：p-adic 方向——局部公式
+
+**目标**：把 P58、P60 的局部问题在 \(\mathbb Z_{(p)}\) 上一次处理掉。
+
+1. **候选命题 L1（Kronecker 积的局部精确公式）**：设 \(A,B\) 为整数矩阵，在 \(\mathbb Z_{(p)}\) 上的 Smith 指数分别为 \(a_1\le\dots\le a_r\)、\(b_1\le\dots\le b_{r'}\)。则对每个 \(t\)，\(v_p(d_t(A\otimes B))\) 等于多重集 \(\{a_i+b_j\}\) 中最小的 \(t\) 个之和。
+   证明思路：\(\mathbb Z_{(p)}\) 是离散赋值环，\(A=UDV\)，\(A\otimes B=(U\otimes U')(D\otimes D')(V\otimes V')\)，行列式因子在可逆变换下不变；\(D\otimes D'\) 每行每列至多一个非零元，其 \(t\) 阶行列式因子可直接算出。
+   **V0.1**：`LocalFormulas.md` 必须用一张表区分 \(d_t\)、\(v_p(d_t)\)、`MinorDvd`、\(w_p^{(t)}\)，并说明 L1 **不是** ANTP-RH 中已被反例否定的朴素公式 \(w^{(rs)}(M\otimes N)=s\,w^{(r)}(M)+r\,w^{(s)}(N)\)（`ATNP/Tensor/KroneckerRank.lean :: minorDvd_two_diag`、`not_minorDvd_two_diag_kronecker_one`）；应当用 L1 解释该反例。
+2. **候选命题 L2（直和的局部公式）**：对 \(0\le t\le\operatorname{rk}A+\operatorname{rk}B\)，\(v_p(d_t(A\oplus B))=\min\bigl\{v_p(d_s(A))+v_p(d_u(B)) : s+u=t,\ 0\le s\le\operatorname{rk}A,\ 0\le u\le\operatorname{rk}B\bigr\}\)，即 P58 的直和高精度公式。**V0.1**：沿用第一周冻结的约定（\(d_0=1\)，超秩为 0，\(v_p(0)=+\infty\)）；\(t>\operatorname{rk}A+\operatorname{rk}B\) 时两边均为 \(+\infty\)，单独说明；\(s=0\) 或 \(u=0\) 的边界逐一检查。
+3. **Frobenius 放大**：用 L1 重新计算 `frobPair` 的 Kronecker 幂，回答「张量幂下局部精度增长多快」，与 `frobPair_precision_iff` 对照。
+4. **复算模型**：`scripts/local_smith.py`，精确整数 Smith 标准形，随机与穷举两种检验，自带判定。脚本是检验，不是证明。
+
+**交付**：`Week02/LocalFormulas.md`（L1、L2 手写证明）、脚本及运行记录。
+**预期与诚实标注**：L1、L2 大概率是经典交换代数事实（N5 不满足），作为局部字典记录。它们若成立，ANTP-RH 的 P58、P60 可在重启时据此处理；本项目不修改 ANTP-RH。
+
+### A · 第三周：Arakelov 方向——全局公式与双边估计
+
+**目标**：把第二周的局部公式与阿基米德一侧拼成全局公式，然后找第一个可能满足 N4 的结果。
+
+1. **候选命题 G1（张量积下的高度公式）**：对子空间 \(V\subset\mathbb Q^n\)、\(W\subset\mathbb Q^{n'}\)，
+   \(\log H(V\otimes W)=\dim W\cdot\log H(V)+\dim V\cdot\log H(W)\)。
+   等价地，归一化高度（斜率）在张量积下可加。证明分两半：局部一半由第二周 L1 的顶阶情形给出，阿基米德一半由 Gram 行列式的 Kronecker 公式给出。**V0.1 假设须写明**：\(\mathbb Q^n\otimes\mathbb Q^{n'}=\mathbb Q^{nn'}\) 取标准基 \(e_i\otimes e'_j\)；标准整数格 \(\mathbb Z^n\otimes\mathbb Z^{n'}=\mathbb Z^{nn'}\)；标准欧氏内积（使 \(e_i\otimes e'_j\) 正交规范）；需证明饱和性 \((V\otimes W)\cap\mathbb Z^{nn'}=(V\cap\mathbb Z^n)\otimes(W\cap\mathbb Z^{n'})\)，不得默认。预先定位为经典字典。
+2. **候选命题 G2（张量积不产生净增益）**：对行满秩 \(A\)（\(r\) 行）、\(B\)（\(r'\) 行），记局部量 \(\ell=\log d_{\mathrm{top}}\)、阿基米德量 \(g=\log\operatorname{covol}L(\cdot)=\frac12\log\det(\cdot\,\cdot^{\mathsf T})\)。由 L1 顶阶情形与 Gram 行列式的 Kronecker 公式，\(\ell(A\otimes B)=r'\ell(A)+r\ell(B)\)，\(g(A\otimes B)=r'g(A)+rg(B)\)。
+   **V0.1 退化情形**：对整数行满秩矩阵 \(0\le\ell\le g\)，且 \(g=0\) 时 \(\ell=0\)，比值为 \(0/0\)。主陈述改为不含除法的交叉形式：对任意 \(\lambda\ge0\)，若 \(\ell(A)\le\lambda g(A)\) 且 \(\ell(B)\le\lambda g(B)\)，则 \(\ell(A\otimes B)\le\lambda g(A\otimes B)\)；比值形式只在 \(g(A),g(B)>0\) 时作为推论给出。
+   **V0.1 定位**：按 §2.1 的三步评估，不自动计为 N4。
+3. **G3：三展平高度关系（V0.1 升为独立探索任务）**。对 \(T\in\mathbb Z^{a\times b\times c}\)，展平 \(M_1(T)\in\mathbb Z^{a\times bc}\)、\(M_2(T)\in\mathbb Z^{b\times ac}\)、\(M_3(T)\in\mathbb Z^{c\times ab}\)，\(H_i(T)=H(\operatorname{Row}_{\mathbb Q}M_i(T))\)。研究：(a) 三个高度之间是否有普遍关系；(b) 是否有严格不等式而非恒等式；(c) 哪些结构导致等号（含 \(T\) 为 Kronecker / 直和分解的情形，可由 G1 与直和公式核对）；(d) 是否存在不可分解张量，使三个高度之间出现矩阵（二阶）情形无法表现的关系；(e) 这种关系能否联系外部 ATG 的几何 gain（陈述层，外部声称，本项目未复核）。小维数穷举只用来找反例和提出猜想，不作为一般定理的证明。第三周把重点放在这里：寻找 ATG 区别于经典高度理论之处，而不只是验证 G1、G2。
+4. **饱和斜率的对照**：ANTP-RH 第十个月的 \(\iota\) 不满足乘积公式。用本周框架说明 \(\iota\) 与高度、斜率的关系：是同一个量的局部部分、不同的量，还是无关。
+5. **量子信息（仅限秩型不变量）**：整数系数纯态的 Schmidt 秩在模 \(p\) 约化下下降的素数，其 \(\log p\) 之和不超过高度型量。这是 `prod_le_natAbs_of_rank_drop` 的重述，按 N5 记为经典字典；只有出现超出重述的结论时才进一步研究。
+
+**交付**：`Week03/GlobalFormulas.md`、`Week03/TwoSidedTable.md`（按 §2.3 为每个候选量填表）、复算脚本。
+**终止条件**：G1 或 G2 出现反例，则暂停 G3，先分析反例。
+
 
 **RH 未由本项目证明。**
