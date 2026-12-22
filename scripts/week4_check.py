@@ -5,7 +5,7 @@ EXACT (integer / Fraction arithmetic):
   (V) 2x2x2 vertex lemma: vertices of the uniform-marginal polytope P(S) are exactly the
       normalised Det monomials contained in S, for all 255 supports S; m_p = trop/4.
   (L) m_p(X (x) Y) = m_p(X) + m_p(Y) and m_p(X (+) Y) = (m_p(X) + m_p(Y))/2 (block diagonal).
-  (O) T_p (+)/(x) T_p, GHZ: m_p(gZ) <= bound of Theorem 6.5 for random mixing g; tight at id.
+  (O) T_p (+)/(x) T_p, GHZ: m_p(gZ) <= bound of Corollary 6.5 / Theorem 6.6 for random mixing g; tight at id.
   (K) kappa_2(T_2) = 1/4: exhaustive over GL_2(Z/4)^3.
   (S) structure tensors of Z[t]/(t^2 - a t - b): Det = a^2 + 4b; T_p = <Z[sqrt p]> after relabelling.
   (C) odd p, some leg form nonzero mod p: explicit g in GL_2(Z_(p))^3 to the even-tetrahedron
@@ -132,7 +132,7 @@ def part_l():
 
 
 def part_o():
-    """Upper bounds of Theorem 6.5 on random g in GL_4(Z)^3 (mixing both blocks), tightness at id."""
+    """Upper bounds of Corollary 6.5 / Theorem 6.6 on random g in GL_4(Z)^3 (mixing both blocks), tightness at id."""
     rng = random.Random(43)
     ghz = {(0, 0, 0): 1, (1, 1, 1): 1}
     unit4 = {(i, i, i): 1 for i in range(4)}
@@ -379,7 +379,7 @@ def main():
     print(f"  (V) vertex lemma: {nv} supports S, vertices of P(S) = normalised Det monomials in S; "
           f"m_p = trop/4 on {ne} random tensors")
     print(f"  (L) tensor product m(X(x)Y) = m(X)+m(Y), block direct sum m = average: {nl} pairs")
-    print(f"  (O) T_p(+)T_p, T_p(+)GHZ, T_p(x)T_p, T_p(x)GHZ, p=3,5: bound of Theorem 6.5 attained and tight"
+    print(f"  (O) T_p(+)T_p, T_p(+)GHZ, T_p(x)T_p, T_p(x)GHZ, p=3,5: bound of Corollary 6.5 / Theorem 6.6 attained and tight"
           f" at id; m(gZ) <= bound on {no} random g in GL_4(Z)^3")
     print(f"  (K) kappa_2(T_2): |GL_2(Z/4)| = {ng}, {nk} triples, max trop capped at 2 = {best}"
           f" -> kappa_2(T_2) = 1/4 < v_2(Det)/4 = 3/4")
