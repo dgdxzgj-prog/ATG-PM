@@ -3,7 +3,7 @@
 | 项 | 内容 |
 |---|---|
 | 依据 | `Plan/Phase2.md` V1.1「第一周」；第零步审核（`Audit/Phase2_Step0_Review.md`：计划通过，第零步 A− 通过，批准第一周；强制顺序为定义冻结 → 单调性、\(\mathrm{GL}/\mathrm{SL}\) 同值、证书保持 → Burnol–Maculan 对应表，然后才是 \(D\)、归约引理、精确算术） |
-| 状态 | 项目方手写，L0，**待审核** |
+| 状态 | 项目方手写，L0。**第一周审核（`Audit/Phase2_Week1_Review.md`）：整体 A−，有条件通过。A 层（W1.1–W1.8）通过、B 层（W1.9–W1.13）通过，允许归档；C 层（Burnol–Maculan）暂缓通过，补证待审核**（`Phase2/Week1_LiteratureMap_Addendum.md`）。本文不重做，正文保持提交时的原样；§8 的引用链以补充报告为准 |
 | 与第一阶段的关系 | B8（`Week04/Theory.md` 引理 6.0′）、B9（定理 6.2、推论 6.3）在第零步**未审核、未通过**。本文在冻结的定义下**重新证明**，不沿用、不引用它们的第一阶段版本作为依据 |
 | 配套 | `Phase2/Week1_LiteratureMap.md`（Burnol–Maculan 对应表，第三项交付）；`scripts/phase2_ext_check.py` |
 | 不做的事 | 不做第二周的 \(T_2\) 扩张计算；第零步 §2.5 的非分歧提示仍不是结论 |
@@ -30,7 +30,7 @@
 | B9 | 定理 W1.12 | 第一阶段定理 6.2 的重证，界写成 \(\frac12(\kappa^{\mathrm{rad}}(T)+\kappa^{\mathrm{rad}}(U))\)（观察 3.4） | 手写；推论 6.3 留第四周 |
 | B | 引理 W1.13 | \(\mathcal O_L\) 上的归约引理（截断赋值、截断能量、有限模数上界） | 手写 |
 | B | §7 | \(\mathcal O_L/p^M\) 的精确算术（Eisenstein 型与非分歧型） | 脚本，四类输出 |
-| C | — | Burnol–Maculan：**经推导适用（待审核）**：对一切 \(\nu_p(T)<\infty\) 的 \(T\)，\(\kappa_p^\infty(T)=\nu_p(T)\)，第二层是经典理论的推论 | `Week1_LiteratureMap.md` |
+| C | — | Burnol–Maculan：**经推导适用（暂缓通过，补证待审核）**：对一切 \(\nu_p(T)<\infty\) 的 \(T\)，\(\kappa_p^\infty(T)=\nu_p(T)\)，若获批则第二层是经典理论的推论 | `Week1_LiteratureMap.md`、`Week1_LiteratureMap_Addendum.md` |
 
 **第一周没有发现单调性或证书保持在冻结定义下不能证明的情况**（计划的停止条件未触发）。
 
@@ -254,7 +254,9 @@ v(a)=\min_{i}\bigl(v_p(a_i)+i/e\bigr),
 
 ---
 
-## 8. 第二层的状态（C 层，详见 `Week1_LiteratureMap.md`）
+## 8. 第二层的状态（C 层，详见 `Week1_LiteratureMap.md` 与 `Week1_LiteratureMap_Addendum.md`）
+
+**审核后注.** 下文引用的定理 1.16、1.17 路线在审核中未通过（R3），已放弃；补充报告改用 Maculan 第 3 章推论 4.10、定理 4.9、引理 4.12 与 Kempf 定理 1.4，结论陈述不变，等级仍为「经推导适用，待审核」。获批前第二周不采用本节结论。
 
 由 Maculan（Mém. SMF 152，第 3 章定理 1.16 与 1.17）加上本项目的规范化推导：对一切 \(T\in\mathbb Z_p^N\)、\(\nu_p(T)<\infty\)，
 \[
