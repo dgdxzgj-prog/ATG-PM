@@ -1,22 +1,34 @@
 #!/usr/bin/env python3
 """Phase 2, Step 0: re-audit of the Phase 1 foundations (Python 3.8, standard library only).
 
-Independent implementation: this file does not import any Phase 1 script.  Checks, not proofs;
-each part states which proof step of Phase2/Step0_Foundations.md it supports.
+Independent implementation: this file does not import any Phase 1 script.  Each part states
+which proof step of Phase2/Step0_Foundations.md it supports.
 
-EXACT (integer / Fraction arithmetic; any failure -> exit code 1):
+Four categories (Step 0 review):
+  EXACT EXHAUSTIVE  exact arithmetic over a complete finite object (all cases, or a full
+                    polynomial expansion); may be a step of a proof.  Failure -> exit code 1.
+  EXACT SAMPLE      exact arithmetic on a sample (a finite box of Z_2-tensors, random data);
+                    evidence only, never a proof step.  Failure -> exit code 1.
+  HAND PROOF        statements whose proof is handwritten; listed, not asserted here.
+  REPORT ONLY       printed, not asserted.
+
+EXACT EXHAUSTIVE:
   (Q)  |GL_2(Z/4)| = 96; reduction mod 2 is onto GL_2(F_2) with fibres of size 16.
   (K') second implementation of (K): over all 96^3 triples g0 in GL_2(Z/4)^3, computed in Z/4
        leg by leg (no integer lift), some normalised Det monomial class of g0.T_2 has all
-       entries of 2-adic valuation <= 1 and valuation sum <= 1.
-  (H)  hand lemma S0.4: polynomial identity Det = S^2 - 4 sum_{i<j} P_i P_j + 4(E + O)
-       (symbolic expansion); sample check of "v_2(Det X) = 3 => trop_2(X) <= 1".
+       entries of 2-adic valuation <= 1 and valuation sum <= 1.  A proof step together with
+       the reduction lemma (Step0_Foundations.md section 2.1 (iii)).
+  (H1) hand lemma S0.4: polynomial identity Det = S^2 - 4 sum_{i<j} P_i P_j + 4(E + O)
+       (symbolic expansion).
   (J)  differential of g -> g.GHZ at g = 1 has rank 8 (orbit of GHZ is Zariski dense).
-  (S)  semi-invariance Det(gT) = (det g1 det g2 det g3)^2 Det(T) on random integer data.
-  (M)  the six normalised monomial distributions have uniform marginals; uniform-marginal
+  (M)  the six normalised monomial distributions have uniform marginals; the uniform-marginal
        distribution on the even tetrahedron E is unique (Prop. 3.2 of Week 3).
   (V') second implementation of (V): vertices of P(S) for all 255 nonempty S in {0,1}^3
        are the normalised Det monomials contained in S; common denominator D = 4.
+EXACT SAMPLE:
+  (H2) "v_2(Det X) = 3 => trop_2(X) <= 1" on all tensors with entries in {0,...,4} (a finite
+       box, i.e. a sample of Z_2-tensors) and on 3000 random tensors (seed 2026).
+  (S)  semi-invariance Det(gT) = (det g1 det g2 det g3)^2 Det(T), 400 random cases (seed 7).
 """
 import itertools
 import math
@@ -25,14 +37,15 @@ import sys
 from fractions import Fraction as Fr
 
 FAIL = []
-COUNT = [0]
+COUNT = {"EXACT EXHAUSTIVE": 0, "EXACT SAMPLE": 0}
+CAT = ["EXACT EXHAUSTIVE"]
 CUBE = list(itertools.product((0, 1), repeat=3))
 
 
 def check(cond, msg):
-    COUNT[0] += 1
+    COUNT[CAT[0]] += 1
     if not cond:
-        FAIL.append(msg)
+        FAIL.append(CAT[0] + ": " + msg)
 
 
 def v2(n):
@@ -206,7 +219,8 @@ def part_h():
     Db, Dh = det_beta(), det_hand()
     check(Db == Dh, "(H) Det = S^2 - 4 sum P_i P_j + 4(E + O) as polynomials")
     check(len(Dh) == 12, "(H) 12 monomials")
-    # exhaustive over a box: entries in {0,1,2,3,4}
+    CAT[0] = "EXACT SAMPLE"
+    # a finite box of Z_2-tensors: entries in {0,1,2,3,4}
     nbox = n3 = 0
     for vals in itertools.product(range(5), repeat=8):
         X = {x: a for x, a in zip(CUBE, vals) if a}
@@ -230,6 +244,7 @@ def part_h():
         t = trop2(X)
         check(t is not None and t <= 1, f"(H) random: v2(Det)=3 but trop={t}")
         nr += 1
+    CAT[0] = "EXACT EXHAUSTIVE"
     return nbox, n3, nr
 
 
@@ -320,6 +335,7 @@ def apply_int(T, gs):
 
 
 def part_s():
+    CAT[0] = "EXACT SAMPLE"
     rng = random.Random(7)
     n = 0
     for _ in range(400):
@@ -330,6 +346,7 @@ def part_s():
             chi *= g[0][0] * g[1][1] - g[0][1] * g[1][0]
         check(det_int(apply_int(T, gs)) == chi ** 2 * det_int(T), "(S) Det(gT) = chi(g) Det(T)")
         n += 1
+    CAT[0] = "EXACT EXHAUSTIVE"
     return n
 
 
@@ -393,22 +410,30 @@ def main():
     ns = part_s()
     part_m()
     nS, D = part_v()
-    print("EXACT (integer / Fraction arithmetic; independent of all Phase 1 scripts)")
+    print("EXACT EXHAUSTIVE (complete finite objects; integer / Fraction arithmetic;")
+    print("                  independent of all Phase 1 scripts)")
     print("  (Q)  |GL_2(Z/4)| = 96, reduction mod 2 onto GL_2(F_2) with fibres 16")
     print(f"  (K') {nk} triples in GL_2(Z/4)^3, computed in Z/4 leg by leg: "
-          f"{bad} without a class of valuation sum <= 1")
-    print("  (H)  Det = S^2 - 4 sum P_iP_j + 4(E+O) (symbolic, 12 monomials); "
-          f"v_2(Det)=3 => trop_2 <= 1 on {n3} of {nbox} box tensors and {nr} random tensors")
+          f"{bad} without a class of valuation sum <= 1 (proof step with the reduction lemma)")
+    print("  (H1) Det = S^2 - 4 sum P_iP_j + 4(E+O) (symbolic, 12 monomials)")
     print(f"  (J)  rank of d(g -> g.GHZ) at g = 1: {r}")
-    print(f"  (S)  Det(gT) = (det g1 det g2 det g3)^2 Det(T): {ns} random checks")
     print("  (M)  six normalised monomial classes have uniform marginals; unique distribution on E is uniform")
     print(f"  (V') {nS} supports: vertices = normalised Det monomials in S; common denominator D = {D}")
-    print(f"  exact assertions: {COUNT[0]}, failed: {len(FAIL)}")
+    print("EXACT SAMPLE (evidence only; not a proof step)")
+    print(f"  (H2) v_2(Det)=3 => trop_2 <= 1 on {n3} of {nbox} box tensors (entries 0..4) "
+          f"and {nr} random tensors (seed 2026)")
+    print(f"  (S)  Det(gT) = (det g1 det g2 det g3)^2 Det(T): {ns} random checks (seed 7)")
+    print("HAND PROOF (Phase2/Step0_Foundations.md; not asserted here)")
+    print("  Prop. S0.3 (f^4 = f(GHZ)^4 Det^d), Prop. S0.5 / Cor. S0.6, semi-invariance of Det,")
+    print("  reduction lemma 2.1 (iii), steps (i)-(iv) of section 2.1")
+    print("REPORT ONLY: none in this script")
+    total = sum(COUNT.values())
+    print(f"  assertions: {COUNT['EXACT EXHAUSTIVE']} exhaustive + {COUNT['EXACT SAMPLE']} sample "
+          f"= {total}, failed: {len(FAIL)}")
     if FAIL:
         print("FAILED:", FAIL[:10])
         sys.exit(1)
     print("ALL EXACT CHECKS PASSED")
-
 
 if __name__ == "__main__":
     main()

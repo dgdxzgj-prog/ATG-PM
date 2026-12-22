@@ -1,13 +1,22 @@
-# ATG-PM 第二阶段计划（V1.1，原则上通过；第零步待审核）
+# ATG-PM 第二阶段计划（V1.1，已通过；第零步已通过；第一周已提交，待审核）
 
 | 项 | 内容 |
 |---|---|
-| 依据 | 第一阶段阶段审计（[`Audit/Phase1.md`](../Audit/Phase1.md)）；第二阶段计划意见（[`Audit/Phase2_PlanGuidance.md`](../Audit/Phase2_PlanGuidance.md)）：方向没有根本问题，研究次序调整为「先审计基础，再建立扩张理论，然后研究核心反例，最后才推广和对接 ATG」；V0 审核意见（[`Audit/Phase2_PlanReview.md`](../Audit/Phase2_PlanReview.md) §1–5）：B+，有条件通过，四项必改；V1 复审（同文件 §6）：A−，原则上通过，三处小修订后启动第零步 |
+| 依据 | 第一阶段阶段审计（[`Audit/Phase1.md`](../Audit/Phase1.md)）；第二阶段计划意见（[`Audit/Phase2_PlanGuidance.md`](../Audit/Phase2_PlanGuidance.md)）：方向没有根本问题，研究次序调整为「先审计基础，再建立扩张理论，然后研究核心反例，最后才推广和对接 ATG」；V0 审核意见（[`Audit/Phase2_PlanReview.md`](../Audit/Phase2_PlanReview.md) §1–5）：B+，有条件通过，四项必改；V1 复审（同文件 §6）：A−，原则上通过，三处小修订后启动第零步；第零步审核（[`Audit/Phase2_Step0_Review.md`](../Audit/Phase2_Step0_Review.md)）：计划 V1.1 通过，第零步 A− 通过，批准第一周启动 |
 | 版本 | V0（`3b2a7e8`）→ **V1**：§3 有界分歧族取到性改为命题 3.1 的有限值集论证（不要求有向），单列非分歧族与全部有限扩张的区别；\(\kappa^{\mathrm{ram}}\) 改为递增根式塔上的 \(\kappa^{\mathrm{rad}}\)；§4.3 验收结果分「结构成立 / 结构受阻 / 尚未解决」，反例不算接口通过；第一周增加 Burnol–Maculan 文献对应表为正式交付；第四周降低正面成果要求，进入下一阶段由独立审核决定；§3.3 增加三个核心科学问题。V1 → **V1.1**（复审三处小修订及建议）：命题 3.1 写明 \(D\) 对固定格式的**全部可能支撑**统一适用；第一周单列 \(\mathrm{GL}/\mathrm{SL}\) 同值的矩阵分解引理；Q1 改为「保持剩余域不变的完全分歧扩张所带来的赋值细化及轨道优化变化」；E4 单列 \(f(T)=\pm1\)；第一周分 A/B/C 三个验收层次；第二周的扩张列表只是探索顺序，报告须写明每个域的同构类、\(e\)、\(f\) 与是否重复 |
-| 状态 | **V1.1，复审 A−、原则上通过。第零步已完成，待审核**（[`Phase2/Step0_Foundations.md`](../Phase2/Step0_Foundations.md)）。第零步通过审核前不做扩张计算，不开始第一周 |
+| 状态 | **计划 V1.1 已通过。第零步已完成并通过（A−）**（[`Phase2/Step0_Foundations.md`](../Phase2/Step0_Foundations.md)）。**第一周进行中：交付已提交，待审核**（[`Phase2/Week1_Extensions.md`](../Phase2/Week1_Extensions.md)、[`Phase2/Week1_LiteratureMap.md`](../Phase2/Week1_LiteratureMap.md)）。第一周的定义与归约引理通过审核前，不做第二周的 \(T_2\) 扩张计算 |
+| 版本—提交记录 | 见下表（CI 编号均为 `gh run list -R dgdxzgj-prog/ATG-PM` 的运行号与 run id） |
 | 周期 | 第零步 + 四个研究周期（称第一至四周），与第一阶段相同，以「提交—审核」为单位，不是日历周。每一步结束后停下等待审核；前一步未通过不进入后一步 |
 | 交付形式 | 手写证明（Markdown）、可独立复算的 Python 脚本（3.8.2，只用标准库）、审计文档。**不写 Lean**（候选定理经审核后另行申请） |
 | 前身引用 | ANTP-RH 只读，按 `文件路径 :: 声明名` 引用；第一阶段文档按 `文件路径 :: 编号` 引用，保留原级别（L0 = 项目方手写、未经独立审计） |
+
+| 版本 / 步骤 | 提交 | CI | 审核 |
+|---|---|---|---|
+| 计划 V0 | `3b2a7e8` | #8，run 51020725740，成功 | B+，有条件通过（`Audit/Phase2_PlanReview.md` §1–5） |
+| 计划 V1 | `8e0b806` | #9，run 51025176011，成功 | A−，原则上通过（同文件 §6） |
+| 清理 `__pycache__` | `8b2e56d` | #10，run 51025197328，成功 | — |
+| 计划 V1.1 + 第零步 | `3fae25f` | #11，run 51073291597，成功 | 计划通过；第零步 A−，通过（`Audit/Phase2_Step0_Review.md`） |
+| 第一周 | 本次提交（提交号与 CI 记入下一次提交） | 待运行 | 待审核 |
 
 **RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。** 第二阶段是一个独立的算术张量几何研究，不是 RH 证明路线；任何结果都不写成 RH 进展。外部 `openai/math` 内容一律「外部声称，本项目未复核」，不复制、不导入；外部 gain 是两种几何张量价格之差，不是 von Neumann 熵。「Z(β)=tr e^{-βH}=ζ(β) 不意味着谱含零点信息」。不宣称新谱点、新乘积公式。
 
