@@ -3,7 +3,7 @@
 | 项 | 内容 |
 |---|---|
 | 依据 | 第一周审核（B+，有条件通过；[`Audit/Week01_Review.md`](../Audit/Week01_Review.md)）规定的五关顺序 |
-| 状态 | 项目方手写证明，**待审核**（L0；审核通过前不升 L1）。无 Lean |
+| 状态 | 项目方手写证明（L0）。第二周审核 **B+，有条件通过**（[`Audit/Week02_Review.md`](../Audit/Week02_Review.md)）；按审核意见修订的地方标「审核修订」。无 Lean |
 | 脚本 | `scripts/gibbs_support_check.py`（检验，不是证明） |
 | 外部内容 | 外部 ATG 的内容一律「外部声称，本项目未复核」；经典文献结果注明出处，本项目未复核其证明的也照此标注 |
 
@@ -16,7 +16,7 @@
 | 关 | 项 | 结论 |
 |---|---|---|
 | 1 | 定义冻结 | 完成：用 \(\inf\) 定义；\(\lambda>0\) 时下确界可取到（定理 1.3）；\(\Pi_{p,0}\) 独立定义，并证明 \(\lim_{\lambda\downarrow0}\Pi_{p,\lambda}=\Pi_{p,0}\)（定理 1.4） |
-| 2 | K0 | **对一切整基变换成立**：两点上的全部矩阵（定理 2.3）；三点对角张量，赋值任意，含共享标签（定理 2.4）；导线与导线积（命题 2.5）。另：更强的「自由对角线」命题是错的（§2.6） |
+| 2 | K0 | **只对下列已证类成立**（对这些类，对一切整基变换 \(g\)）：两点上的全部矩阵（定理 2.3）；三点对角张量，赋值任意，含共享标签（定理 2.4）；模 \(p\) 后有可逆方展平的整张量，含导线与导线积（推论 2.6）。其他张量上 K0 未证（审核修订）。另：更强的「自由对角线」命题是错的（§2.6） |
 | 3 | K3 | **部分**：固定分块恒等式（引理 3.1）、上界 \(\Pi(T\oplus U)\le\operatorname{soft}_s\)（命题 3.2）、对角型与两点情形的等号（命题 3.3）。一般下界未证（O2），未见反例 |
 | 4 | K1 | 两点成立（命题 4.1）；三点一般情形未证（O3） |
 | 4 | K2 | 次可加（命题 4.3）；对角型、导线积、两点情形等号成立。一般等号未证（O4）。**按计划降级为「上界型泛函候选」** |
@@ -60,7 +60,23 @@ f_\lambda(X;\pi)=s\sum_{k=1}^3\theta_kH(\pi_k)-\lambda\ln p\sum_x\pi_xv_p(X_x),\
 
 **引理 1.3a（连续性）.** 固定有限坐标集 \(N\)，把赋值模式看成 \(v\in[0,\infty]^N\)（\(+\infty\) 表示该坐标为零），\(v\) 至少有一个有限坐标。对 \(\lambda>0\)，\(F_\lambda\) 作为 \(v\) 的函数在 \([0,\infty]^N\)（逐坐标单点紧化拓扑）上连续。
 
-*证明.* 设 \(v^n\to v\)。下半连续：取 \(v\) 的最优 \(\pi\)（支撑在 \(v\) 的有限坐标上），\(f(\pi,v^n)\to f(\pi,v)\)。上半连续：取 \(v^n\) 的最优 \(\pi^n\)，过子列 \(\pi^n\to\pi^*\)。熵项不超过 \(C=s\sum\theta_k\ln n_k\)；取 \(v\) 的一个有限坐标处的点质量，得 \(F(v^n)\ge-\lambda\ln p\,v^n_{x_0}\)，有界。于是 \(\lambda\ln p\sum_x\pi^n_xv^n_x\) 有界，\(v^n_x\to\infty\) 的坐标上 \(\pi^n_x\to0\)，\(\pi^*\) 落在 \(v\) 的有限坐标上；其余坐标 \(v^n_x\to v_x\)，罚项下半连续。故 \(\limsup F(v^n)\le f(\pi^*,v)\le F(v)\)。∎
+*证明.* 设 \(v^n\to v\)，记 \(\mu=\lambda\ln p>0\)，\(C=s\sum_k\theta_k\ln n_k\)（熵项的上界）。只需对整张量讨论（命题 1.2(b)），故所有有限赋值 \(\ge0\)。
+
+下半连续：取 \(v\) 的最优 \(\pi\)，它支撑在 \(v\) 的有限坐标上；这些坐标上 \(v^n_x\to v_x\)（有限），且 \(n\) 充分大时 \(v^n_x<\infty\)，所以 \(\pi\) 对 \(v^n\) 可行，\(f(\pi,v^n)\to f(\pi,v)=F(v)\)。故 \(\liminf F(v^n)\ge F(v)\)。
+
+上半连续（审核修订：显式写出质量趋于 0）：取 \(v\) 的一个有限坐标 \(x_0\)。\(n\) 充分大时 \(v^n_{x_0}<\infty\)，点质量 \(\delta_{x_0}\) 可行，故 \(F(v^n)\ge-\mu v^n_{x_0}\)。取 \(v^n\) 的最优 \(\pi^n\)，熵项 \(\le C\)，于是
+\[
+-\mu v^n_{x_0}\le F(v^n)=f(\pi^n,v^n)\le C-\mu\sum_x\pi^n_xv^n_x .
+\]
+各项非负，对每个坐标 \(x\) 有
+\[
+\pi^n_x\,v^n_x\ \le\ \frac C\mu+v^n_{x_0}\ =:\ B_n,\qquad B_n\to\frac C\mu+v_{x_0}<\infty .
+\]
+若 \(v_x=+\infty\)（即 \(v^n_x\to+\infty\)），则 \(\pi^n_x\le B_n/v^n_x\to0\)：**赋值趋于 \(+\infty\) 的坐标上，最优分布的质量趋于 0**。过子列 \(\pi^n\to\pi^*\)，则 \(\pi^*\) 落在 \(v\) 的有限坐标上，是 \(v\) 的可行分布。熵项连续；罚项：有限坐标上 \(\pi^n_xv^n_x\to\pi^*_xv_x\)，无穷坐标上 \(\pi^n_xv^n_x\ge0\)。故
+\[
+\limsup_n F(v^n)\le s\sum_k\theta_kH(\pi^*_k)-\mu\sum_{v_x<\infty}\pi^*_xv_x=f(\pi^*,v)\le F(v).
+\]
+这里 \(\mu>0\) 是必要的：\(\lambda=0\) 时上式的 \(B_n\) 无界，支撑跳变会使 \(F_0\) 不连续，故 \(\lambda=0\) 在定理 1.3 中单独处理。∎
 
 **定理 1.3.** \(\lambda>0\) 时 \(\inf_g\) 可以取到。\(\lambda=0\) 时也可以取到。
 
@@ -72,10 +88,17 @@ f_\lambda(X;\pi)=s\sum_{k=1}^3\theta_kH(\pi_k)-\lambda\ln p\sum_x\pi_xv_p(X_x),\
 
 **定理 1.4.** \(\lim_{\lambda\downarrow0}\Pi_{p,\lambda}(T)=\Pi_{p,0}(T)\)。
 
-*证明.* 由命题 1.2(b)，\(\Pi_{p,\lambda}(T)=\Pi_{p,\lambda}(p^mT)+\lambda m\ln p\)，后一项随 \(\lambda\to0\) 趋于 0，故不妨 \(T\) 整。由命题 1.2(c)，极限存在且 \(\le\Pi_{p,0}(T)\)。反向：取 \(\lambda_n\downarrow0\) 与最优 \(g_n\)，过子列 \(g_n\to g^*\)。\(g\) 靠近 \(g^*\) 时 \(gT\) 在 \(\operatorname{supp}(g^*T)\) 上的元素非零且赋值与 \(g^*T\) 相同（有限个坐标，各自最终稳定）。于是 \(\operatorname{supp}(g_nT)\supseteq\operatorname{supp}(g^*T)\)，且
+*证明.* 由命题 1.2(b)，\(\Pi_{p,\lambda}(T)=\Pi_{p,\lambda}(p^mT)+\lambda m\ln p\)，后一项随 \(\lambda\to0\) 趋于 0，故不妨 \(T\) 整。由命题 1.2(c)，极限存在且 \(\le\Pi_{p,0}(T)\)。反向：取 \(\lambda_n\downarrow0\) 与最优 \(g_n\)，过子列 \(g_n\to g^*\)（\(G\) 紧）。
+
+*公共邻域（审核修订）.* 记 \(S^*=\operatorname{supp}(g^*T)\)，对 \(x\in S^*\) 记 \(e_x=v_p((g^*T)_x)<\infty\)。令
 \[
-F_{\lambda_n}(g_nT)\ \ge\ \max_{\pi\in\Delta(\operatorname{supp}g^*T)}\Bigl[s\sum\theta_kH(\pi_k)\Bigr]-\lambda_n\ln p\max_{x\in\operatorname{supp}g^*T}v_p((g^*T)_x)\ \longrightarrow\ F_0(g^*T)\ \ge\ \Pi_{p,0}(T).\ ∎
+U_x=\{g\in G:\ v_p\bigl((gT)_x-(g^*T)_x\bigr)>e_x\}.
 \]
+\(g\mapsto(gT)_x\) 是 \(G\to\mathbb Z_p\) 的连续映射（坐标是 \(g\) 的元素的多项式），\(\{y:v_p(y-(g^*T)_x)>e_x\}\) 是 \(\mathbb Z_p\) 中的开球，所以 \(U_x\) 是含 \(g^*\) 的开集。由超度量不等式的严格情形，\(g\in U_x\) 时 \(v_p((gT)_x)=e_x\)，特别地 \((gT)_x\ne0\)。\(S^*\) 有限，\(U=\bigcap_{x\in S^*}U_x\) 是有限个开集之交，仍是含 \(g^*\) 的开集；在 \(U\) 上，\(S^*\) 的每个元素同时保持非零、赋值不变。\(g_n\to g^*\)，故 \(n\) 充分大时 \(g_n\in U\)。于是 \(\operatorname{supp}(g_nT)\supseteq S^*\)，且
+\[
+F_{\lambda_n}(g_nT)\ \ge\ \max_{\pi\in\Delta(S^*)}\Bigl[s\sum\theta_kH(\pi_k)\Bigr]-\lambda_n\ln p\max_{x\in S^*}e_x\ \longrightarrow\ F_0(g^*T)\ \ge\ \Pi_{p,0}(T).
+\]
+左边等于 \(\Pi_{p,\lambda_n}(T)\)，故极限 \(\ge\Pi_{p,0}(T)\)。∎
 
 ### 1.5 与 Strassen 上支撑泛函的关系
 
@@ -135,21 +158,46 @@ F_\lambda(gX)\ \ge\ \max_{\pi\in\Delta(\operatorname{supp}\,\bar g\bar X)}s\sum\
 
 *第一步：分数 \(t\) 匹配。* 断言：对每个 \(t\le q\)，存在 \(\sigma_t\ge0\)（定义在 \(S\) 上），\(\sum\sigma_t=t\)，各腿边缘逐点 \(\le1\)，且 \(\sum_x\sigma_t(x)v_x\le E_t\)。
 
-若不然，由 Farkas 引理（有理数据，可取有理证书并整体放大为整数），存在 \(y^{(k)}_a\ge0\)、\(\mu\ge0\)、\(y_0\)，使
+这是关于 \(\sigma_t\) 的有理系数线性规划（\(v_x\)、\(E_t\) 是整数）。由 Farkas 引理，它不可行当且仅当存在 \(y^{(k)}_a\ge0\)、\(\mu\ge0\)、\(y_0\)（对偶变量分别对应边缘约束、能量约束、总质量约束），使
 \[
 (\star)\ \ \sum_ky^{(k)}_{x_k}+\mu v_x\ge y_0\ \ (x\in S),\qquad(\star\star)\ \ \sum_{k,a}y^{(k)}_a+\mu E_t<t\,y_0 .
 \]
-在 \(\mathbb Q_p(z_1,\dots,z_{n_3})[\tau^{\pm1}]\) 上取 Gauss 赋值 \(w(\sum c_{m,\alpha}\tau^mz^\alpha)=\min(\mu v_p(c_{m,\alpha})+m)\)（\(z\) 的赋值为 0；这是赋值，乘法性是 Gauss 引理）。令 \(n_1\times n_2\) 矩阵
-\[
-N_{ab}=\sum_cz_c\,\tau^{y^{(1)}_a+y^{(2)}_b+y^{(3)}_c}X_{abc}.
-\]
-由 \((\star)\)，每个元素 \(w\ge y_0\)，故每个 \(t\) 阶子式 \(w\ge t\,y_0\)。
+引理 2.4a 说明 \((\star)\) 推出 \((\star\star)\) 的反面，所以证书不存在，断言成立。
 
-另一方面 \(N=\Delta_1\tilde N\Delta_2\)，\(\Delta_i=\operatorname{diag}(\tau^{y^{(i)}})\)，\(\tilde N=A'\operatorname{diag}(c_j\ell_j)B'^{\mathsf T}\)，\(\ell_j=\sum_cC'_{cj}z_c\tau^{y^{(3)}_c}\)。由 Cauchy–Binet，\(\tilde N\) 的 \(t\) 阶子式向量为 \(\wedge^tA'\cdot\operatorname{diag}_J(\prod_{j\in J}c_j\ell_j)\cdot(\wedge^tB')^{\mathsf T}\)。\(A'\) 的列可补成 \(\mathbb Z_p\) 基，故 \(\wedge^tA'\) 有 \(\mathbb Z_p\) 系数左逆，\(B'\) 同理；于是 \(\tilde N\) 的 \(t\) 阶子式的最小 \(w\) 不超过 \(\min_Jw(\prod_{j\in J}c_j\ell_j)\le w(\prod_{j\le t}c_j\ell_j)=\mu E_t+\sum_{j\le t}w(\ell_j)\)。\(C'\) 的前 \(t\) 列模 \(p\) 满秩，存在单射 \(\pi:\{1..t\}\to[n_3]\) 使 \(C'_{\pi(j)j}\) 为单位，故 \(w(\ell_j)\le y^{(3)}_{\pi(j)}\)。因 \(y\ge0\)，存在 \((R,R')\) 使
+**引理 2.4a（Farkas–Gauss 赋值；审核修订，单列）.** 设定同定理 2.4：\(X=gT\)，\(S=\operatorname{supp}X\)，\(v_x=v_p(X_x)\)，\(1\le t\le q\)，\(E_t=e_1+\dots+e_t\)。若有理数 \(y^{(k)}_a\ge0\)、\(\mu\ge0\)、\(y_0\) 满足 \((\star)\)，则
 \[
-w(\text{该子式 of }N)\le\sum_{a\in R}y^{(1)}_a+\sum_{b\in R'}y^{(2)}_b+\mu E_t+\sum_{j\le t}y^{(3)}_{\pi(j)}\le\sum_{k,a}y^{(k)}_a+\mu E_t<t\,y_0,
+\sum_{k,a}y^{(k)}_a+\mu E_t\ \ge\ t\,y_0 .
 \]
-与上一段矛盾。
+
+*证明.* 分四步。
+
+(i) *有理证书放大为整数.* \((\star)\) 与结论都是关于 \((y,\mu,y_0)\) 的一次齐次不等式。乘以公分母 \(D>0\) 后，假设与结论同时成立或同时不成立，且 \(y^{(k)}_a\ge0\)、\(\mu\ge0\) 保持。故不妨设 \(y^{(k)}_a,\mu,y_0\in\mathbb Z\)。
+
+(ii) *单项式赋值.* 在环 \(R=\mathbb Q_p[z_1,\dots,z_{n_3}][\tau^{\pm1}]\) 上定义
+\[
+w\Bigl(\sum_{m,\alpha}c_{m,\alpha}\tau^mz^\alpha\Bigr)=\min_{c_{m,\alpha}\ne0}\bigl(\mu\,v_p(c_{m,\alpha})+m\bigr),\qquad w(0)=+\infty .
+\]
+- \(\mu>0\)：\(w\) 是以 \(\mu v_p\) 为基赋值、\(\tau\) 权 1、\(z_c\) 权 0 的单项式（Gauss）赋值。\(w(P+Q)\ge\min(w(P),w(Q))\) 由定义直接得到；\(w(PQ)=w(P)+w(Q)\) 是 Gauss 引理的单项式赋值版本（经典）。直接证明：在 \(P\)、\(Q\) 达到最小值的单项式中，各取指数 \((m,\alpha)\) 按字典序最大的一项 \(c_1\tau^{m_1}z^{\alpha_1}\)、\(c_2\tau^{m_2}z^{\alpha_2}\)。\(PQ\) 中单项式 \(\tau^{m_1+m_2}z^{\alpha_1+\alpha_2}\) 的系数是 \(c_1c_2\) 加上其他配对的乘积。其他配对若两项都达到最小值，则其中一项字典序更大，矛盾；所以至少一项不达最小值。又 \(\tau\) 的次数之和固定为 \(m_1+m_2\)，故这些配对的 \(v_p\) 严格大于 \(v_p(c_1c_2)\)。于是该系数的赋值等于 \(v_p(c_1c_2)\)，\(w(PQ)\le w(P)+w(Q)\)；反向不等式由定义直接得到。
+- \(\mu=0\)：\(w(P)\) 是 \(P\) 中 \(\tau\) 的最低次数。乘法性来自 \(\mathbb Q_p[z]\) 是整环：\(P\)、\(Q\) 最低次项系数之积非零。这一情形不使用赋值约束，结论 \(\sum y\ge ty_0\) 正是域上的版本（§2.3 注）。
+
+两种情形下 \(w\ge0\) 于 \(\mathbb Z_p\) 系数的常数，且 \(w(c)=\mu v_p(c)\)（\(c\in\mathbb Q_p^\times\)）。
+
+(iii) *子式下界.* 令 \(n_1\times n_2\) 矩阵 \(N_{ab}=\sum_cz_c\,\tau^{y^{(1)}_a+y^{(2)}_b+y^{(3)}_c}X_{abc}\in R\)。不同 \(c\) 的项是不同的单项式，故 \(w(N_{ab})=\min_{c:(a,b,c)\in S}(\mu v_{abc}+y^{(1)}_a+y^{(2)}_b+y^{(3)}_c)\ge y_0\)（由 \((\star)\)；\(N_{ab}=0\) 时为 \(+\infty\)）。每个 \(t\) 阶子式是 \(t\) 个元素之积的和，故其 \(w\ge t\,y_0\)。
+
+(iv) *外幂左逆给出子式赋值上界.* 记 \(A'\)、\(B'\)、\(C'\) 分别为 \(g_1\)、\(g_2\)、\(g_3\) 的前 \(q\) 列。则 \(N=\Delta_1\tilde N\Delta_2\)，\(\Delta_i=\operatorname{diag}(\tau^{y^{(i)}_a})\)，\(\tilde N=A'\,\operatorname{diag}(c_j\ell_j)\,B'^{\mathsf T}\)，\(\ell_j=\sum_cC'_{cj}z_c\tau^{y^{(3)}_c}\)。
+
+- *左逆.* \(g_1\in\mathrm{GL}_{n_1}(\mathbb Z_p)\)，取 \(L_1\) 为 \(g_1^{-1}\) 的前 \(q\) 行，则 \(L_1\) 的元素在 \(\mathbb Z_p\) 中且 \(L_1A'=I_q\)。外幂是函子：\(\wedge^tL_1\cdot\wedge^tA'=\wedge^t(L_1A')=I\)，\(\wedge^tL_1\) 的元素是 \(L_1\) 的 \(t\) 阶子式，仍在 \(\mathbb Z_p\) 中。对 \(B'\) 同样得 \(L_2\)。
+- *Cauchy–Binet.* \(\wedge^t\tilde N=\wedge^tA'\cdot D_t\cdot(\wedge^tB')^{\mathsf T}\)，\(D_t=\operatorname{diag}_{|J|=t}\bigl(\prod_{j\in J}c_j\ell_j\bigr)\)。两边左乘 \(\wedge^tL_1\)、右乘 \((\wedge^tL_2)^{\mathsf T}\)：\(D_t=\wedge^tL_1\cdot\wedge^t\tilde N\cdot(\wedge^tL_2)^{\mathsf T}\)。于是 \(D_t\) 的每个对角元是 \(\tilde N\) 的 \(t\) 阶子式的 \(\mathbb Z_p\) 线性组合，系数的 \(w\ge0\)，得
+\[
+\min_{|R|=|R'|=t}w\bigl(\det\tilde N_{R,R'}\bigr)\ \le\ w\Bigl(\prod_{j\le t}c_j\ell_j\Bigr)=\mu E_t+\sum_{j\le t}w(\ell_j).
+\]
+- *\(\ell_j\) 的界.* \(C'\) 的前 \(t\) 列模 \(p\) 满秩，某个 \(t\) 阶子式是单位；按置换展开，某一项是单位，即存在单射 \(\pi:\{1,\dots,t\}\to[n_3]\) 使每个 \(C'_{\pi(j)j}\) 是单位。\(\ell_j\) 中单项式 \(z_{\pi(j)}\tau^{y^{(3)}_{\pi(j)}}\) 的系数是单位，故 \(w(\ell_j)\le y^{(3)}_{\pi(j)}\)。
+- *回到 \(N\).* \(\det N_{R,R'}=\tau^{\sum_{a\in R}y^{(1)}_a+\sum_{b\in R'}y^{(2)}_b}\det\tilde N_{R,R'}\)。取上式达到最小的 \((R,R')\)，由 \(y\ge0\) 与 \(\pi\) 单射，
+\[
+w(\det N_{R,R'})\le\sum_{a\in R}y^{(1)}_a+\sum_{b\in R'}y^{(2)}_b+\mu E_t+\sum_{j\le t}y^{(3)}_{\pi(j)}\le\sum_{k,a}y^{(k)}_a+\mu E_t .
+\]
+
+由 (iii)，左边 \(\ge t\,y_0\)。∎
 
 *第二步.* 取 Gibbs 权 \(w_j\propto p^{-\lambda e_j/s}\)（不增），按引理 2.2 构造 \(\pi\)：三条边缘都 \(\prec w\)，罚项 \(\le\sum_tc_tE_t=\sum_jw_je_j\)。故 \(F_\lambda(X)\ge sH(w)-\lambda\ln p\sum w_je_j=s\ln\sum_jp^{-\lambda e_j/s}\)。∎
 
@@ -170,7 +218,13 @@ w(\text{该子式 of }N)\le\sum_{a\in R}y^{(1)}_a+\sum_{b\in R'}y^{(2)}_b+\mu E_
 
 ### 2.5 K0 结论
 
-审核要求的「恒等变换达到最小值」对共享标签、导线、对角张量（含混合赋值）都已对**一切** \(g\in G\) 证明。外部公理在这些对象上要求的值（\(W(S)\ln q\)、\(d_{ij}\ln q\)、标量直和的 \(\operatorname{soft}\)）全部取到。手写证明，待审核。
+K0 的结论**严格限于以下已证类**（审核修订），在这些类上对一切 \(g\in G\) 成立：
+
+1. 两点上的全部矩阵（定理 2.3）；
+2. 三点对角张量 \(\sum_jc_je_j^{\otimes3}\)，赋值任意，含共享标签（定理 2.4）；
+3. 模 \(p\) 后有可逆方展平的整张量，含导线与导线积（推论 2.6）。
+
+外部公理在这些对象上要求的值（\(W(S)\ln q\)、\(d_{ij}\ln q\)、标量直和的 \(\operatorname{soft}\)）全部取到。其他张量（例如一般的 2×2×2 张量）上 K0 没有证明，也不能从上述类推出。手写证明，L0。
 
 ### 2.6 一个被否定的更强命题
 
@@ -298,11 +352,12 @@ s\,\rho^\theta_{\mathbb F_p}(\bar X)\ \le\ \Pi_{p,\lambda}(X)\ \le\ \Pi_{p,0}(X)
 
 ## 8. 脚本记录
 
-`python3 scripts/gibbs_support_check.py`（本机 Python 3.8.2，约 70 秒）：
+`python3 scripts/gibbs_support_check.py`（本机 Python 3.8.2，约 75 秒）。审核修订：输出分为 EXACT 与 FLOATING POINT 两段，两类断言分别计数（精确 3862 条、浮点 2401 条，全部通过）；新增 (L)：`lp_feasible` 的 13 个手工测试（可行、不可行、冗余等式、退化主元）。
 
 | 部分 | 内容 | 规模 | 结果 |
 |---|---|---|---|
-| (A) | 两点：\(\tau_t\le E_t\)、优超（精确）、Gibbs 下界（浮点） | 400 矩阵 | 通过 |
+| (L) | `lp_feasible` 手工测试（精确） | 13 例 | 通过 |
+| (A) | 两点：\(\tau_t\le E_t\)、优超（精确段）；Gibbs 下界（浮点段） | 400 矩阵 | 通过 |
 | (B) | 两点：K1 前缀和、K2 Kronecker 指数、K3 直和指数（精确） | 300 组 | 通过 |
 | (C) | \(\operatorname{supp}(\bar g\langle q\rangle)\) 上均匀边缘分布存在（精确单纯形） | \(q=2\) 穷举（\(p=2,3\)）；\(q=3,4\) 随机 | 通过；自由对角线反例 512 + 4 个 |
 | (D) | 共享标签、导线、导线积：单位元上的均匀边缘证书（精确）；对角混合赋值（数值，容差 \(10^{-5}\)） | 160 + 80 + 80；60 | 全部认证 |
@@ -320,6 +375,8 @@ s\,\rho^\theta_{\mathbb F_p}(\bar X)\ \le\ \Pi_{p,\lambda}(X)\ \le\ \Pi_{p,0}(X)
 | O4 | K2 一般等号（至少与域上难度相当） |
 | O5 | K4 与外部 \(H\) 的比较 |
 
-按审核的停止条件：K0 通过，K3 未失败但不完整，K2 降级。**第三周的小 CW、GHZ、W 计算是否启动，请审核决定。** 需要说明的一点：这三个张量都是 0/1 张量，若它们模 \(p\) 后在 Strassen 意义下是斜张量，由命题 4.4 与 Strassen 的斜张量定理（经典，本项目未复核）可知候选值与 \(\lambda\)、\(p\) 无关，等于域上支撑泛函的值。那样第三周的计算**不会显示任何 \(p\)-进内容**，只是重算经典值。候选中真正的 \(p\)-进内容出现在模 \(p\) 退化的张量上（如定理 2.4 的混合赋值）。建议第三周若启动，把对象换成「模 \(p\) 退化的三点张量」，或先攻 O2。
+按审核的停止条件：K0 通过（限已证类），K3 未失败但不完整，K2 降级。**第三周的小 CW、GHZ、W 计算是否启动，请审核决定。** 需要说明的一点：这三个张量都是 0/1 张量，单位基下所有元素都是单位，故 \(F_\lambda(X)=F_0(X)\)。
+
+**饱和条件（审核修订）.** 命题 4.4 的夹逼 \(s\rho^\theta_{\mathbb F_p}(\bar X)\le\Pi_{p,\lambda}(X)\le\Pi_{p,0}(X)\) 只有在两端相等时才钉住候选值；「斜张量」本身不够。可以直接钉住的情形是**维数饱和**：对角线长度 \(q\) 等于每条腿的维数（\(n_1=n_2=n_3=q\)，如 GHZ \(=\langle2\rangle\)），这时 \(s\ln q\le\Pi_{p,\lambda}\le s\ln q\)（下界由定理 2.4，上界由命题 1.2(d)）。不饱和时（如 W：\(\rho^\theta(W)<\ln2\)，见第三周），需要额外的上界或约化。例如单位基 \(g=\mathrm{id}\) 给出上界 \(\Pi_{p,\lambda}(X)\le F_0(X)\)；只有在 \(F_0(X)=s\rho^\theta_{\mathbb F_p}(\bar X)\) 时，夹逼才闭合。对 W，这一步要用 Strassen 的斜张量定理（经典，本项目未复核）。只有在这种情况下，候选值才与 \(\lambda\)、\(p\) 无关，第三周的计算**不会显示任何 \(p\)-进内容**。候选中真正的 \(p\)-进内容出现在模 \(p\) 退化的张量上（如定理 2.4 的混合赋值）。建议第三周若启动，把对象换成「模 \(p\) 退化的三点张量」，或先攻 O2。
 
 **RH 未由本项目证明。**

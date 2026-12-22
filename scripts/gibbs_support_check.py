@@ -2,8 +2,10 @@
 """Checks for Week02/LocalFunctional.md (candidate p-adic Gibbs support functional).
 
 A check, not a proof. Pure Python 3 standard library. Exits with status 1 on any
-failure. Parts (A)-(C) use exact integer / Fraction arithmetic; parts (D)-(E) are
-floating point and only certify lower bounds by exhibiting a feasible distribution.
+failure. Output is split into an EXACT section (integer / Fraction arithmetic) and a
+FLOATING POINT section; the two kinds of assertion are counted separately.
+(L) hand-made unit tests of the exact simplex lp_feasible: feasible, infeasible and
+    degenerate (redundant equality) systems.
 
 Inner value of a tensor X in fixed coordinates (three legs, weights theta, scale s):
     F(X) = max over distributions pi on supp X of
@@ -35,13 +37,15 @@ import sys
 from fractions import Fraction
 from math import gcd
 
-FAIL = []
+FAIL = {"exact": [], "float": []}
+COUNT = {"exact": 0, "float": 0}
 INF = float("inf")
 
 
-def check(cond, msg):
+def check(cond, msg, kind="exact"):
+    COUNT[kind] += 1
     if not cond:
-        FAIL.append(msg)
+        FAIL[kind].append(msg)
 
 
 # ---------- exact linear algebra ----------
@@ -204,7 +208,7 @@ def part_a():
                 val = (d12 * (a1 * entropy(f1.values()) + (1 - a1) * entropy(f2.values()))
                        - lam * math.log(p) * sum(x * V[i][j] for (i, j), x in pf.items()))
                 target = d12 * math.log(z)
-                check(val >= target - 1e-9, f"(A) value {val} < {target} for {M}, p={p}")
+                check(val >= target - 1e-9, f"(A) value {val} < {target} for {M}, p={p}", "float")
         n += 1
     return n
 
@@ -482,8 +486,38 @@ def part_e():
         soft = s * math.log(math.exp(fx / s) + math.exp(fy / s))
         fd, fp = F_of(D, s, th, lam, p, 6000), F_of(P, s, th, lam, p, 6000)
         worst = max(worst, abs(fd - soft), abs(fp - fx - fy))
-    check(worst < 1e-4, f"(E) fixed-coordinate identities off by {worst}")
+    check(worst < 1e-4, f"(E) fixed-coordinate identities off by {worst}", "float")
     return worst
+
+
+# ---------- (L) hand-made unit tests for lp_feasible ----------
+
+LP_CASES = [
+    # (name, A, b, expected)
+    ("feasible: x1+x2=1, x1-x2=0", [[1, 1], [1, -1]], [1, 0], True),
+    ("feasible: b = 0 (x = 0)", [[1, -1, 2]], [0], True),
+    ("feasible: unique vertex x=(1,0,1/2)", [[1, 1, 0], [0, 1, 2], [1, 0, 0]], [1, 1, 1], True),
+    ("infeasible: x1+x2=1 and x1+x2=2", [[1, 1], [1, 1]], [1, 2], False),
+    ("infeasible: -x1-x2=1 with x>=0", [[-1, -1]], [1], False),
+    ("infeasible: x1-x2=1, -x1+x2=1", [[1, -1], [-1, 1]], [1, 1], False),
+    ("infeasible: zero row, b=1", [[0, 0]], [1], False),
+    ("redundant: duplicated equality", [[1, 1, 0], [1, 1, 0], [0, 1, 1]], [1, 1, 1], True),
+    ("redundant: zero row, b=0", [[1, 2], [0, 0]], [2, 0], True),
+    ("redundant: row 3 = row 1 + row 2", [[1, 0, 1], [0, 1, 1], [1, 1, 2]], [1, 1, 2], True),
+    ("redundant but inconsistent: 2*(x1+x2)=3", [[1, 1], [2, 2]], [1, 3], False),
+    ("degenerate pivots: uniform marginals on full 2x2 grid",
+     [[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1]],
+     [Fraction(1, 2)] * 4, True),
+    ("uniform marginals on supp W' = {011,101,110}: impossible",
+     [[1, 0, 0], [0, 1, 1], [0, 1, 0], [1, 0, 1], [0, 0, 1], [1, 1, 0]],
+     [Fraction(1, 2)] * 6, False),
+]
+
+
+def part_l():
+    for name, A, b, expected in LP_CASES:
+        check(lp_feasible(A, b) == expected, f"(L) lp_feasible wrong on '{name}'")
+    return len(LP_CASES)
 
 
 def main():
@@ -492,20 +526,32 @@ def main():
     nc = part_c()
     rd = part_d()
     we = part_e()
-    print(f"(A) two-point layer cake: {na} matrices")
-    print(f"(B) two-point exponent statements: {nb} triples")
+    nl = part_l()
+    print("EXACT (integer / Fraction arithmetic)")
+    print(f"  (L) lp_feasible unit tests (feasible / infeasible / redundant): {nl} cases")
+    print(f"  (A) two-point tau_t <= E_t and majorization: {na} matrices")
+    print(f"  (B) two-point exponent statements: {nb} triples")
     for q, p, tot, nofree, bad in nc:
-        print(f"(C) q={q} p={p}: {tot} triples, {nofree} without free diagonal, "
+        print(f"  (C) q={q} p={p}: {tot} triples, {nofree} without free diagonal, "
               f"{bad} without uniform-marginal distribution")
     for key in sorted(rd):
-        print(f"(D) {key[0]}: {key[1]} {rd[key]}")
-    print(f"(E) fixed-coordinate identities: max deviation {we:.2e}")
-    if FAIL:
-        print(f"FAILED: {len(FAIL)}")
-        for f in FAIL[:20]:
+        if "exact" in key[0]:
+            print(f"  (D) {key[0]}: {key[1]} {rd[key]}")
+    print(f"  exact assertions: {COUNT['exact']}, failed: {len(FAIL['exact'])}")
+    print("FLOATING POINT (tolerances stated)")
+    print(f"  (A) two-point Gibbs lower bound reached (tol 1e-9): {na} matrices")
+    for key in sorted(rd):
+        if "exact" not in key[0]:
+            print(f"  (D) {key[0]}: {key[1]} {rd[key]}")
+    print(f"  (E) fixed-coordinate identities (tol 1e-4): max deviation {we:.2e}")
+    print(f"  floating-point assertions: {COUNT['float']}, failed: {len(FAIL['float'])}")
+    bad = FAIL["exact"] + FAIL["float"]
+    if bad:
+        print(f"FAILED: exact {len(FAIL['exact'])}, floating point {len(FAIL['float'])}")
+        for f in bad[:20]:
             print("  " + f)
         sys.exit(1)
-    print("all checks passed")
+    print("all exact checks passed; all floating-point checks passed")
 
 
 if __name__ == "__main__":
