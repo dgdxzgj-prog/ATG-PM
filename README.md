@@ -4,12 +4,12 @@
 |---|---|
 | 立项 | 2026-12-22，用户决定 |
 | 前身 | [ANTP-RH](https://github.com/dgdxzgj-prog/ANTP-RH)（已暂停封存，见该仓库 `Audit/Month12.md` §10）。本项目只读引用它，不修改它 |
-| 状态 | 第一阶段计划 V0 审核有条件通过（B+，[`Audit/Phase1_PlanReview.md`](Audit/Phase1_PlanReview.md)），按 V0.1 启动。第一周审核 B+，有条件通过（[`Audit/Week01_Review.md`](Audit/Week01_Review.md)），计划 V0.2 修订后批准。第二周审核 B+，有条件通过（[`Audit/Week02_Review.md`](Audit/Week02_Review.md)）：[`Week02/LocalFunctional.md`](Week02/LocalFunctional.md)（候选 p-进 Gibbs 支撑泛函：K0 限于已证类；K3 部分；K2 只得次可加，为上界型候选）。第三周（计划 V0.3）完成，待审核：[`Week03/DegenerateTensors.md`](Week03/DegenerateTensors.md)（模 \(p\) 退化的最小张量 \(T_p\)、\(S_p\)；半不变式证书与一阶公式；O2 仍开放） |
-| 验证 | `python3 scripts/height_dictionary_check.py`、`python3 scripts/atg_small_facts_check.py`、`python3 scripts/gibbs_support_check.py`、`python3 scripts/degenerate_check.py`（纯标准库；CI 在每次推送时运行 `scripts/*_check.py`） |
+| 状态 | 第一阶段计划 V0 审核有条件通过（B+，[`Audit/Phase1_PlanReview.md`](Audit/Phase1_PlanReview.md)），按 V0.1 启动。第一周审核 B+，有条件通过（[`Audit/Week01_Review.md`](Audit/Week01_Review.md)），计划 V0.2 修订后批准。第二周审核 B+，有条件通过（[`Audit/Week02_Review.md`](Audit/Week02_Review.md)）：[`Week02/LocalFunctional.md`](Week02/LocalFunctional.md)（候选 p-进 Gibbs 支撑泛函：K0 限于已证类；K3 部分；K2 只得次可加，为上界型候选）。第三周审核 A−，通过，须修订（[`Audit/Week03_Review.md`](Audit/Week03_Review.md)）：[`Week03/DegenerateTensors.md`](Week03/DegenerateTensors.md)（模 \(p\) 退化的最小张量 \(T_p\)、\(S_p\)；半不变式证书与一阶公式）。第四周（计划 V0.4）完成，待审核：[`Week04/Theory.md`](Week04/Theory.md)（统一证书与夹逼；\(\kappa_2(T_2)=1/4\)；\(p\) 奇的 2×2×2 一阶斜率；直和一阶 O2 无条件成立，张量积一阶 K2 依赖经典定理）、[`Week04/Literature.md`](Week04/Literature.md)（文献核查；K5 记为经典局部—全局上界） |
+| 验证 | `python3 scripts/height_dictionary_check.py`、`python3 scripts/atg_small_facts_check.py`、`python3 scripts/gibbs_support_check.py`、`python3 scripts/degenerate_check.py`、`python3 scripts/week4_check.py`（纯标准库；CI 在每次推送时运行 `scripts/*_check.py`） |
 | 日志 | [`RESEARCH_LOG.md`](RESEARCH_LOG.md) |
 | Lean | 第一阶段不写 Lean。候选定理经审核后另行申请 |
 
-**RH 未由本项目证明，也未由 ANTP-RH 证明。** 本项目第一阶段不以 RH 为目标。
+**RH 未由本项目证明，也未由 ANTP-RH 证明。** 本项目第一阶段不以 RH 为目标。候选仍是「上界型泛函候选」，不称新谱点、新乘积公式。
 
 ## 研究问题
 

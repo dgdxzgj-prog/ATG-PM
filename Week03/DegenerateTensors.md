@@ -24,7 +24,7 @@
 | O2 | **仍开放**。条件特例（依赖 Strassen 可加性）；数值搜索 120 个混合块 \(g\) 未见反例；没有构造出反例 |
 | 对照 | GHZ 维数饱和，值已钉住；W 不饱和，值的闭合依赖 Strassen；cw₂ 饱和性未证（随机抽样未见反例）。三者都不显示 \(p\)-进内容（GHZ 已证，W、cw₂ 为条件结论） |
 | K5 | 只做探索：局部损失之和 \(\le(\lambda/d)\ln|f(T)|\)，2×2×2 上 \(\le\lambda(\ln\|T\|_F-\tfrac12\ln2)\)。**不是乘积公式** |
-| N5 | 预计与算术 GIT（半稳定点的高度）有关，未核对，待查 |
+| N5 | 预计与算术 GIT（半稳定点的高度）有关，未核对，待查。（第四周部分核查：`Week04/Literature.md` §4） |
 
 ---
 
@@ -54,7 +54,7 @@ f(gT)=\chi(g)f(T),\qquad \chi(g)=\prod_k\det(g_k)^{m_k},
 \]
 若 \(T\) 是整张量且 \(f(T)\in\mathbb Z_p^\times\)，则对一切 \(\lambda\ge0\)，\(\Pi_{p,\lambda}(T)=M\)（没有局部损失）。
 
-*证明.* \(f(gT)=\chi(g)f(T)\ne0\)，\(v_p(f(gT))=v_p(f(T))\)。展开 \(f(gT)=\sum_ec_e(gT)^e\)，\(c_e\in\mathbb Z\)。由超度量不等式，非零项中至少有一项满足 \(v_p((gT)^e)\le v_p(c_e(gT)^e)\le v_p(f(gT))\)，且 \((gT)^e\ne0\)。令 \(\pi=\frac1d\sum_xe_x\delta_x\)：\(e_x>0\) 蕴含 \((gT)_x\ne0\)，所以 \(\pi\) 支撑在 \(\operatorname{supp}(gT)\) 上；由引理 1.1，每条边缘都是 \(1/n_k\)；能量 \(\frac1d\sum_xe_xv_p((gT)_x)=v_p((gT)^e)/d\le v_p(f(T))/d\)。代入 \(F_\lambda\)：\(F_\lambda(gT)\ge M-\lambda\ln p\,v_p(f(T))/d\)。\(\lambda=0\) 时下界是 \(M\)，上界 \(M\) 来自命题 1.2(d)。单位情形：\(f(T)\) 是单位，则某个单项式是单位，\(T\) 有单位元素，\(\min v_p=0\)，命题 1.2(d) 给出上界 \(M\)。∎
+*证明.* \(f(gT)=\chi(g)f(T)\ne0\)，\(v_p(f(gT))=v_p(f(T))\)。记 \(X=gT\)，按 \(X\) 的元素展开 \(f(X)=\sum_ec_e(g)X^e\)。（第四周审核修订）系数 \(c_e(g)\) 一般取在 \(\mathbb Z_p\) 中，例如把 \(g\) 的元素吸收进系数、改按 \(T\) 的元素展开时就是这样；论证只用到 \(v_p(c_e(g))\ge0\)。在这里按 \(X\) 的元素展开，\(c_e(g)=c_e\) 就是 \(f\) 本身的整数系数，自然满足这一点。由超度量不等式，非零项中至少有一项满足 \(v_p(X^e)\le v_p(c_e(g))+v_p(X^e)\le v_p(f(X))\)，且 \(X^e\ne0\)。令 \(\pi=\frac1d\sum_xe_x\delta_x\)：\(e_x>0\) 蕴含 \((gT)_x\ne0\)，所以 \(\pi\) 支撑在 \(\operatorname{supp}(gT)\) 上；由引理 1.1，每条边缘都是 \(1/n_k\)；能量 \(\frac1d\sum_xe_xv_p((gT)_x)=v_p((gT)^e)/d\le v_p(f(T))/d\)。代入 \(F_\lambda\)：\(F_\lambda(gT)\ge M-\lambda\ln p\,v_p(f(T))/d\)。\(\lambda=0\) 时下界是 \(M\)，上界 \(M\) 来自命题 1.2(d)。单位情形：\(f(T)\) 是单位，则某个单项式是单位，\(T\) 有单位元素，\(\min v_p=0\)，命题 1.2(d) 给出上界 \(M\)。∎
 
 这把第二周的推论 2.6（可逆方展平）推广了：可逆方展平的行列式就是一个整系数半不变式（\(d=N\)，单位值）。
 
@@ -103,13 +103,22 @@ m_p(X)=\min\Bigl\{\sum_x\pi_xv_p(X_x):\ \pi\in\Delta(\operatorname{supp}X),\ \te
 
 *证明.* *取到.* 由引理 1.2，每个 \(m_p(gT)\) 有定义且 \(\le v_p(f(T))/d\)。支撑 \(S\subseteq N\) 只有有限种，每个多面体 \(P(S)=\{\pi\in\Delta(S):\text{边缘均匀}\}\) 只有有限个有理顶点；取所有顶点的公分母 \(D\)。\(m_p(gT)\) 是某个顶点上的整数加权和，属于 \(\frac1D\mathbb Z_{\ge0}\cap[0,v_p(f(T))/d]\)，这是有限集，故上确界取到，记 \(g^*\)。
 
-*下界.* 对每个 \(g\)，取达到 \(m_p(gT)\) 的分布：熵项为 \(M\)，故 \(F_\lambda(gT)\ge M-\lambda\ln p\,m_p(gT)\ge M-\lambda\ln p\,\kappa_p(T)\)。
+*统一下界（第四周审核修订，单列）.* 对**每个** \(g\in G\)：由引理 1.2（\(f(gT)\ne0\)），\(\operatorname{supp}(gT)\) 上的均匀边缘分布集合 \(P(\operatorname{supp}gT)\) 非空。它是有限维空间中的非空紧多面体，\(\pi\mapsto\sum_x\pi_xv_p((gT)_x)\) 是其上的线性函数，所以最小值 \(m_p(gT)\) 由某个 \(\pi_g\in P(\operatorname{supp}gT)\) 取到。\(\pi_g\) 的三条边缘都均匀，熵项恰为 \(M\)，于是对一切 \(\lambda\ge0\)：
+\[
+F_\lambda(gT)\ \ge\ M-\lambda\ln p\,m_p(gT)\ \ge\ M-\lambda\ln p\,\kappa_p(T).
+\]
+对 \(g\) 取下确界，得到对一切 \(\lambda\ge0\)（不只是渐近）成立的
+\[
+\boxed{\ \Pi_{p,\lambda}(T)\ \ge\ M-\lambda\ln p\,\kappa_p(T).\ }
+\]
 
 *上界.* 记 \(X=g^*T\)，\(A(\pi)=s\sum\theta_kH(\pi_k)\)，\(E(\pi)=\sum\pi_xv_p(X_x)\)，\(\Delta=\Delta(\operatorname{supp}X)\)。因三个 \(\theta_k>0\)，\(A(\pi)\le M\)，等号当且仅当三条边缘都均匀，所以 \(\arg\max A=P(\operatorname{supp}X)\)，\(\min_{\arg\max A}E=m_p(X)=\kappa_p(T)=:\kappa\)。取 \(F_\lambda(X)\) 的最优 \(\pi_\lambda\)。由下界 \(A(\pi_\lambda)-\lambda\ln p\,E(\pi_\lambda)\ge M-\lambda\ln p\,\kappa\)，得 \(A(\pi_\lambda)\to M\)，所以 \(\pi_\lambda\) 的极限点都在 \(\arg\max A\) 中；\(E\) 在 \(\Delta\) 上连续（支撑上赋值有限），故 \(\liminf_{\lambda\to0}E(\pi_\lambda)\ge\kappa\)。于是
 \[
 \frac{F_\lambda(X)-M}{\lambda}+\kappa\ln p=\frac{A(\pi_\lambda)-M}{\lambda}+\ln p\,(\kappa-E(\pi_\lambda))\le\ln p\,(\kappa-E(\pi_\lambda)),
 \]
-上极限 \(\le0\)。结合下界，\(F_\lambda(X)=M-\lambda\ln p\,\kappa+o(\lambda)\)，而 \(\Pi_{p,\lambda}(T)\le F_\lambda(X)\)。∎
+上极限 \(\le0\)。结合下界，\(F_\lambda(X)=M-\lambda\ln p\,\kappa+o(\lambda)\)，而 \(\Pi_{p,\lambda}(T)\le F_\lambda(X)\)。
+
+*合并.* 统一下界与上界给出 \(M-\lambda\ln p\,\kappa\le\Pi_{p,\lambda}(T)\le M-\lambda\ln p\,\kappa+o(\lambda)\)。∎
 
 **推论 2.2（单位基钉住）.** 若 \(m_p(T)=v_p(f(T))/d\)，则 \(\kappa_p(T)=v_p(f(T))/d\)：一阶斜率由 \(g=\mathrm{id}\) 处的线性规划精确确定。
 
@@ -130,7 +139,7 @@ m_p(X)=\min\Bigl\{\sum_x\pi_xv_p(X_x):\ \pi\in\Delta(\operatorname{supp}X),\ \te
 - \(\mathrm{Det}(T_p)=4p\)（Cayley 公式中只有 \(4a_{000}a_{011}a_{101}a_{110}\) 一项非零）。所以 \(v_p(\mathrm{Det})=1\)（\(p\) 奇）或 \(3\)（\(p=2\)）；对奇素数 \(\ell\ne p\)，\(\mathrm{Det}\) 是 \(\ell\)-进单位，由引理 1.2 在 \(\ell\) 处没有局部损失。
 - 模 \(p\) 约化 \(\bar T_p=e_{011}+e_{101}+e_{110}=:W'\)，即 W 张量（每条腿交换 \(0\leftrightarrow1\)，交换矩阵在 \(\mathrm{GL}_2(\mathbb Z_p)\) 中）。**支撑变化**：\(\operatorname{supp}T_p\) 有 4 个点，\(\operatorname{supp}\bar T_p\) 丢掉 \(000\)，剩 3 个点。
 - 脚本 (C)：系数 \(\{0,1,p,p^2\}\) 的全部 2×2×2 张量中，\(p=3\) 时 \(v_3(\mathrm{Det})=1\) 的有 1172 个，全部是 W 型。\(p=2\) 时 \(v_2(\mathrm{Det})\ne1\) 对一切整张量成立：\(\mathrm{Det}=\beta^2-4\det A\det B\equiv\beta^2\pmod 4\)，\(\beta\) 奇则 \(\mathrm{Det}\) 奇，\(\beta\) 偶则 \(4\mid\mathrm{Det}\)。
-- **支撑最小性.** \(v_p(\mathrm{Det}(T))=1\) 的整张量至少有 4 个支撑点。由引理 1.1，\(\mathrm{Det}\) 的单项式是平衡的 4 元多重集；支撑 \(\le3\) 个点时，唯一可能非零的单项式是一对对径点（\(x\) 与其补 \(\bar x\)）的平方 \(T_x^2T_{\bar x}^2\)，而 3 个点至多含一对对径点。所以 \(\mathrm{Det}=\pm\)（系数）\(\cdot(T_xT_{\bar x})^2\)，其中 Cayley 公式里平方项的系数是 1，故 \(\mathrm{Det}=(T_xT_{\bar x})^2\) 或 0，\(v_p\) 为偶数或 \(\infty\)。\(T_p\) 有 4 个点，达到下限。
+- **支撑最小性**（第四周审核修订：限定范围）. 在 2×2×2 整张量中，Cayley 超行列式赋值为 1（\(v_p(\mathrm{Det}(T))=1\)）的张量至少有 4 个支撑点；\(T_p\) 在这一类中达到最小值。这不是对一切维数、一切张量的绝对最小性断言。由引理 1.1，\(\mathrm{Det}\) 的单项式是平衡的 4 元多重集；支撑 \(\le3\) 个点时，唯一可能非零的单项式是一对对径点（\(x\) 与其补 \(\bar x\)）的平方 \(T_x^2T_{\bar x}^2\)，而 3 个点至多含一对对径点。所以 \(\mathrm{Det}=\pm\)（系数）\(\cdot(T_xT_{\bar x})^2\)，其中 Cayley 公式里平方项的系数是 1，故 \(\mathrm{Det}=(T_xT_{\bar x})^2\) 或 0，\(v_p\) 为偶数或 \(\infty\)。\(T_p\) 有 4 个点，达到下限。
 
 ### 3.2 筛选条件：当且仅当三个 \(\theta_k>0\)
 
@@ -254,6 +263,18 @@ m_p(X)=\min\Bigl\{\sum_x\pi_xv_p(X_x):\ \pi\in\Delta(\operatorname{supp}X),\ \te
 
 **没有一项申请 A1。** 候选仍是「上界型泛函候选」，不称谱点、局部价格或 ATG 接口。
 
+### 8.1 本项目独立证明与依赖经典定理的结论（第四周审核修订）
+
+| 本项目独立证明（L0，手写，待审核升级） | 依赖经典定理、本项目未复核（**不计入本项目独立成果**） |
+|---|---|
+| 引理 1.1、1.2、1.5；命题 1.3、1.4 | W 的大 \(\lambda\) 闭合 \(\Pi_{p,\lambda}(T_p)=s\,w(\theta)\)（\(\mu\ge\mu_0\)）：依赖 Strassen 斜张量定理 |
+| 定理 2.1（含统一下界）、推论 2.2、2.3 | W 对照的值 \(\Pi_{p,\lambda}(W)=s\,w(\theta)\)：同上 |
+| 命题 3.1（筛选当且仅当不共线）、3.2、推论 3.3（\(p\) 奇） | O2 条件特例（§5 第 1 条）：依赖 Strassen 直和可加性 |
+| 命题 3.4 的 (a)(b)(c)（上下界、阈值） | |
+| 命题 4.1（\(S_p\)） | |
+| §5 第 3 条（维数不成比例时直和上半不变式全为零） | |
+| 命题 7.1（K5 上界） | |
+
 ## 9. 脚本记录
 
 `python3 scripts/degenerate_check.py`（本机 Python 3.8.2，约 130 秒）。输出分两段：EXACT（精确断言 10681 条，0 失败）与 FLOATING POINT（浮点断言 7 条，0 失败）。
@@ -280,8 +301,8 @@ m_p(X)=\min\Bigl\{\sum_x\pi_xv_p(X_x):\ \pi\in\Delta(\operatorname{supp}X),\ \te
 | 审核要求的最小张量 | 找到：\(T_p\)（2×2×2）、\(S_p\)（2×2×3）。一阶影响精确，筛选条件成立 |
 | \(T_p\) 中间段 \(0<\mu<\mu_0\) | 只有上下界 |
 | \(T_p\) 大 \(\lambda\) 端 | 条件于 Strassen |
-| \(\kappa_2(T_2)\) | 未定，\([1/4,3/4]\) |
-| O1–O5 | 全部开放；O2 有条件特例，无反例 |
+| \(\kappa_2(T_2)\) | 未定，\([1/4,3/4]\)。（第四周：\(=1/4\)，见 `Week04/Theory.md` 命题 4.1） |
+| O1–O5 | 全部开放；O2 有条件特例，无反例。（第四周：O2 一阶情形见 `Week04/Theory.md` 定理 6.2、推论 6.3） |
 | cw₂ 饱和性 | 未证 |
 
 本周在此停下，等待审核。第四周按计划是阶段审计；是否先做 O2 或 \(T_p\) 中间段，请审核决定。
