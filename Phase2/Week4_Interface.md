@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 状态 | **待审核**（L0：手写证明 + 精确核对，未经独立审核） |
+| 状态 | **A−，有条件通过**（[`Audit/Phase2_Week4_Review.md`](../Audit/Phase2_Week4_Review.md)）：W4.1–W4.10 通过，可归档；W4.11、W4.12 保持开放。提交 `1e03c0d`（CI #17，run 51240812199，成功）。本次只按审核补写适用范围，不改数学内容 |
 | 主线 | 按第三周审核建议（`Audit/Phase2_Week3_Review.md` §3）：**不构造新泛函**，研究平方逼近量（\(\kappa_L\)、\(U_L\)）在张量积、直和下的行为；不能证明的兼容性如实记为结构性限制。在此基础上按计划 §4.3 给出 E1–E5 的状态 |
 | 范围 | 块为 2×2×2，\(\mathrm{Det}\ne0\)；\(T\otimes U\)、\(T\oplus U\) 为 4×4×4。§2 的引理与定理 W4.3 对一切 \(n\) 成立；定理 W4.9 对一切格式成立。不做其他格式的系统计算 |
 | 依赖 | 第零步：命题 S0.3、§3；第一周 A、B 层：定义 W1.1、引理 W1.3、W1.5，定理 W1.7，命题 W1.8；第二周命题 W2.10；第三周推论 W3.3、W3.5；第一阶段 `Week04/Theory.md` :: 命题 6.1、定理 5.1。经典工具：线性规划强对偶与 Farkas 引理（与定理 W1.12 第二、三步相同）、Kronecker 积的行列式公式。**不依赖第一周 C 层，不依赖 Kempf、Seshadri（第一阶段命题 6.7）** |
@@ -19,11 +19,11 @@
 | 引理 W4.1、W4.2 | 离散赋值环上列变换三角化；存在 \(w\in\mathcal O_K^n\) 使 \(\sum_iv((Mw)_i)\le v(\det M)\)，各项非零。**对任意剩余域（含 \(\mathbb F_2\)）成立** | HAND PROOF |
 | **定理 W4.3（\(\langle n\rangle\) 的 \(p\)-进半稳定性）** | 对任意 \(p\)、有限 \(K/\mathbb Q_p\)、\(h\in\prod_k\mathrm{GL}_n(K)\)：\(n\cdot\min_xv((h\langle n\rangle)_x)\le\sum_kv(\det h_k)\)。能量形式：推论 W4.3′ | HAND PROOF |
 | 引理 W4.4（GHZ 轨道） | 域 \(F\supseteq\mathbb Q_p\)，\(\sqrt{\mathrm{Det}\,T}\in F\)，\(\mathrm{Det}\,T\ne0\)：\(T=h\cdot\mathrm{GHZ}\)，\(h\in\mathrm{GL}_2(F)^3\)，\((\prod\det h_k)^2=\mathrm{Det}\,T\)；构造性 | HAND PROOF |
-| **定理 W4.5（2×2×2 的第二、三层）** | 对**一切** \(p\) 与**一切** \(\mathrm{Det}\,T\ne0\) 的 2×2×2 张量（含模 \(p\) 秩 1）：存在 \(\zeta\)，\(\zeta^4=\mathrm{Det}\,T\)，使 \(\kappa_{\mathbb Q_p(\zeta)}(T)=\nu_p(T)\)。故 \(\kappa_p^\infty=\nu_p\)，由 \([L:\mathbb Q_p]\le4\) 的 \(L\) 达到；**2×2×2 不存在持久严格亏量** | HAND PROOF；79 个张量的 EXACT CERTIFICATE |
+| **定理 W4.5（2×2×2 的第二、三层）** | 对**一切** \(p\) 与**一切** \(\mathrm{Det}\,T\ne0\) 的 2×2×2 张量（含模 \(p\) 秩 1）：存在 \(\zeta\)，\(\zeta^4=\mathrm{Det}\,T\)，使 \(\kappa_{\mathbb Q_p(\zeta)}(T)=\nu_p(T)\)。故 \(\kappa_p^\infty=\nu_p\)，由 \([L:\mathbb Q_p]\le4\) 的 \(L\) 达到；**2×2×2 不存在持久严格亏量**。**只对 2×2×2；不是一般格式的第二层定理** | HAND PROOF；79 个张量的 EXACT CERTIFICATE |
 | 命题 W4.6（超可加） | \(m_L(X\otimes Y)=m_L(X)+m_L(Y)\)，\(m_L(X\oplus Y)=\frac12(m_L(X)+m_L(Y))\)；故 \(\kappa_L(T\otimes U)\ge\kappa_L(T)+\kappa_L(U)\)，\(\kappa_L(T\oplus U)\ge\frac12(\kappa_L(T)+\kappa_L(U))\) | HAND PROOF（第一阶段命题 6.1 移到 \(\mathcal O_L\)） |
 | **定理 W4.7（上界，不用 4×4×4 不变式）** | 一切 \(p\)、\(L\)、\(g\in\prod\mathrm{GL}_4(\mathcal O_L)\)：\(m_L(g(T\otimes U))\le\nu_p(T)+\nu_p(U)\)，\(m_L(g(T\oplus U))\le\frac12(\nu_p(T)+\nu_p(U))\) | HAND PROOF |
-| **推论 W4.8（E2、E3 的 \(\kappa^\infty\) 层）** | \(\kappa_p^\infty(T\otimes U)=\kappa_p^\infty(T)+\kappa_p^\infty(U)\)，\(\kappa_p^\infty(T\oplus U)=\frac12(\kappa_p^\infty(T)+\kappa_p^\infty(U))\)，有限达到。\(p\) 奇且两块模 \(p\) 秩 \(\ge2\) 时在 \(\mathbb Q_p\) 上已成立：**第一阶段定理 6.6 去掉条件 (U\(_p\))** | HAND PROOF |
-| **定理 W4.9（限制标量）** | \(K/\mathbb Q_p\) 完全分歧、次数 \(e\)，\(S_K\) 为 \(\mathcal O_K=\mathbb Z_p[\pi]\) 在基 \(1,\dots,\pi^{e-1}\) 下的结构张量。对任意格式的 \(T\)：\(\kappa_p(T\otimes S_K)\ge\kappa_K(T)+\frac{e-1}{2e}\) | HAND PROOF；EXACT CERTIFICATE（两例） |
+| **推论 W4.8（E2、E3 的 \(\kappa^\infty\) 层）** | \(\kappa_p^\infty(T\otimes U)=\kappa_p^\infty(T)+\kappa_p^\infty(U)\)，\(\kappa_p^\infty(T\oplus U)=\frac12(\kappa_p^\infty(T)+\kappa_p^\infty(U))\)，有限达到。\(p\) 奇且两块模 \(p\) 秩 \(\ge2\) 时在 \(\mathbb Q_p\) 上已成立：**第一阶段定理 6.6 去掉条件 (U\(_p\))**。数值上与超行列式的乘法性一致，不产生超出 \(\nu_p\) 的局部信息 | HAND PROOF |
+| **定理 W4.9（限制标量）** | \(K=\mathbb Q_p(\pi)\)，\(\pi\) 是 \(e\) 次 Eisenstein 多项式的根（故 \(K\) 完全分歧；不是任意有限扩张），\(S_K\) 为 \(\mathcal O_K=\mathbb Z_p[\pi]\) 在基 \(1,\dots,\pi^{e-1}\) 下的结构张量。对任意格式的 \(T\)：\(\kappa_p(T\otimes S_K)\ge\kappa_K(T)+\frac{e-1}{2e}\) | HAND PROOF；EXACT CERTIFICATE（两例） |
 | **推论 W4.10（有限层的严格超可加）** | \(p=2\)，\(K\) 为六个分歧二次域之一：\(\kappa_K(T)>\kappa_2(T)\Rightarrow\kappa_2(T\otimes S_K)>\kappa_2(T)+\kappa_2(S_K)\)。例：\(\kappa_2(T_2\otimes T_2)\ge1>\frac12\)；\(\kappa_2(T_2\otimes S_{\mathbb Q_2(i)})\ge\frac58>\frac12\)。**\(\kappa_p\) 在张量积下不可加** | HAND PROOF + EXACT CERTIFICATE |
 | 猜想 W4.11 | \(p=2\)，2×2×2 的 \(T\)（模 2 秩 \(\ge2\)），\(K\) 分歧二次：\(\kappa_2(T\otimes S_K)=\kappa_K(T)+\frac14\) | 开放；REPORT ONLY（3 例） |
 | 问题 W4.12 | 有限层直和：\(\kappa_L(T\oplus U)=\frac12(\kappa_L(T)+\kappa_L(U))\)？\(\kappa_2(T_2\oplus T_2)\in[\frac14,\frac34]\) | 开放；REPORT ONLY（3 例都停在平均值） |
@@ -118,6 +118,8 @@ s=(\zeta h_1^{-1},\ h_2^{-1},\ h_3^{-1})\in\mathrm{SL}_2(L)^3\qquad(\det(\zeta h
 \]
 则 \(sT=\zeta\cdot\mathrm{GHZ}\)，\(\min_xv((sT)_x)=v(\zeta)=v_p(D)/4\)。由命题 W1.8，\(\kappa_L(T)\ge v_p(D)/4\)；由定理 W1.7 与命题 S0.3，\(\kappa_L(T)\le\nu_p(T)=v_p(D)/4\)。∎
 
+**适用范围（第四周审核）.** 定理 W4.5 只对 2×2×2、\(\mathrm{Det}\,T\ne0\)；不是一般格式的第二层定理。
+
 **说明.**
 1. *与 C 层的关系.* 对 2×2×2，第一周 C 层要回答的第二层（\(\kappa_p^\infty=\nu_p\)）现在有独立的初等证明，不依赖 Burnol–Maculan、Kempf 或 Kempf–Ness。C 层对一般格式的结论等级不变。
 2. *与第二、三周的一致性.* 模 2 秩 \(\ge2\) 时第三周已证 \(L=\mathbb Q_2(\sqrt D)\)（\(e\le2\)）就够；定理 W4.5 的 \(e\le4\) 是对**一切**张量（含秩 1）的统一界，对秩 \(\ge2\) 不是最优。\(T_2\)：\(\zeta=2^{3/4}\)，\(L=\mathbb Q_2(2^{1/4})\supseteq\mathbb Q_2(\sqrt2)\)，与命题 W2.10 一致。\(p\) 奇、模 \(p\) 秩 1（第一阶段猜想 5.3）的第二层也由此得到。
@@ -151,6 +153,8 @@ m_L\bigl(g(T\otimes U)\bigr)\le\nu_p(T)+\nu_p(U),\qquad m_L\bigl(g(T\oplus U)\bi
 3. \(p=2\)，两块模 2 秩 \(\ge2\) 且 \(\delta(\mathrm{Det}\,T)=\delta(\mathrm{Det}\,U)=0\)（推论 W3.3）：同 2，在 \(\mathbb Q_2\) 上成立。
 
 *证明.* 1：\(\ge\) 由命题 W4.6 在 \(L\) 上与定理 W4.5（\(\kappa_L=\nu\) 对两块）；\(\le\) 由定理 W4.7 对一切 \(L\)。2、3：两块在 \(\mathbb Q_p\) 上已有 \(\kappa_p=\nu_p\)（定理 5.1；推论 W3.3），同样夹逼。∎
+
+**边界（第四周审核）.** 推论 W4.8 第 1 条中 \(\kappa_p^\infty=\nu_p=\frac14v_p(\mathrm{Det})\)，所以稳定化后的可加性与超行列式的乘法性一致。它证明了运算兼容性，但没有产生超出不变式赋值的局部信息，不能认定为 ATG 新价格的构造。
 
 **O2 一阶的适用范围（计划第四周第 3 条）.** 第一阶段推论 6.3 的条件是 \(\kappa^\infty=\kappa_p\)（对两块）。由定理 W4.5，对 2×2×2 块这个条件等价于 \(\kappa_p=\nu_p\)：\(p\) 奇时模 \(p\) 秩 \(\ge2\) 即可；\(p=2\) 时模 2 秩 \(\ge2\) 且 \(\delta=0\)。\(T_2\) 不满足条件；\(T_2\oplus T_2\) 的一阶 O2 等价于 \(\kappa_2(T_2\oplus T_2)=\frac14\)，即问题 W4.12 的一个特例，仍开放。第一阶段 §6.1 的一阶改写需要「对一切 \(g\) 有均匀边缘分布且 \(m\) 有上界」，定理 W4.7 对 \(T\otimes U\)、\(T\oplus U\) 给出这两点。（\(\Pi_{p,\lambda}\) 及其一阶改写是第一阶段的结论，第二阶段没有复核，这里只说明条件如何变化。）
 
@@ -194,6 +198,8 @@ Y^{(1)}_{(a,i)}=y^{(1)}_a-\tfrac ie+\bar a,\quad Y^{(2)}_{(b,j)}=y^{(2)}_b-\tfra
 \]
 
 *证明.* 对 \(g\in G(\mathcal O_K)\)：\(R(gT)=G\cdot R(T)=G\cdot(T\otimes S_K)\)，\(G\in G(\mathbb Z_p)\)（引理 W4.9b 1、2），故 \(\kappa_p(T\otimes S_K)\ge m_p(R(gT))\ge m_K(gT)+\frac{e-1}{2e}\)（3）。对 \(g\) 取上确界。∎
+
+**适用范围（第四周审核）.** 定理 W4.9 只对由 Eisenstein 多项式生成、取定整基 \(1,\pi,\dots,\pi^{e-1}\) 的完全分歧扩张陈述；\(S_K\) 依赖这组基（换基得到 \(\mathrm{GL}_e(\mathbb Z_p)^3\)-等价的张量，\(\kappa_p\) 不变）。非分歧或一般有限扩张没有对应的陈述。
 
 **解释.** \(T\otimes S_K\) 是把 \(T\) 看成 \(\mathcal O_K\) 上的张量后「限制标量」到 \(\mathbb Z_p\) 所得的张量。\(\mathcal O_K\) 上的变换都是 \(\mathbb Z_p\) 上的变换，所以 \(\mathbb Z_p\) 上的 \(T\otimes S_K\) 至少看得到 \(K\) 上的 \(T\) 的能量，外加基 \(1,\dots,\pi^{e-1}\) 的赋值差带来的 \(\frac{e-1}{2e}\)。
 
