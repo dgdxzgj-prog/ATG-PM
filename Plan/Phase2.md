@@ -9,7 +9,7 @@
 | 第二周 | **A−，有条件通过，已归档**（[`Audit/Phase2_Week2_Review.md`](../Audit/Phase2_Week2_Review.md)；[`Phase2/Week2_T2.md`](../Phase2/Week2_T2.md)） |
 | 第三周 | **A−，修订已完成**（[`Audit/Phase2_Week3_Review.md`](../Audit/Phase2_Week3_Review.md)；[`Phase2/Week3_General.md`](../Phase2/Week3_General.md)；修订在 `1e03c0d`） |
 | 第四周 | **A−，有条件通过**（[`Audit/Phase2_Week4_Review.md`](../Audit/Phase2_Week4_Review.md)）：W4.1–W4.10 通过，可归档；W4.11、W4.12 保持开放。成果 [`Phase2/Week4_Interface.md`](../Phase2/Week4_Interface.md)、`scripts/phase2_w4_check.py` 于 `1e03c0d` 提交（CI #17，run 51240812199，成功）；两项文档修订在本次提交完成，待确认 |
-| 阶段审计 | **终稿已提交，待独立裁定**（[`Audit/Phase2.md`](../Audit/Phase2.md)）：研究任务执行合格，ATG 接口未通过，建议结束当前 ATG 对接路线。审核原则上认可自审结论，**不批准直接进入下一阶段 ATG 几何研究** |
+| 阶段审计 | **终稿已提交**（[`Audit/Phase2.md`](../Audit/Phase2.md)，`52287c2`，CI #18）：研究任务执行合格，ATG 接口未通过，建议结束当前 ATG 对接路线。审核原则上认可自审结论，**不批准直接进入下一阶段 ATG 几何研究**。用户随后要求制定第三阶段计划（[`Plan/Phase3.md`](Phase3.md) V0，待审核） |
 
 | 项 | 内容 |
 |---|---|
@@ -33,7 +33,7 @@
 | 第二周（\(T_2\) 的扩张稳定化）+ 候选列表 \((e,f)\) 修订 | `01ddd16` | #15，run 51216609393，成功 | A−，有条件通过（`Audit/Phase2_Week2_Review.md`；审核意见误记为 `9c2a598`/#14） |
 | 第二周修订 + 第三周（平方逼近机制的推广） | `f1f8452` | #16，run 51229977494，成功 | A−，有条件通过（`Audit/Phase2_Week3_Review.md`） |
 | 第三周修订 + 第四周（张量积、直和与 ATG 接口评估）+ 阶段审计初稿 | `1e03c0d` | #17，run 51240812199，成功 | 第四周 A−，有条件通过；阶段审计原则上认可，不批准直接进入下一阶段（`Audit/Phase2_Week4_Review.md`） |
-| 第四周修订（计划头部、提交记录、范围说明）+ 阶段审计终稿 | 本次提交（提交号与 CI 记入下一次提交） | 待运行 | 待审核 |
+| 第四周修订（计划头部、提交记录、范围说明）+ 阶段审计终稿 | `52287c2` | #18，run 51245496450，成功 | 用户意见（`Audit/Phase3_PlanGuidance.md`）：据此制定第三阶段计划；当前 ATG 对接路线结束（待在第三阶段计划审核中确认） |
 
 **RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。** 第二阶段是一个独立的算术张量几何研究，不是 RH 证明路线；任何结果都不写成 RH 进展。外部 `openai/math` 内容一律「外部声称，本项目未复核」，不复制、不导入；外部 gain 是两种几何张量价格之差，不是 von Neumann 熵。「Z(β)=tr e^{-βH}=ζ(β) 不意味着谱含零点信息」。不宣称新谱点、新乘积公式。
 
