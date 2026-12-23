@@ -374,7 +374,7 @@
 
 **RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。**
 
-## 2026-12-23 · 第二周审核与修订；第三周：平方逼近机制的推广（待审核）
+## 2026-12-23 · 第二周审核与修订；第三周：平方逼近机制的推广（已审核：A−，有条件通过；提交 `f1f8452`，CI #16）
 
 记录：第二周 `01ddd16` 对应 CI #15，run 51216609393，成功。（审核意见写作「当前提交 `9c2a598`，CI #14」；`9c2a598` 是计划 V1.2.1，第二周实际在 `01ddd16`。）
 
@@ -397,6 +397,36 @@
 ### 脚本
 
 新增 `scripts/phase2_w3_check.py`：2058 exhaustive + 576 certificate + 768 sample = 3402 条断言，全部通过。全部 9 个脚本重跑通过。
+
+不写 Lean，不修改 ANTP-RH。在此停下等待审核。
+
+**RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。**
+
+## 2026-12-23 · 第三周审核与修订；第四周：张量积、直和与 ATG 接口评估；阶段审计（待审核）
+
+记录：第三周 `f1f8452` 对应 CI #16，run 51229977494，成功。
+
+### 第三周审核：A−，有条件通过
+
+意见整理存档于 `Audit/Phase2_Week3_Review.md`。W3.1–W3.4、W3.6、W3.7 通过；W3.5、W3.8 须写明 \(\mathrm{Det}\,T\ne0\)；建议补写 W3.2 第 4 步 \(B'\ne0\)。修订（`Phase2/Week3_General.md`）：W3.5 的 §0 行与首句写明「模 2 秩 \(\ge2\) 且 \(\mathrm{Det}\,T\ne0\)」，第 5 条加范围限定；W3.8 改为「对任意有限扩张 \(L/\mathbb Q_2\)、任意 \(T\in\mathcal O_L^8\)，若 \(T\not\equiv0\pmod\pi\) 且 \(\mathrm{Det}\,T\ne0\)……」，并写明 24 个样本不说明普遍性；W3.2 第 4 步补写反证（\(B'=0\Rightarrow B=c^*I\Rightarrow t=2c^*\Rightarrow z^*=0\Rightarrow D_0=0\)）。不重做计算。
+
+### 第四周结果（`Phase2/Week4_Interface.md`，L0，待审核）
+
+按审核建议：不构造新泛函，研究平方逼近量在 \(\otimes\)、\(\oplus\) 下的行为。
+- **定理 W4.3**：单位张量 \(\langle n\rangle\) 的 \(p\)-进半稳定性，\(n\min v(h\langle n\rangle)\le\sum v(\det h_k)\)，对任意 \(p\)（含剩余域 \(\mathbb F_2\)）。
+- **定理 W4.5**：一切 \(p\)、一切 \(\mathrm{Det}\ne0\) 的 2×2×2 张量（含模 \(p\) 秩 1）：\(\kappa_{\mathbb Q_p(\zeta)}(T)=\nu_p(T)\)，\(\zeta^4=\mathrm{Det}\,T\)。故 \(\kappa^\infty=\nu_p\)，\([L:\mathbb Q_p]\le4\) 达到，无持久严格亏量；不依赖 C 层。
+- **定理 W4.7、推论 W4.8**：\(\kappa^\infty\) 在 2×2×2 块的 \(\otimes\) 下可加、\(\oplus\) 下平均；\(p\) 奇时第一阶段定理 6.6 去掉条件 (U\(_p\))；不用 4×4×4 不变式。
+- **定理 W4.9、推论 W4.10**：限制标量给出 \(\kappa_p(T\otimes S_K)\ge\kappa_K(T)+\frac{e-1}{2e}\)；\(\kappa_2(T_2\otimes T_2)\ge1>\frac12=2\kappa_2(T_2)\)。**\(\kappa_p\) 在张量积下不可加（结构受阻）**，记为结构性限制。
+- 开放：猜想 W4.11（\(\kappa_2(T\otimes S_K)=\kappa_K(T)+\frac14\)）、问题 W4.12（有限层直和）。
+- E4：两个严格陈述，都归结为 \(\mathrm{Det}\) 的分解与 2-进平方类。
+
+### 阶段审计（`Audit/Phase2.md`，项目方建议，由审核决定）
+
+研究任务执行合格；未取得非平凡新定理（N1、N4 不满足）；E1 的 A、B 层建议通过，E2、E3、E4 建议不计为接口通过，E5 不设。建议不进入「下一阶段 ATG 几何研究」；是否继续由审核决定。
+
+### 脚本
+
+新增 `scripts/phase2_w4_check.py`：1 exhaustive + 83 certificate + 874 sample = 958 条断言，全部通过。全部 10 个脚本以 `python3 -B` 重跑通过。
 
 不写 Lean，不修改 ANTP-RH。在此停下等待审核。
 

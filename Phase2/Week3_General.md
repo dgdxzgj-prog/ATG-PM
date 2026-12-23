@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 状态 | **待审核**（L0：手写证明 + 精确核对，未经独立审核） |
+| 状态 | **A−，有条件通过；已按审核意见修订，归档**（`Audit/Phase2_Week3_Review.md`）。修订三处，不改证明与脚本：推论 W3.5 与猜想 W3.8 写明 \(\mathrm{Det}\,T\ne0\)；定理 W3.2 第 4 步补写 \(B'\ne0\) 的反证 |
 | 范围 | 格式只做 2×2×2，\(p=2\)；\(p\) 奇只作对照（§7）。不涉及 4×4×4 及张量积、直和后的格式 |
 | 依赖 | 第零步：引理 S0.4、§2.1 (iv)；第一周 A、B 层：定义 W1.1、引理 W1.3、W1.5；第二周：W2.5（只作一致性核对，不作前提）。**不依赖第一周 C 层**；**不依赖顶点引理 B4**（上界用 \(\pi_c\)，下界用显式对偶权） |
 | 脚本 | `scripts/phase2_w3_check.py`（Python 3.8 标准库，不导入其他脚本） |
@@ -26,10 +26,10 @@ U_L(D)=\min\bigl(v(D),\ \sigma_D(L)-2\bigr).
 | 引理 W3.4（归约与 Hensel） | \(\min(v(D-y^2),v(D)+2)\) 只依赖 \(y\bmod2^M\mathcal O_L\)（\(M\ge v(D)+1\)）；\(\sqrt D\notin L\Rightarrow\sigma_D(L)\le v(D)+2\) 且取到 | HAND PROOF |
 | **定理 W3.2（精确公式）** | 若某条腿的二元型 \(Q_k(T)\not\equiv0\pmod{\pi_L}\)（「模 \(\pi\) 秩 \(\ge2\)」），则 \(\kappa_L(T)=U_L(\mathrm{Det}\,T)/4\)，由显式 \(g\) 取到 | HAND PROOF；每个实例的构造为 EXACT CERTIFICATE |
 | 推论 W3.3（\(L=\mathbb Q_2\)） | \(4\kappa_2(T)=v(D)-\delta\)，\(\delta=2\)（\(v(D)\) 奇）、\(1\)（\(v(D)\) 偶且 \(D/2^{v(D)}\equiv3\bmod4\)）、\(0\)（其余） | HAND PROOF + EXACT EXHAUSTIVE（\(|D|\le2048\)） |
-| 推论 W3.5（稳定化） | 模 2 秩 \(\ge2\) 的整张量：\(\kappa_{\mathbb Q_2(\sqrt D)}(T)=\nu_2(T)\)；\(\kappa_2(T)=\nu_2(T)\iff\mathbb Q_2(\sqrt D)/\mathbb Q_2\) 平凡或非分歧；**统一界**：每个这样的 \(T\) 都在某个 \(e_L\le2\)、\(f_L=1\) 的 \(L\) 上达到 \(\nu_2\)；亏量 \(\nu_2-\kappa_2\in\{0,\frac14,\frac12\}\) | HAND PROOF |
+| 推论 W3.5（稳定化） | 模 2 秩 \(\ge2\)、\(\mathrm{Det}\,T\ne0\) 的整张量：\(\kappa_{\mathbb Q_2(\sqrt D)}(T)=\nu_2(T)\)；\(\kappa_2(T)=\nu_2(T)\iff\mathbb Q_2(\sqrt D)/\mathbb Q_2\) 平凡或非分歧；**统一界**：每个这样的 \(T\) 都在某个 \(e_L\le2\)、\(f_L=1\) 的 \(L\) 上达到 \(\nu_2\)；亏量 \(\nu_2-\kappa_2\in\{0,\frac14,\frac12\}\) | HAND PROOF |
 | 推论 W3.6（二次序） | \(\kappa_2(\langle O\rangle)=\bigl(2v_2(\mathfrak f)+[2\mid d_K]\bigr)/4\)（\(\operatorname{disc}O=\mathfrak f^2d_K\)） | HAND PROOF（经典算术字典，不计新颖性） |
 | 注 W3.7（\(p\) 奇） | 同一机制在 \(p\) 奇时消失（4 是单位）；第一阶段定理 5.1 的证明在 \(\mathcal O_L\) 上逐字成立，无扩张增益 | HAND PROOF（逐行核对） |
-| 猜想 W3.8（模 2 秩 1） | 一切 \(T\not\equiv0\pmod\pi\) 都有 \(\kappa_L(T)=U_L(D)/4\) | 开放；REPORT ONLY 证据 |
+| 猜想 W3.8（模 2 秩 1） | 一切 \(T\not\equiv0\pmod\pi\) 且 \(\mathrm{Det}\,T\ne0\) 的 \(T\) 都有 \(\kappa_L(T)=U_L(D)/4\) | 开放；REPORT ONLY 证据 |
 
 **对审核的三个问题的回答.**
 1. *平方逼近机制能否推广到其他 2×2×2 张量？* **能**，对全体「模 \(\pi\) 秩 \(\ge2\)」的张量（定理 W3.2），以及它们的 \(\pi\) 倍（§5 末）。\(T_2\) 是特例。
@@ -98,7 +98,7 @@ v(\mathrm{Det}\,X-S^2)\ge2+a .
 \]
 **逐点恒等式** \(\Phi=\Psi\)（对一切 \(z\in\mathcal O_L\)）：若 \(2v(z)<v(D_0)\)，则 \(v(D_0-z^2)=2v(z)\)，两边都是 \(2v(z)-2\)；若 \(2v(z)>v(D_0)\)，则 \(v(D_0-z^2)=v(D_0)\)，两边都是 \(v(D_0)-2\)；若 \(2v(z)=v(D_0)\)，两边字面相同。
 由引理 W3.4，\(\sup_y\Psi(y)=U_L(D_0)\) 由某个 \(z^*\) 取到。又 \(\Psi(t)=\min(v(D_0),v(4\det B)-2)\ge0\)，所以 \(\Psi(z^*)\ge0\)，\(v(D_0-z^{*2})\ge2\)。因 \(D_0\equiv t^2\pmod4\)，\(v(t^2-z^{*2})\ge2\)；若 \(v(z^*-t)<1\)，则 \(v(z^*+t)=v((z^*-t)+2t)=v(z^*-t)\)，\(v(t^2-z^{*2})<2\)，矛盾。故 \(z^*\equiv t\pmod{2\mathcal O_L}\)，\(c^*=(t-z^*)/2\in\mathcal O_L\)。令 \(B'=B-c^*I\)。
-4. *\(B'\) 模其容量不是数量矩阵.* \(B'\ne0\)（否则 \(D_0=z^{*2}-4\det B'=0\)）。取 \(B'\) 中赋值最小的一个元素 \(\mu\)，\(s=v(\mu)\)，\(C=B'/\mu\in M_2(\mathcal O_L)\)，\(\bar C\ne0\)。设 \(\bar C=\bar\lambda I\)（\(\bar\lambda\ne0\)），取提升 \(\lambda\)。则 \(v(\det B')=2s\)，\(\Phi(z^*)\le v(\det B')=2s\)。令 \(c'=c^*+\mu\lambda\)，\(B''=B-c'I=\mu(C-\lambda I)\)，元素赋值都 \(\ge s+1/e_L\)，于是 \(\Phi(t-2c')\ge\min(2s+2/e_L,\ 2s+2/e_L)>2s\ge\Phi(z^*)\)。但 \(\Phi(t-2c')=\Psi(t-2c')\le U_L(D_0)=\Psi(z^*)=\Phi(z^*)\)，矛盾。所以 \(\bar C\) 不是数量矩阵。
+4. *\(B'\) 模其容量不是数量矩阵.* \(B'\ne0\)：若 \(B'=0\)，则 \(B=c^*I\)，于是 \(t=\operatorname{tr}B=2c^*\)，从而 \(z^*=t-2c^*=0\)；由 (P)，\(4\det(B-c^*I)=z^{*2}-D_0\)，左边为 0，得 \(D_0=0\)，与 \(D\ne0\)、\(D=\epsilon^2D_0\) 矛盾。取 \(B'\) 中赋值最小的一个元素 \(\mu\)，\(s=v(\mu)\)，\(C=B'/\mu\in M_2(\mathcal O_L)\)，\(\bar C\ne0\)。设 \(\bar C=\bar\lambda I\)（\(\bar\lambda\ne0\)），取提升 \(\lambda\)。则 \(v(\det B')=2s\)，\(\Phi(z^*)\le v(\det B')=2s\)。令 \(c'=c^*+\mu\lambda\)，\(B''=B-c'I=\mu(C-\lambda I)\)，元素赋值都 \(\ge s+1/e_L\)，于是 \(\Phi(t-2c')\ge\min(2s+2/e_L,\ 2s+2/e_L)>2s\ge\Phi(z^*)\)。但 \(\Phi(t-2c')=\Psi(t-2c')\le U_L(D_0)=\Psi(z^*)=\Phi(z^*)\)，矛盾。所以 \(\bar C\) 不是数量矩阵。
 5. *友矩阵.* 非数量的 \(\bar C\) 有循环向量 \(\bar v\in\{e_0,e_1,e_0+e_1\}\)（若 \(e_0,e_1\) 都是特征向量，特征值不同时 \(e_0+e_1\) 循环，相同时 \(\bar C\) 为数量矩阵）。\(P=[v\ \ Cv]\in\mathrm{GL}_2(\mathcal O_L)\)。腿 2 作用 \(P^{-1}\)，腿 3 作用 \(P^{\mathsf T}\)：切片 \(I\) 不变，由 Cayley–Hamilton，
 \[
 P^{-1}B'P=\begin{pmatrix}0&-\det B'/\mu\\ \mu&\operatorname{tr}B'\end{pmatrix}.
@@ -125,12 +125,12 @@ y^{(1)}=(c,-c),\quad y^{(2)}=(-q,q),\quad y^{(3)}=(q,-q),\qquad q=\begin{cases}(
 
 这是第一阶段定理 5.1 在 \(p=2\) 的对应：第 3 步（\(c=\operatorname{tr}/2\)）在 \(p=2\) 不能做，损失恰为 \(\delta/4\in\{0,\frac14,\frac12\}\)。\(T_2\)：\(D=8\)，\(\delta=2\)，\(\kappa_2=1/4\)。
 
-**推论 W3.5（稳定化，模 2 秩 \(\ge2\) 的整张量）.**
+**推论 W3.5（稳定化）.** 本推论各条都只对**模 2 秩 \(\ge2\) 且 \(\mathrm{Det}\,T\ne0\)** 的整张量 \(T\) 陈述（\(D=\mathrm{Det}\,T\)；\(\nu_2(T)<\infty\) 与定理 W3.2 都要求 \(D\ne0\)），不覆盖超行列式为零的张量。
 1. \(\kappa_L(T)=\nu_2(T)\iff\sigma_D(L)\ge v(D)+2\iff\) 存在 \(y\in\mathcal O_L\) 使 \(v(D-y^2)\ge v(D)+2\)。
 2. \(\kappa_2(T)=\nu_2(T)\iff\delta=0\iff\mathbb Q_2(\sqrt D)/\mathbb Q_2\) 平凡或非分歧（\(D\in\mathbb Q_2^{\times2}(1+4\mathbb Z_2)\)）。
 3. 令 \(L_T=\mathbb Q_2(\sqrt D)\)。\(\sqrt D\in L_T\)，\(\sigma=\infty\)，\(\kappa_{L_T}(T)=\nu_2(T)\)。所以 \(\kappa_2^\infty(T)=\nu_2(T)\)（第二层，**对这一类张量独立于 C 层**），由有限扩张达到（第三层，情形 (c) 或已在 \(\mathbb Q_2\) 达到）。
 4. **统一界（计划 §3.3 Q2，对这一类）**：\(\delta>0\) 时 \(L_T\) 是分歧二次扩张（\(e=2,f=1\)）；\(\delta=0\) 时 \(\mathbb Q_2\) 已达到。所以每个模 2 秩 \(\ge2\) 的整张量都在某个 \(e_L\le2\)、\(f_L=1\)、\([L:\mathbb Q_2]\le2\) 的 \(L\) 上达到 \(\nu_2\)。\(E=2\) 对这一类是最优的（\(T_2\)，第二周 W2.4）。
-5. \(k\) 奇时：\(\kappa_L(T)>\kappa_2(T)\iff e_L\) 偶数（同第二周命题 W2.7 的证明：\(e_L\) 奇时 \(2v(y)\ne k\)；\(e_L\) 偶时取 \(y=\pi^{ke_L/2}z\)，\(z\) 为单位，使 \(v(D-y^2)>k\)）。\(k\) 偶、\(u\equiv3\pmod4\) 时 \(e_L\) 奇的扩张是否有增益，本周没有一般结论。
+5. （仍限于本推论的范围：模 2 秩 \(\ge2\)，\(D\ne0\)。）\(k\) 奇时：\(\kappa_L(T)>\kappa_2(T)\iff e_L\) 偶数（同第二周命题 W2.7 的证明：\(e_L\) 奇时 \(2v(y)\ne k\)；\(e_L\) 偶时取 \(y=\pi^{ke_L/2}z\)，\(z\) 为单位，使 \(v(D-y^2)>k\)）。\(k\) 偶、\(u\equiv3\pmod4\) 时 \(e_L\) 奇的扩张是否有增益，本周没有一般结论。
 
 **推论 W3.6（二次序的结构张量）.** \(\langle O\rangle\)（第一阶段 `Week04/Theory.md` §5.3）沿腿 1 的切片含 \(I\)，模 2 秩 \(\ge2\)。写 \(\operatorname{disc}O=\mathfrak f^2d_K\)（\(d_K\) 为基本判别式；\(\operatorname{disc}O\) 为平方时记 \(d_K=1\)）。由推论 W3.3：
 \[
@@ -144,7 +144,9 @@ y^{(1)}=(c,-c),\quad y^{(2)}=(-q,q),\quad y^{(3)}=(q,-q),\qquad q=\begin{cases}(
 
 三个 \(Q_k\) 都 \(\equiv0\pmod\pi\) 而 \(T\not\equiv0\pmod\pi\)（例如 \(T=e_{000}+2R\)）。这一性质在任何扩张中保持（系数赋值为正与 \(L\) 无关），所以扩张不能把它化为定理 W3.2 的情形。定理 W3.1 的上界仍然适用。
 
-**猜想 W3.8.** 对一切有限 \(L/\mathbb Q_2\) 与一切 \(T\not\equiv0\pmod{\pi_L}\)，\(\kappa_L(T)=U_L(\mathrm{Det}\,T)/4\)。
+**猜想 W3.8.** 对任意有限扩张 \(L/\mathbb Q_2\) 与任意 \(T\in\mathcal O_L^N\)，若 \(T\not\equiv0\pmod{\pi_L}\) 且 \(\mathrm{Det}\,T\ne0\)，则 \(\kappa_L(T)=U_L(\mathrm{Det}\,T)/4\)。（\(U_L(D)\) 只对 \(D\ne0\) 定义；\(\mathrm{Det}\,T=0\) 时 \(\nu_2(T)=+\infty\)，不在研究范围内，约定 C2。）24 个样本不说明猜想的普遍性，也不排除秩 1 情形存在持久严格亏量。
+
+**后注（第四周，待审核）.** `Phase2/Week4_Interface.md` 定理 W4.5 对一切 \(\mathrm{Det}\,T\ne0\) 的 2×2×2 张量（含秩 1）证明了第二层 \(\kappa_p^\infty(T)=\nu_p(T)\) 与有限达到；猜想 W3.8 关于**每个有限 \(L\)** 上的值 \(U_L/4\) 不受影响，仍开放。
 
 证据（REPORT ONLY，不断言）：脚本 (R) 在 \(\mathbb Q_2\)、\(\mathbb Q_2(\sqrt2)\)、\(\mathbb Q_2(\sqrt{-1})\)、\(\mathbb Q_2(\sqrt{-6})\) 上各取 6 个 \(e_{000}+2R\) 型张量，随机初等变换爬山，24 个全部找到 \(\operatorname{trop}=U_L\)。另有一次性探索（未写入脚本）：\(e_{000}+2(e_{011}+e_{101}+e_{110})\)（\(D=32\)）在四个二次域上都达到 \(U_L\)。这与第一阶段猜想 5.3（\(p\) 奇的秩 1 情形）平行，同样开放。
 
