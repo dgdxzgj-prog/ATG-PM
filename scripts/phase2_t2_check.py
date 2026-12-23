@@ -22,6 +22,8 @@ EXACT EXHAUSTIVE:
   (Q)  rho(L) for the seven quadratic L = Q_2(sqrt d), d in {-1, 3, -3, 2, -2, 6, -6}:
        max over the 16 classes y = a + b w_d (a, b mod 4) of min(v(2 - y^2), 7/2)
        (reduction Lemma W2.9; w_d = sqrt d, or (1 + sqrt -3)/2 for d = -3).
+       Scope: complete only for these seven quadratic fields (|O_L / 4 O_L| = 16).  The general
+       unramified result (any f) is a hand proof (Prop W2.1, Cor W2.6) and does not use (Q).
 EXACT CERTIFICATE:
   (C)  for each field: y* attaining rho, g = (w, w, w) with det w = -1 (unit),
        trop((w,w,w)T_2) = min(rho, 3), and the leg weights (-c, c), c = min(rho, 3)/4,

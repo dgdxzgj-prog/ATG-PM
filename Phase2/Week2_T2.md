@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 状态 | **待审核**（L0：手写证明 + 精确核对，未经独立审核）。第二周已获正式批准启动（[`Audit/Phase2_Week2_Launch.md`](../Audit/Phase2_Week2_Launch.md)） |
+| 状态 | **A−，有条件通过；已按审核意见修订，归档**（[`Audit/Phase2_Week2_Review.md`](../Audit/Phase2_Week2_Review.md)）。修订两处：引理 W2.9 之后写明枚举的适用范围（只对七个二次域完整；非分歧扩张的一般结论不依赖枚举）；引理 W2.8 写出强 Hensel 条件 \(v(F(y))>2v(F'(y))=3\)。不重做计算。新颖性未审核，不声称 |
 | 范围 | 只研究 \(T_2=2e_{000}+e_{011}+e_{101}+e_{110}\)（\(p=2\)，\(\mathrm{Det}(T_2)=8\)，\(\kappa_2(T_2)=1/4\)，\(\nu_2(T_2)=3/4\)）；**不外推到一般张量**（§8 只作注记） |
 | 依赖 | 第零步：引理 S0.4、命题 S0.5、§2.1 (iv)(v)；第一周 A、B 层：定义 W1.1、引理 W1.3、W1.4、W1.5、定理 W1.7。**不依赖第一周 C 层**（Burnol–Maculan 文献对应；C 层继续作为独立文献审计） |
 | 脚本 | `scripts/phase2_t2_check.py`（Python 3.8 标准库，不导入其他脚本） |
@@ -129,13 +129,22 @@ v(X_x)\ge c\,(4-2|x|)\qquad(x\in\operatorname{supp}X).
 
 **引理 W2.8（Hensel 上界与 3/4 的刻画）.** (1) 若 \(y\in\mathcal O_L\) 满足 \(v(2-y^2)>3\)，则 \(\sqrt2\in L\)。所以 \(\sqrt2\notin L\) 时 \(\rho(L)\le3\)，且（\(v\) 的值在 \(\frac1{e_L}\mathbb Z\cap[1,3]\) 中，有限个）上确界取到。(2) \(\kappa_L(T_2)=3/4\iff\rho(L)\ge3\iff\) 存在 \(y\in\mathcal O_L\) 使 \(y^2\equiv2\pmod{8\mathcal O_L}\)。
 
-*证明.* (1) \(F(Y)=Y^2-2\)。\(v(F(y))>3>1\) 推出 \(v(y^2)=1\)，\(v(y)=1/2\)，\(v(F'(y))=v(2y)=3/2\)，\(v(F(y))>2v(F'(y))\)。Hensel 引理（\(\mathcal O_L\) 完备）给出 \(F\) 在 \(\mathcal O_L\) 中的根。(2) 由定理 W2.5，\(\kappa_L=3/4\iff\min(\rho,3)=3\iff\rho\ge3\)；\(\rho\ge3\) 时上确界取到（\(\sqrt2\in L\) 时 \(y=\sqrt2\)；否则由 (1)），故存在 \(y\) 使 \(v(2-y^2)\ge3\)。∎
+*证明.* (1) \(F(Y)=Y^2-2\)，\(F'(Y)=2Y\)。\(v(F(y))>3>1\) 推出 \(v(y^2)=1\)，\(v(y)=1/2\)，所以 \(v(F'(y))=v(2y)=1+\tfrac12=\tfrac32\)，从而
+\[
+v(F(y))>3=2v(F'(y)).
+\]
+这正是强 Hensel 条件 \(v(F(y))>2v(F'(y))\)；\(\mathcal O_L\) 完备，Hensel 引理给出 \(F\) 在 \(\mathcal O_L\) 中的根（且根 \(\equiv y\)，\(v(\sqrt2-y)>v(F'(y))\)）。（审核修订：写出 \(2v(F'(y))=3\) 这一中间步。）(2) 由定理 W2.5，\(\kappa_L=3/4\iff\min(\rho,3)=3\iff\rho\ge3\)；\(\rho\ge3\) 时上确界取到（\(\sqrt2\in L\) 时 \(y=\sqrt2\)；否则由 (1)），故存在 \(y\) 使 \(v(2-y^2)\ge3\)。∎
 
 **引理 W2.9（\(e_L\le2\) 时的模 4 归约）.** 设 \(e_L\le2\)，\(y,y'\in\mathcal O_L\)，\(y'\equiv y\pmod{4\mathcal O_L}\)。则 \(\min(v(2-y'^2),7/2)=\min(v(2-y^2),7/2)\)。
 
 *证明.* 写 \(y'=y+4s\)：\(2-y'^2=(2-y^2)-8sy-16s^2\)。若 \(v(y)=0\)，则 \(v(y')=0\)，两边的 \(v(2-\cdot^2)\) 都是 0。否则 \(v(y)\ge1/e_L\ge1/2\)，\(v(8sy+16s^2)\ge\min(7/2,4)=7/2\)，由超度量不等式得结论。∎
 
 所以对 \(e_L\le2\) 且 \(\sqrt2\notin L\) 的 \(L\)：\(\rho(L)\le3<7/2\)（引理 W2.8），\(\rho(L)=\max_{y\in\mathcal O_L/4\mathcal O_L}\min(v(2-y^2),7/2)\)，是有限计算。二次域 \(\mathcal O_L=\mathbb Z_2\oplus\mathbb Z_2\omega\)，\(\mathcal O_L/4\mathcal O_L\) 有 16 个类 \(a+b\omega\)（\(a,b\bmod4\)）。
+
+**适用范围（审核修订）.**
+- *完整枚举只用于二次域.* 引理 W2.9 本身对一切 \(e_L\le2\) 成立，但 \(|\mathcal O_L/4\mathcal O_L|=4^{[L:\mathbb Q_2]}\)：只有二次域（\([L:\mathbb Q_2]=2\)）恰好是 16 个类。脚本 (Q) 只对七个二次域（六个 \(e=2,f=1\) 与 \(\mathbb Q_2(\sqrt{-3})\)，\(e=1,f=2\)）做完整的 16 类枚举。
+- *非分歧扩张不依赖枚举.* \(e=1\)、\(f>1\) 时 \(|\mathcal O_L/4\mathcal O_L|=4^f\) 随 \(f\) 增长；本文**没有**对一般 \(f\) 做这种枚举。非分歧扩张的一般结论（\(\kappa_L(T_2)=1/4\)，任意 \(f\)）来自命题 W2.1 与推论 W2.6 的手写证明，**不依赖** 16 类枚举；\(\mathbb Q_2(\sqrt{-3})\)（\(f=2\)）的枚举只是对这一个域的独立核对。
+- *\(e_L\ge3\) 不适用.* 引理 W2.9 的条件 \(e_L\le2\) 用于保证 \(v(y)>0\Rightarrow v(y)\ge1/2\)；\(e_L\ge3\) 的域（\(\mathbb Q_2(2^{1/3})\)、\(\mathbb Q_2(2^{1/4})\)、\(L_3\)）的结论来自推论 W2.6 或 \(\sqrt2\in L\)，不来自枚举。
 
 ---
 
@@ -146,7 +155,7 @@ v(X_x)\ge c\,(4-2|x|)\qquad(x\in\operatorname{supp}X).
 | 域 | 生成多项式 | \(e\) | \(f\) | 同构 / 包含关系 | \(\rho(L)\) | 下界 \(a_L\)（证据） | 上界 \(b_L\)（证据） | \(\kappa_L(T_2)\) |
 |---|---|---|---|---|---|---|---|---|
 | 一切有限非分歧 \(L\) | — | 1 | 任意 | — | 1 | \(1/4\)：恒等变换（HAND PROOF） | \(1/4\)：命题 W2.1（HAND PROOF） | \(1/4\) |
-| \(\mathbb Q_2(\zeta_3)=\mathbb Q_2(\sqrt{-3})\) | \(x^2+x+1\) | 1 | 2 | 唯一的二次非分歧扩张 | 1 | 同上；(C) \(y=0\)（EXACT CERTIFICATE） | 同上；(Q) 枚举（EXACT EXHAUSTIVE，独立核对） | \(1/4\) |
+| \(\mathbb Q_2(\zeta_3)=\mathbb Q_2(\sqrt{-3})\) | \(x^2+x+1\) | 1 | 2 | 唯一的二次非分歧扩张 | 1 | 同上；(C) \(y=0\)（EXACT CERTIFICATE） | 同上；(Q) 16 类枚举只是**这一个域**的独立核对（EXACT EXHAUSTIVE），一般 \(f\) 不依赖枚举 | \(1/4\) |
 | \(\mathbb Q_2(\zeta_7)\) | \(x^3+x+1\) | 1 | 3 | 唯一的三次非分歧扩张 | 1 | (C) \(y=0\)（EXACT CERTIFICATE） | 命题 W2.1（HAND PROOF） | \(1/4\) |
 | \(\mathbb Q_2(\sqrt{-1})\) | \(x^2+1\)（Eisenstein 形式 \(x^2+2x+2\)） | 2 | 1 | 与下列二次域两两不同构 | \(3/2\) | \(3/8\)：\(y=1+\sqrt{-1}\)（EXACT CERTIFICATE） | \(3/8\)：W2.5 + (Q)（HAND PROOF + EXACT EXHAUSTIVE） | \(3/8\) |
 | \(\mathbb Q_2(\sqrt3)\) | \(x^2-3\)（Eisenstein 形式 \(x^2+2x-2\)） | 2 | 1 | 同上 | \(3/2\) | \(3/8\)：\(y=1+\sqrt3\)（EXACT CERTIFICATE） | \(3/8\)（同上） | \(3/8\) |
@@ -203,7 +212,7 @@ w=\begin{pmatrix}1&\sqrt2\\1&\sqrt2-1\end{pmatrix}\in\mathrm{GL}_2(\mathcal O_L)
 | 部分 | 内容 | 类别 |
 |---|---|---|
 | (P) | \(\mathbb Z[y]\) 中：\((w_y,w_y,w_y)T_2\) 的八个元素、\(\det w_y=-1\)、\(\mathrm{Det}=8\)、\(X_{000}+3\eta=8\)、\(X_{001}+3\eta+2y=8\)、\(X_{011},X_{111}\equiv y^2+1\pmod2\) | EXACT EXHAUSTIVE（多项式恒等式） |
-| (Q) | 七个二次域的 \(\rho(L)\)：16 个类上 \(\min(v(2-y^2),7/2)\) 的最大值 | EXACT EXHAUSTIVE（配合引理 W2.9、W2.8，是证明的一步） |
+| (Q) | 七个二次域的 \(\rho(L)\)：16 个类上 \(\min(v(2-y^2),7/2)\) 的最大值。**只覆盖这七个二次域**（\(|\mathcal O_L/4\mathcal O_L|=16\)）；非分歧扩张的一般结论不依赖它（§3 末「适用范围」） | EXACT EXHAUSTIVE（配合引理 W2.9、W2.8，是证明的一步） |
 | (C) | 12 个域的显式 \(g=(w_y,w_y,w_y)\)：\(\det w=-1\)，\(v(\mathrm{Det}\,X)=3\)，\(\operatorname{trop}=\min(\rho,3)\)，对偶权 \((-c,c)\) 成立且 \(c+\frac1{4e}\) 时失败 | EXACT CERTIFICATE |
 | (S) | 12 个域上各 60 个随机 \(g\in G(\mathcal O_L)\)（含 \(\det=-1\)）：\(v(\mathrm{Det}\,gT_2)=3\)，\(\operatorname{trop}\le\min(\rho,3)\)，\(e\) 奇数时 \(\le1\) | EXACT SAMPLE（证据，不是证明） |
 | — | 每个域随机样本中 \(\operatorname{trop}\) 的最大值 | REPORT ONLY |

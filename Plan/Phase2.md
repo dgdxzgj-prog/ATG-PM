@@ -1,18 +1,19 @@
-# ATG-PM 第二阶段计划（当前版本 V1.2.1：V1.2 A−，有条件通过；第二周已批准启动，成果待审核）
+# ATG-PM 第二阶段计划（当前版本 V1.2.1；第二周 A−，有条件通过，已归档；第三周成果待审核）
 
 | 当前状态 | 内容 |
 |---|---|
-| 当前计划版本 | **V1.2.1**（`9c2a598`，CI #14，run 51102352619，成功）；V1.2 A−，有条件通过；第二周启动获批（[`Audit/Phase2_Week2_Launch.md`](../Audit/Phase2_Week2_Launch.md)）。本次只修订第二周扩张候选列表的 \((e,f)\) 分类 |
+| 当前计划版本 | **V1.2.1**（`9c2a598`，CI #14，run 51102352619，成功）；V1.2 A−，有条件通过；第二周启动获批（[`Audit/Phase2_Week2_Launch.md`](../Audit/Phase2_Week2_Launch.md)）。第二周候选列表已按 \((e,f)\) 统一分类；第三周按第二周审核的建议安排（见第三周「审核建议」） |
 | 第零步 | 已通过，A− |
 | 第一周 A 层（W1.1–W1.8）、B 层（W1.9–W1.13） | 已通过，归档（`88853e2`，CI #12，run 51089714438，成功） |
 | 第一周 C 层（Burnol–Maculan） | **补证待审核**，作为独立文献审计继续处理，**不阻塞第二周** |
-| 第二周 | **已批准启动**；成果（[`Phase2/Week2_T2.md`](../Phase2/Week2_T2.md)、`scripts/phase2_t2_check.py`）已提交，**待审核** |
+| 第二周 | **A−，有条件通过；已按审核修订并归档**（[`Audit/Phase2_Week2_Review.md`](../Audit/Phase2_Week2_Review.md)；[`Phase2/Week2_T2.md`](../Phase2/Week2_T2.md)） |
+| 第三周 | 成果（[`Phase2/Week3_General.md`](../Phase2/Week3_General.md)、`scripts/phase2_w3_check.py`）已提交，**待审核** |
 
 | 项 | 内容 |
 |---|---|
-| 依据 | 第一阶段阶段审计（[`Audit/Phase1.md`](../Audit/Phase1.md)）；第二阶段计划意见（[`Audit/Phase2_PlanGuidance.md`](../Audit/Phase2_PlanGuidance.md)）：方向没有根本问题，研究次序调整为「先审计基础，再建立扩张理论，然后研究核心反例，最后才推广和对接 ATG」；V0 审核意见（[`Audit/Phase2_PlanReview.md`](../Audit/Phase2_PlanReview.md) §1–5）：B+，有条件通过，四项必改；V1 复审（同文件 §6）：A−，原则上通过，三处小修订后启动第零步；第零步审核（[`Audit/Phase2_Step0_Review.md`](../Audit/Phase2_Step0_Review.md)）：计划 V1.1 通过，第零步 A− 通过，批准第一周启动；第一周审核（[`Audit/Phase2_Week1_Review.md`](../Audit/Phase2_Week1_Review.md)）：A−，有条件通过，A、B 层通过，C 层暂缓；第二周暂不批准正式启动，允许不依赖 C 层结论的准备工作；V1.2 审核（[`Audit/Phase2_PlanV12_Review.md`](../Audit/Phase2_PlanV12_Review.md)）：A−，有条件通过，须修订元数据与 W2.1 验收条件，第二周仍暂不正式启动；第二周启动审核（[`Audit/Phase2_Week2_Launch.md`](../Audit/Phase2_Week2_Launch.md)）：批准正式启动，C 层 R3 继续独立审核、不阻塞第二周，须修订扩张候选列表的 \((e,f)\) 分类 |
+| 依据 | 第一阶段阶段审计（[`Audit/Phase1.md`](../Audit/Phase1.md)）；第二阶段计划意见（[`Audit/Phase2_PlanGuidance.md`](../Audit/Phase2_PlanGuidance.md)）：方向没有根本问题，研究次序调整为「先审计基础，再建立扩张理论，然后研究核心反例，最后才推广和对接 ATG」；V0 审核意见（[`Audit/Phase2_PlanReview.md`](../Audit/Phase2_PlanReview.md) §1–5）：B+，有条件通过，四项必改；V1 复审（同文件 §6）：A−，原则上通过，三处小修订后启动第零步；第零步审核（[`Audit/Phase2_Step0_Review.md`](../Audit/Phase2_Step0_Review.md)）：计划 V1.1 通过，第零步 A− 通过，批准第一周启动；第一周审核（[`Audit/Phase2_Week1_Review.md`](../Audit/Phase2_Week1_Review.md)）：A−，有条件通过，A、B 层通过，C 层暂缓；第二周暂不批准正式启动，允许不依赖 C 层结论的准备工作；V1.2 审核（[`Audit/Phase2_PlanV12_Review.md`](../Audit/Phase2_PlanV12_Review.md)）：A−，有条件通过，须修订元数据与 W2.1 验收条件，第二周仍暂不正式启动；第二周启动审核（[`Audit/Phase2_Week2_Launch.md`](../Audit/Phase2_Week2_Launch.md)）：批准正式启动，C 层 R3 继续独立审核、不阻塞第二周，须修订扩张候选列表的 \((e,f)\) 分类；第二周审核（[`Audit/Phase2_Week2_Review.md`](../Audit/Phase2_Week2_Review.md)）：A−，有条件通过，修订 W2.9 适用范围与 W2.8 Hensel 依据后归档；第三周围绕局部平方逼近研究三个问题，设停止条件 |
 | 版本 | V0（`3b2a7e8`）→ **V1**：§3 有界分歧族取到性改为命题 3.1 的有限值集论证（不要求有向），单列非分歧族与全部有限扩张的区别；\(\kappa^{\mathrm{ram}}\) 改为递增根式塔上的 \(\kappa^{\mathrm{rad}}\)；§4.3 验收结果分「结构成立 / 结构受阻 / 尚未解决」，反例不算接口通过；第一周增加 Burnol–Maculan 文献对应表为正式交付；第四周降低正面成果要求，进入下一阶段由独立审核决定；§3.3 增加三个核心科学问题。V1 → **V1.1**（复审三处小修订及建议）：命题 3.1 写明 \(D\) 对固定格式的**全部可能支撑**统一适用；第一周单列 \(\mathrm{GL}/\mathrm{SL}\) 同值的矩阵分解引理；Q1 改为「保持剩余域不变的完全分歧扩张所带来的赋值细化及轨道优化变化」；E4 单列 \(f(T)=\pm1\)；第一周分 A/B/C 三个验收层次；第二周的扩张列表只是探索顺序，报告须写明每个域的同构类、\(e\)、\(f\) 与是否重复。V1.1 → **V1.2**（第一周审核后，**只改第二周**，待审核）：第二周按审核给出的四个问题重排为主线 W2.1–W2.4，写明 C 层通过与不通过两个分支下各项的解释；正式启动前只做不依赖 C 层的准备（陈述与证明方案），不做 \(T_2\) 扩张计算。V1.2（`2460e00`）→ **V1.2.1**（V1.2 审核 A−、有条件通过后，待审核）：头部与状态元数据同步；W2.1 拆为三部分并加硬性验收（有限 \(f\) 的枚举不推出全称命题）；W2.2「首次」的严格定义与 \(a_L\)/\(b_L\) 报告模板；W2.3 与 W2.1 并列最高优先级，不固定 \(2^{1/4}\)；W2.4 三个对象不互相替代；增加验收表与五类证据标签（新增 EXACT CERTIFICATE）。V1.2.1（`9c2a598`）→ 第二周启动后的文档修订（不改研究内容）：扩张候选列表统一按 \((e,f)\) 分类，\(\mathbb Q_2(2^{1/6})=L_3\) 记为 \(e=6,f=1\)（不属于 \(e=3\) 或 \(e=4\)） |
-| 状态 | **计划 V1.1 已通过；V1.2 A−，有条件通过；第二周已批准启动（V1.2.1 为启动时的计划版本）。第零步已完成并通过（A−）**（[`Phase2/Step0_Foundations.md`](../Phase2/Step0_Foundations.md)）。**第一周 A−，有条件通过**：A 层（W1.1–W1.8）、B 层（W1.9–W1.13）通过并归档（[`Phase2/Week1_Extensions.md`](../Phase2/Week1_Extensions.md)）；**C 层暂缓通过，补证已提交、待审核**（[`Phase2/Week1_LiteratureMap.md`](../Phase2/Week1_LiteratureMap.md)、[`Phase2/Week1_LiteratureMap_Addendum.md`](../Phase2/Week1_LiteratureMap_Addendum.md)；R3 改用新的引用链，结论等级不升级；作为独立文献审计继续，不阻塞第二周）。**第二周已批准启动，成果待审核**（[`Phase2/Week2_T2.md`](../Phase2/Week2_T2.md)）：\(\kappa_L(T_2)=\min(\rho(L),3)/4\)；非分歧扩张保持 \(1/4\)；增益 \(\iff e_L\) 偶数；\(\mathbb Q_2(\sqrt2)\) 上显式证书给出 \(3/4\)（不依赖 C 层）；最小 \(E=2\)（L0，待审核） |
+| 状态 | **计划 V1.1 已通过；V1.2 A−，有条件通过；第二周已批准启动（V1.2.1 为启动时的计划版本）。第零步已完成并通过（A−）**（[`Phase2/Step0_Foundations.md`](../Phase2/Step0_Foundations.md)）。**第一周 A−，有条件通过**：A 层（W1.1–W1.8）、B 层（W1.9–W1.13）通过并归档（[`Phase2/Week1_Extensions.md`](../Phase2/Week1_Extensions.md)）；**C 层暂缓通过，补证已提交、待审核**（[`Phase2/Week1_LiteratureMap.md`](../Phase2/Week1_LiteratureMap.md)、[`Phase2/Week1_LiteratureMap_Addendum.md`](../Phase2/Week1_LiteratureMap_Addendum.md)；R3 改用新的引用链，结论等级不升级；作为独立文献审计继续，不阻塞第二周）。**第二周 A−，有条件通过，已归档**（[`Phase2/Week2_T2.md`](../Phase2/Week2_T2.md)）：\(\kappa_L(T_2)=\min(\rho(L),3)/4\)；非分歧扩张保持 \(1/4\)；增益 \(\iff e_L\) 偶数；\(\mathbb Q_2(\sqrt2)\) 上显式证书给出 \(3/4\)（不依赖 C 层）；最小 \(E=2\)。**第三周待审核**（[`Phase2/Week3_General.md`](../Phase2/Week3_General.md)）：模 \(\pi\) 秩 \(\ge2\) 的 2×2×2 张量 \(\kappa_L(T)=\frac14\min(v(D),\sup_yv(D-y^2)-2)\)；\(\mathbb Q_2(\sqrt D)\) 上达到 \(\nu_2\)；秩 1 情形开放 |
 | 版本—提交记录 | 见下表（CI 编号均为 `gh run list -R dgdxzgj-prog/ATG-PM` 的运行号与 run id） |
 | 周期 | 第零步 + 四个研究周期（称第一至四周），与第一阶段相同，以「提交—审核」为单位，不是日历周。每一步结束后停下等待审核；前一步未通过不进入后一步 |
 | 交付形式 | 手写证明（Markdown）、可独立复算的 Python 脚本（3.8.2，只用标准库）、审计文档。**不写 Lean**（候选定理经审核后另行申请） |
@@ -27,7 +28,8 @@
 | 第一周 | `88853e2` | #12，run 51089714438，成功 | A−，有条件通过：A、B 层通过；C 层暂缓（`Audit/Phase2_Week1_Review.md`） |
 | 第一周 C 层补证 + 计划 V1.2（第二周方向） | `2460e00` | #13，run 51097575552，成功 | V1.2：A−，有条件通过（`Audit/Phase2_PlanV12_Review.md`）；C 层 R3 仍待审核 |
 | 计划 V1.2.1 + C 层第二轮补充（引理 E、Kempf 核实） | `9c2a598` | #14，run 51102352619，成功 | 第二周批准启动（`Audit/Phase2_Week2_Launch.md`）；C 层 R3 继续独立审核 |
-| 第二周（\(T_2\) 的扩张稳定化）+ 候选列表 \((e,f)\) 修订 | 本次提交（提交号与 CI 记入下一次提交） | 待运行 | 待审核 |
+| 第二周（\(T_2\) 的扩张稳定化）+ 候选列表 \((e,f)\) 修订 | `01ddd16` | #15，run 51216609393，成功 | A−，有条件通过（`Audit/Phase2_Week2_Review.md`；审核意见误记为 `9c2a598`/#14） |
+| 第二周修订 + 第三周（平方逼近机制的推广） | 本次提交（提交号与 CI 记入下一次提交） | 待运行 | 待审核 |
 
 **RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。** 第二阶段是一个独立的算术张量几何研究，不是 RH 证明路线；任何结果都不写成 RH 进展。外部 `openai/math` 内容一律「外部声称，本项目未复核」，不复制、不导入；外部 gain 是两种几何张量价格之差，不是 von Neumann 熵。「Z(β)=tr e^{-βH}=ζ(β) 不意味着谱含零点信息」。不宣称新谱点、新乘积公式。
 
@@ -51,7 +53,7 @@
 | 第零步 | 第一阶段基础结论复核 | 本计划获批 |
 | 第一周 | 有限扩张的严格定义与基本定理 | 第零步通过审核 |
 | 第二周 | \(T_2\) 的扩张稳定化 | 第一周的定义与归约引理通过审核（A、B 层已通过）；**已批准正式启动**（`Audit/Phase2_Week2_Launch.md`：C 层不阻塞） |
-| 第三周 | 推广到一般张量类别 | 第二周得到严格结论，或形成有明确证据的未解决问题 |
+| 第三周 | 推广到一般张量类别 | 第二周得到严格结论，或形成有明确证据的未解决问题（第二周 A−，有条件通过；已启动，成果待审核） |
 | 第四周 | ATG 接口评估与阶段审计 | 前三周 |
 
 ---
@@ -397,7 +399,9 @@ m_L(X)=\min\Bigl\{\textstyle\sum_x\pi_xv_L(X_x):\ \pi\ \text{是}\ \operatorname
 
 **重心的调整规则**：若第一周的文献对应表表明第二层由经典结论回答（第 3、4 条随之变成经典结论的特例，只作引用），本周**优先研究有限扩张达到性**：对上述类别研究第三层与 §3.3 Q2 的统一稳定化界，其次是 Q1 的增益机制；不重复研究 \(\kappa^\infty=\nu\)。
 
-**交付**：`Phase2/Week3_General.md`、脚本按需。
+**审核建议（第二周审核，`Audit/Phase2_Week2_Review.md` §4）.** 不立即扩大到一般张量的所有情况，而是围绕第二周公式（局部平方逼近）研究：(1) 平方逼近机制能否推广到其他 2×2×2 张量；(2) 是否存在由超行列式或其他半不变式控制的局部逼近量；(3) 能否构造具有张量运算兼容性的局部不变量。**停止条件**：一般张量若没有统一的局部逼近对象，把第二周结果定位为 \(T_2\) 的特殊结构定理，不强行推广。本周执行结果见 `Phase2/Week3_General.md` §0、§6（待审核）。
+
+**交付**：`Phase2/Week3_General.md`、`scripts/phase2_w3_check.py`。
 **停止条件**：第二周对 \(T_2\) 既无严格结论、也无明确证据的未解决问题形式时，第三周不推广，先回到第二周。
 
 ### 第四周：ATG 接口评估与阶段审计
