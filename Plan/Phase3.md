@@ -1,9 +1,10 @@
-# ATG-PM 第三阶段计划（V2；第一周归档，第二周获批为纯局部研究）
+# ATG-PM 第三阶段计划（V2；第一、二周归档，第三周方向 B 获批）
 
 | 当前状态 | 内容 |
 |---|---|
 | 第一周审核 | **A−，有条件通过；三处细节修订后归档**（[`Audit/Phase3_Week1_Review.md`](../Audit/Phase3_Week1_Review.md)）。审核对象 `b0b20b0`（CI #23，run 51530540134，成功）。**E7 已按审核措辞写入 R5**（§3.3）。F5 数学通过，外部引用核验待完成。**第二周批准为纯局部 \(p\)-进研究**，成果不自动进入 RH 主线。**RH 主线不准入**：(IC) 无候选；无候选满足 S6 或 S8；无跨素数候选通过 S10。R8 不重启 |
-| 第二周 | 交付 `Phase3/Week2_Response.md`、`scripts/phase3_w2_check.py`，**待第二周审核**。项目方结论（待审核）：定理 W2.1 对一切 \(p\)、一切有限 \(L\) 证明 \(\kappa_L(T)=U^{(p)}_L(\mathrm{Det}\,T)/4\)；\(\mathrm{(Col)}\) 对 \(p=2\) 与一切奇素数成立；W3.8 与第一阶段猜想 5.3 成立；\(e_{\min}\in\{1,2\}\) 由 \([\mathrm{Det}\,T]_p\) 决定；评级 R1，提请确认停止条件一（2×2×2 版本）触发 |
+| 第二周审核 | **A−，有条件通过；三项说明性修订后归档**（[`Audit/Phase3_Week2_Review.md`](../Audit/Phase3_Week2_Review.md)）。审核对象 `1422a23`（CI #24，run 51548176318，成功）。W2.1–W2.8 通过；(Col)、W3.8、猜想 5.3 在非退化 2×2×2 范围内通过；\(e_{\min}\) 通过。**停止条件一触发（审核确认）**：方向 A 在非退化 2×2×2 格式停止。**第三周批准方向 B，先收窄**：核查 \(\Gamma_p\) 的经典数据决定性。RH 主线未准入；R8 不重启 |
+| 第三周 | 选定 **B1**。交付 `Phase3/Week3_Interaction.md`、`scripts/phase3_w3_check.py`，**待第三周审核**。项目方结论（待审核）：\(p\) 奇时对一切 \(L\) 有 \(\Gamma_L\equiv0\)（R1-int，并解决 W4.12 的 \(p\) 奇部分）；\(p=2\) 零亏量类 \(\Gamma_L=0\)（R1-int）；\(p=2\) 有亏量类只确定到经典数据区间，含显式正下界（\(T\otimes S_K\)），B1 本周期未完成（包含 W4.11、W4.12 的特例），提请按停止条件二裁定 |
 | 启动审核 | **V2 原则上批准启动第一周**（[`Audit/Phase3_Week1_Launch.md`](../Audit/Phase3_Week1_Launch.md)）。批准范围只限第一周：基础复核、定义与经典数据冻结、Bridge Spec 验证、S5 指数分配证明、S5/S9 共同整数接口核验、交付 `Phase3/Week1_Foundations.md`；**不包括第二周及以后，也不代表 RH 主线已获准入**。计划基准：提交 `d5cfc1b`，CI #22（run 51505302932，成功），固定链接 `https://github.com/dgdxzgj-prog/ATG-PM/blob/d5cfc1b/Plan/Phase3.md`；后续审核以该提交为准。本文件此后只改状态与第一周任务清单（启动审核新增两项），不改其余内容；唯一的例外是第一周审核要求的 R5 附加条件 E7（§3.3） |
 | 计划版本 | **V2**（`d5cfc1b`）。V0（`fa48548`，CI #19）B+，有条件通过（[`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)）。V1（`cf7ff42`，CI #20）A−，有条件通过（[`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md)）。V1.1（`a4ca85a`，CI #21，run 51500310745，成功）之后的再次审核维持 **A−，有条件通过**，仍不批准启动（[`Audit/Phase3_PlanV1_Recheck.md`](../Audit/Phase3_PlanV1_Recheck.md)）。V2 只做局部的定义与验收标准修正（§11），不改六周结构，不扩大候选范围。第一周仍不做任何新计算、不写新脚本、不写 Lean、不修改 ANTP-RH |
 | 版本核对 | 再次审核读到的页面标记为 V1。项目方核对：审核时 `HEAD` = `origin/master` = `a4ca85a`，GitHub 页面、Raw（`master` 与 `a4ca85a`）与本地的 `Plan/Phase3.md` 首行均为 V1.1，blob `0ba8d0a`、sha256 一致；判断为页面缓存。**建议按提交号读取**：`https://github.com/dgdxzgj-prog/ATG-PM/blob/<提交号>/Plan/Phase3.md`（提交号见下一次提交的日志与 `RESEARCH_LOG.md`）。V2 提交后按同一方法再核对，结果记入下一次提交 |
@@ -428,8 +429,8 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 |---|---|---|
 | 计划 | `Plan/Phase3.md`、`Audit/Phase3_PlanGuidance.md`、`Audit/Phase3_PlanReview.md`、`Audit/Phase3_PlanV1_Review.md`、`Audit/Phase3_PlanV1_Recheck.md`、`Audit/Phase3_Week1_Launch.md` | — |
 | 第一周 | `Phase3/Week1_Foundations.md`（含 Bridge Spec；已归档）、`Audit/Phase3_Week1_Review.md` | — |
-| 第二周 | `Phase3/Week2_Response.md` | `scripts/phase3_w2_check.py` |
-| 第三周 | `Phase3/Week3_Interaction.md` | `scripts/phase3_w3_check.py` |
+| 第二周 | `Phase3/Week2_Response.md`（已归档）、`Audit/Phase3_Week2_Review.md` | `scripts/phase3_w2_check.py` |
+| 第三周 | `Phase3/Week3_Interaction.md`（待审核） | `scripts/phase3_w3_check.py` |
 | 第四周 | `Phase3/Week4_Formats.md`（4a 检查点 + 4b） | `scripts/phase3_w4_check.py`（仅 4b 需要时） |
 | 第五周 | `Phase3/Week5_Bridge.md` | 按需 |
 | 第六周 | `Audit/Phase3.md` | — |
@@ -448,7 +449,8 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 | 6. Bridge Spec | — | 基本解决；S5、S9 须做实；S4、S6 须核实原文 | S5 的 \(s\)-依赖；公式显示；E1–E7 对应表 | §3.1.1–§3.1.3；第一周 W1-S5、W1-S5/S9；启动审核通过（计划设计） |
 | 7. 第一周启动 | — | 暂不批准 | **暂不批准**；V2 审核以启动第一周为唯一目标 | **启动审核：原则上批准，范围限定于第一周**；新增 W1-S5/S9 与测度尺度两项（§5 第一周第 6 条）。**第一周审核：A−，有条件通过，修订后归档** |
 | 8. E7 | — | — | — | 第一周审核：写入 R5 的附加条件（§3.3，冻结措辞） |
-| 9. 第二周 | — | — | — | 第一周审核：批准为纯局部研究，不自动进入 RH 主线；RH 主线不准入。第二周交付待审核 |
+| 9. 第二周 | — | — | — | 第一周审核：批准为纯局部研究，不自动进入 RH 主线；RH 主线不准入。**第二周审核：A−，有条件通过，修订后归档；停止条件一触发** |
+| 10. 第三周 | — | — | — | 第二周审核：批准方向 B，先核查交互项的经典数据决定性；选定 B1。第三周交付待审核 |
 
 ## 11. 修订记录
 
