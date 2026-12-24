@@ -1,8 +1,10 @@
-# ATG-PM 第三阶段计划（V2；第一周已获批启动，范围限定）
+# ATG-PM 第三阶段计划（V2；第一周归档，第二周获批为纯局部研究）
 
 | 当前状态 | 内容 |
 |---|---|
-| 启动审核 | **V2 原则上批准启动第一周**（[`Audit/Phase3_Week1_Launch.md`](../Audit/Phase3_Week1_Launch.md)）。批准范围只限第一周：基础复核、定义与经典数据冻结、Bridge Spec 验证、S5 指数分配证明、S5/S9 共同整数接口核验、交付 `Phase3/Week1_Foundations.md`；**不包括第二周及以后，也不代表 RH 主线已获准入**。计划基准：提交 `d5cfc1b`，CI #22（run 51505302932，成功），固定链接 `https://github.com/dgdxzgj-prog/ATG-PM/blob/d5cfc1b/Plan/Phase3.md`；后续审核以该提交为准。本文件此后只改状态与第一周任务清单（启动审核新增两项），不改其余内容 |
+| 第一周审核 | **A−，有条件通过；三处细节修订后归档**（[`Audit/Phase3_Week1_Review.md`](../Audit/Phase3_Week1_Review.md)）。审核对象 `b0b20b0`（CI #23，run 51530540134，成功）。**E7 已按审核措辞写入 R5**（§3.3）。F5 数学通过，外部引用核验待完成。**第二周批准为纯局部 \(p\)-进研究**，成果不自动进入 RH 主线。**RH 主线不准入**：(IC) 无候选；无候选满足 S6 或 S8；无跨素数候选通过 S10。R8 不重启 |
+| 第二周 | 交付 `Phase3/Week2_Response.md`、`scripts/phase3_w2_check.py`，**待第二周审核**。项目方结论（待审核）：定理 W2.1 对一切 \(p\)、一切有限 \(L\) 证明 \(\kappa_L(T)=U^{(p)}_L(\mathrm{Det}\,T)/4\)；\(\mathrm{(Col)}\) 对 \(p=2\) 与一切奇素数成立；W3.8 与第一阶段猜想 5.3 成立；\(e_{\min}\in\{1,2\}\) 由 \([\mathrm{Det}\,T]_p\) 决定；评级 R1，提请确认停止条件一（2×2×2 版本）触发 |
+| 启动审核 | **V2 原则上批准启动第一周**（[`Audit/Phase3_Week1_Launch.md`](../Audit/Phase3_Week1_Launch.md)）。批准范围只限第一周：基础复核、定义与经典数据冻结、Bridge Spec 验证、S5 指数分配证明、S5/S9 共同整数接口核验、交付 `Phase3/Week1_Foundations.md`；**不包括第二周及以后，也不代表 RH 主线已获准入**。计划基准：提交 `d5cfc1b`，CI #22（run 51505302932，成功），固定链接 `https://github.com/dgdxzgj-prog/ATG-PM/blob/d5cfc1b/Plan/Phase3.md`；后续审核以该提交为准。本文件此后只改状态与第一周任务清单（启动审核新增两项），不改其余内容；唯一的例外是第一周审核要求的 R5 附加条件 E7（§3.3） |
 | 计划版本 | **V2**（`d5cfc1b`）。V0（`fa48548`，CI #19）B+，有条件通过（[`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)）。V1（`cf7ff42`，CI #20）A−，有条件通过（[`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md)）。V1.1（`a4ca85a`，CI #21，run 51500310745，成功）之后的再次审核维持 **A−，有条件通过**，仍不批准启动（[`Audit/Phase3_PlanV1_Recheck.md`](../Audit/Phase3_PlanV1_Recheck.md)）。V2 只做局部的定义与验收标准修正（§11），不改六周结构，不扩大候选范围。第一周仍不做任何新计算、不写新脚本、不写 Lean、不修改 ANTP-RH |
 | 版本核对 | 再次审核读到的页面标记为 V1。项目方核对：审核时 `HEAD` = `origin/master` = `a4ca85a`，GitHub 页面、Raw（`master` 与 `a4ca85a`）与本地的 `Plan/Phase3.md` 首行均为 V1.1，blob `0ba8d0a`、sha256 一致；判断为页面缓存。**建议按提交号读取**：`https://github.com/dgdxzgj-prog/ATG-PM/blob/<提交号>/Plan/Phase3.md`（提交号见下一次提交的日志与 `RESEARCH_LOG.md`）。V2 提交后按同一方法再核对，结果记入下一次提交 |
 | 依据 | 第二阶段阶段审计终稿 [`Audit/Phase2.md`](../Audit/Phase2.md)（`52287c2`，CI #18）；第四周审核 [`Audit/Phase2_Week4_Review.md`](../Audit/Phase2_Week4_Review.md)；第三阶段计划意见 [`Audit/Phase3_PlanGuidance.md`](../Audit/Phase3_PlanGuidance.md)；三轮计划审核 [`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)、[`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md)、[`Audit/Phase3_PlanV1_Recheck.md`](../Audit/Phase3_PlanV1_Recheck.md) |
@@ -202,7 +204,7 @@ S1–S11 是第三阶段重新整理的规范，E1–E7、X1–X6 是 ANTP-RH �
 | R2 | 初步分叉 | \(T_1\not\sim T_2\)，\(I(T_1)=I(T_2)\)，且存在 \(L\) 使 \(I^+(T_1,L)=I^+(T_2,L)\) 而 \(\kappa_L(T_1)\ne\kappa_L(T_2)\)；须写明已检查 \(I^+\) 不能解释该分叉。或 §2 第 6 条意义下的结构定理 |
 | R3 | 经典数据之外的局部结构 | \(I^+_{\mathrm{all}}(T_1)=I^+_{\mathrm{all}}(T_2)\)，且在一族 \(L_n\) 上有可证的结构化响应差异（例如 \(e_{\min}(T_1)\ne e_{\min}(T_2)\)，或差值函数 \(L\mapsto\kappa_L(T_1)-\kappa_L(T_2)\) 的精确形式），并有可证的严格局部增益 |
 | R4 | 可入整数对象 | R3（或 §3.3.1 的 R3-int）的增益进入一个显式定义的非零整数 \(N_X\)，并满足 Bridge Spec 的 **S1、S4、S5、S6、S8、S9**：S1 参数依赖正确；S4 统一对数单位；S5 指数分配定理成立（§3.1.2 的 A1–A6，且所用模式满足其必要条件，M1 不可）；S6 有证明的 E3 型阿基米德上界；S8 超额真正进入局部下界或非零性，且该侧不能无条件证明；S9 张量量进入明确的非零整数且赋值下界有证明。三者 S5、S8、S9 不互相替代。**候选属于跨素数耦合类（第 3 类）时另须 S10。不要求 S7 的最终不等式成立**（否则与 R5 混淆） |
-| R5 | 全局接口 | 满足 Bridge Spec S1–S10。与 R8 入口判据 E1–E7 的对应关系**以第一周对应表（§3.1.3）为准**，不预先认定等价。对应表核定后达到者才构成 R8 的重启输入，交 ANTP-RH 的审核程序；**本阶段不预期达到** |
+| R5 | 全局接口 | 满足 Bridge Spec S1–S10。与 R8 入口判据 E1–E7 的对应关系**以第一周对应表（§3.1.3）为准**，不预先认定等价。**E7 附加条件（第一周审核写入，冻结）：「R5 除满足 S1–S10 外，还必须满足 E7：所有外部引用的数学定理、文献和证明输入均有可核验出处；未核验内容不得作为证明前提；经典结果必须标明来源和适用条件。」** 对应表核定后达到者才构成 R8 的重启输入，交 ANTP-RH 的审核程序；**本阶段不预期达到** |
 
 一项候选可以有分层结论（例如「子类 A 为 R1，子类 B 为 R2」），须分别写出。
 
@@ -425,7 +427,7 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 | 周 | 文档 | 脚本 |
 |---|---|---|
 | 计划 | `Plan/Phase3.md`、`Audit/Phase3_PlanGuidance.md`、`Audit/Phase3_PlanReview.md`、`Audit/Phase3_PlanV1_Review.md`、`Audit/Phase3_PlanV1_Recheck.md`、`Audit/Phase3_Week1_Launch.md` | — |
-| 第一周 | `Phase3/Week1_Foundations.md`（含 Bridge Spec） | — |
+| 第一周 | `Phase3/Week1_Foundations.md`（含 Bridge Spec；已归档）、`Audit/Phase3_Week1_Review.md` | — |
 | 第二周 | `Phase3/Week2_Response.md` | `scripts/phase3_w2_check.py` |
 | 第三周 | `Phase3/Week3_Interaction.md` | `scripts/phase3_w3_check.py` |
 | 第四周 | `Phase3/Week4_Formats.md`（4a 检查点 + 4b） | `scripts/phase3_w4_check.py`（仅 4b 需要时） |
@@ -444,7 +446,9 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 | 4. 第五周只做需求设计，不重启 R8 | 同意 | 通过；封闭引理须补强 | 限定基变换；限制标量的对应证明 | §5 第五周 (ii′)；启动审核通过（计划设计），未获准执行 |
 | 5. 第一周 C 层结案 | 暂缓独立结论 | — | — | §1.3 背景猜测 |
 | 6. Bridge Spec | — | 基本解决；S5、S9 须做实；S4、S6 须核实原文 | S5 的 \(s\)-依赖；公式显示；E1–E7 对应表 | §3.1.1–§3.1.3；第一周 W1-S5、W1-S5/S9；启动审核通过（计划设计） |
-| 7. 第一周启动 | — | 暂不批准 | **暂不批准**；V2 审核以启动第一周为唯一目标 | **启动审核：原则上批准，范围限定于第一周**；新增 W1-S5/S9 与测度尺度两项（§5 第一周第 6 条） |
+| 7. 第一周启动 | — | 暂不批准 | **暂不批准**；V2 审核以启动第一周为唯一目标 | **启动审核：原则上批准，范围限定于第一周**；新增 W1-S5/S9 与测度尺度两项（§5 第一周第 6 条）。**第一周审核：A−，有条件通过，修订后归档** |
+| 8. E7 | — | — | — | 第一周审核：写入 R5 的附加条件（§3.3，冻结措辞） |
+| 9. 第二周 | — | — | — | 第一周审核：批准为纯局部研究，不自动进入 RH 主线；RH 主线不准入。第二周交付待审核 |
 
 ## 11. 修订记录
 

@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 状态 | 项目方手写，L0，**待第一周审核**。启动依据：V2 启动审核（[`Audit/Phase3_Week1_Launch.md`](../Audit/Phase3_Week1_Launch.md)）原则上批准第一周，范围只限基础复核、定义与经典数据冻结、Bridge Spec 验证、S5 证明、S5/S9 共同整数接口与本文交付 |
+| 状态 | **A−，有条件通过；已按审核意见修订，归档**（[`Audit/Phase3_Week1_Review.md`](../Audit/Phase3_Week1_Review.md)）。修订三处，不改证明：(1) §8.1 把 (IC) 写成逐候选、逐表示的定义性陈述；(2) §8.3 分开写明推论 8.4 与例 8.5 的范围，例 8.5 不推广为普遍否定定理；(3) §9.1 增加 E7 核验表。F5 的数学内容通过，外部引用核验待完成。启动依据：V2 启动审核（[`Audit/Phase3_Week1_Launch.md`](../Audit/Phase3_Week1_Launch.md)） |
 | 计划基准 | `Plan/Phase3.md` V2，提交 `d5cfc1b`，CI #22（run 51505302932，成功），固定链接 `https://github.com/dgdxzgj-prog/ATG-PM/blob/d5cfc1b/Plan/Phase3.md`。本文凡写「计划」均指该提交 |
 | 不在范围 | 第二周秩 1 响应谱、第三周交互项、第四周一般格式、第五周构造类研究；任何 RH 主线的重启；R8 的重启 |
 | 约束 | 不写 Lean，不启动新计算，不写新脚本，不修改 ANTP-RH（只读，按 `文件路径 :: 声明名` 引用）。本文的证明都是手写；所引用的已有脚本结果保留原证据标签 |
@@ -244,7 +244,7 @@ z_0(gT)_{0\cdot\cdot}+z_1(gT)_{1\cdot\cdot}=g_2\Bigl(\sum_a(zg_1)_aS^{(1)}_a\Big
 \[
 v_p\bigl(N_{K/\mathbb Q}(\alpha)\bigr)=\sum_{w\mathrel{\mid}p}[K_w:\mathbb Q_p]\,v_w(\alpha),\qquad v_w(p)=1 .
 \]
-*证明.* 两条经典事实（Neukirch，*Algebraic Number Theory*，第二章 (4.8) 与 (8.3)；编号凭记忆，未逐页核对原书，按 E7 的要求列为待核对出处）：(i) \(K\otimes_{\mathbb Q}\mathbb Q_p\cong\prod_{w\mid p}K_w\)（作为 \(\mathbb Q_p\)-代数，\(K\) 经各完备化嵌入）；(ii) 对有限扩张 \(E/\mathbb Q_p\)，\(v_p\) 在 \(E\) 上的唯一延拓是 \(v_E(\alpha)=v_p(N_{E/\mathbb Q_p}(\alpha))/[E:\mathbb Q_p]\)。由此：\(N_{K/\mathbb Q}(\alpha)\) 是乘法映射 \(m_\alpha\) 在 \(\mathbb Q\)-向量空间 \(K\) 上的行列式；行列式与基域扩张交换，所以它等于 \(m_\alpha\otimes1\) 在 \(K\otimes\mathbb Q_p\) 上的行列式；经 (i) 的分解，\(m_\alpha\otimes1\) 是各因子上 \(m_\alpha\) 的直和，行列式相乘：\(N_{K/\mathbb Q}(\alpha)=\prod_wN_{K_w/\mathbb Q_p}(\alpha)\)。取 \(v_p\) 并用 (ii)。∎
+*证明.* 两条经典事实（Neukirch，*Algebraic Number Theory*，第二章 (4.8) 与 (8.3)；编号凭记忆，未逐页核对原书，按 E7 的要求列为待核对出处，见 §9.1 E7-1）：(i) \(K\otimes_{\mathbb Q}\mathbb Q_p\cong\prod_{w\mid p}K_w\)（作为 \(\mathbb Q_p\)-代数，\(K\) 经各完备化嵌入）；(ii) 对有限扩张 \(E/\mathbb Q_p\)，\(v_p\) 在 \(E\) 上的唯一延拓是 \(v_E(\alpha)=v_p(N_{E/\mathbb Q_p}(\alpha))/[E:\mathbb Q_p]\)。由此：\(N_{K/\mathbb Q}(\alpha)\) 是乘法映射 \(m_\alpha\) 在 \(\mathbb Q\)-向量空间 \(K\) 上的行列式；行列式与基域扩张交换，所以它等于 \(m_\alpha\otimes1\) 在 \(K\otimes\mathbb Q_p\) 上的行列式；经 (i) 的分解，\(m_\alpha\otimes1\) 是各因子上 \(m_\alpha\) 的直和，行列式相乘：\(N_{K/\mathbb Q}(\alpha)=\prod_wN_{K_w/\mathbb Q_p}(\alpha)\)。取 \(v_p\) 并用 (ii)。∎
 
 (F6) S9 (b)：对 \(X\in\mathcal O_{K_w}^N\)，\(\nu_w(X)\) 按 §2 定义，则对每个 \(\deg f\ge1\)、\(f(X)\ne0\) 的整系数半不变式，
 \[
@@ -394,6 +394,12 @@ N=\prod_{i=1}^rN_{K_i/\mathbb Q}\bigl(f_i(X_i)\bigr)\ne0, \tag{8.1}
 
 **接口条件 (IC).** 对一切素数 \(p\)：\(\alpha_p\le\beta_p\)。
 
+**定义 8.0（(IC) 的对象；归档修订）.** (IC) 是对**一个候选及其登记的一个表示** (8.1) 陈述的条件，不是对整数 \(N\) 本身的条件：
+1. \(\beta_p\) 由表示 (8.1) 的数据 \((K_i,X_i,f_i)_{i\le r}\) 计算；同一个整数 \(N\) 的不同表示可以给出不同的 \(\beta_p\)。
+2. 每个候选必须登记所用的表示，并对**该表示**证明 (IC)。
+3. 一个表示不满足 (IC)，**不**推出同一整数的一切表示都不满足 (IC)；反之，一个表示满足 (IC) 也只对该表示成立。
+以下「候选满足 (IC)」都指「候选及其登记的表示满足 (IC)」。
+
 ### 8.2 接口引理
 
 **引理 8.1.** 对 (8.1) 的每个因子，\(\nu_w(X_i)\) 有限且 \(\ge0\)。
@@ -420,11 +426,15 @@ M\Bigl(B+\frac bm\Bigr)-R_\mu\ \le\ H(X). \tag{8.2}
 *证明.* 由 A5，\(\mathcal A>MB>0\)，所以某个 \(\alpha_p\ge1\)，且由 A2，\(p\ge X/b^2=b^{2J+98}\)。(IC) 与引理 8.2 给出 \(p\mid N\)。\(b^{2J+98}>\lvert N\rvert\) 时不可能。∎
 所以候选至少依赖层 2；S8、CP1 另要求依赖层 3 或 4。
 
+**推论 8.4 的范围（归档修订）.** 只在 A5 与 `BandExcess` 之下、对与 \(b\) 无关（只依赖层 \(\le1\)）的候选成立；结论对**任何表示**都成立，因为证明只用到 \(p\mid N\)（由引理 8.2 (1)，对每个表示都有 \(\beta_p\le v_p(N)\)）。它不是关于依赖层 2 及以上的候选的结论。
+
 **例 8.5（(IC) 必要而不充分：全局上界整数）.** 令 \(N_{\mathrm{u}}:=\prod_{p\in P_*}p^{\lfloor M/p\rfloor}\)（只依赖层 2）。它可以写成 (8.1)：取 \(r=1\)、\(K=\mathbb Q\)、1×1×1 格式、\(X=(N_{\mathrm u})\)、\(f(X)=X\)（1×1×1 上的半不变式，\(\chi(g)=g_1g_2g_3\)），此时 \(\nu_p(X)=v_p(N_{\mathrm u})\)（1×1×1 的整系数半不变式是 \(cX^k\)，\(c\in\mathbb Z\setminus\{0\}\)），\(\beta_p=v_p(N_{\mathrm u})\)。
 1. 由 (7.1)，(IC) 对**一切**层 3 数据（\(H,w\)、core、\(\mu\)）成立。
 2. 设 \(b>e^5\)，\(c\in(0,1)\)，\(M\) 满足 A5。则 \(\log N_{\mathrm u}>\mathcal A\)，对一切满足 `RegularL` 的 \(w\)、core、\(\mu\) 无条件成立（不用 `BandExcess`）。所以对 \(N_{\mathrm u}\)，S7 要求的 \(\mathcal A>H\ge\log N_{\mathrm u}\) 与这一无条件不等式相反：任何证明它的论证本身已经不经 \(N_{\mathrm u}\) 从前提导出矛盾，\(N_{\mathrm u}\) 不提供任何信息。
 *证明.* 1：(7.1)。2：用 `R8_Reductions.md` :: 引理 M（K1，自包含，已审核）：\(\lvert S(x)-\log x\rvert<2\)（\(x\ge2\)），\(S(x)=\sum_{p\le x}\frac{\log p}p\)。一方面 \(\log N_{\mathrm u}\ge M\sum_{p\in P_*}\frac{\log p}p-\theta(Xb^2)>M(4\log b-4)-\theta(Xb^2)\)。另一方面 \(F(\log s)\le\sum_{X/(bs)\le p\le Xb/s}\frac{\log p}p<2\log b+4+1\)（区间左端点若为素数多计一项 \(\frac{\log y}y<1\)），由 A3，\(\mathcal A\le M\int F\,d\mu<M(2\log b+5)\)。相减：\(\log N_{\mathrm u}-\mathcal A>M(2\log b-9)-\theta(Xb^2)\)；由 A5 的条件 \(\theta(Xb^2)<cMb/m<M\)，右边 \(>M(2\log b-10)>0\)。∎
 这个整数的局部赋值完全由构造本身付费，超额不出现在任何一侧，属于 X6 的形状（S10 CP2）。它说明：**(IC) 只保证 \(\alpha\) 被同一个整数承接，不保证缺口不等式**；真正的约束在 S6、S7、S8。
+
+**例 8.5 的范围（归档修订）.** 这是**一个具体整数** \(N_{\mathrm u}\) 及其一个具体表示（1×1×1、\(f(X)=X\)）的例子，结论是「(IC) 不是充分条件」。它**不**推广成普遍否定定理：不推出满足 (IC) 的候选都不提供信息，也不推出依赖层 2 的候选都不可能。与推论 8.4 的范围分开：推论 8.4 是 A5、`BandExcess` 下对与 \(b\) 无关候选的否定结论；例 8.5 是对一个依赖层 2 的具体整数的观察。
 
 **例 8.6（单个半不变式不提供超出整数本身的信息）.** 2×2×2、\(f=\mathrm{Det}\)、\(X\in\mathcal O_K^{2\times2\times2}\)，\(\mathrm{Det}\,X\ne0\)。命题 S0.3 的恒等式 \(f^4=f(\mathrm{GHZ})^4\mathrm{Det}^{\deg f}\) 在 \(\mathbb Z[X_x]\) 中成立，所以对 \(\mathcal O_{K_w}\) 系数也有 \(v_w(f(X))=v(f(\mathrm{GHZ}))+\frac{\deg f}4v_w(\mathrm{Det}\,X)\ge\frac{\deg f}4v_w(\mathrm{Det}\,X)\)，等号在 \(f=\mathrm{Det}\) 时成立，\(\nu_w(X)=v_w(\mathrm{Det}\,X)/4\)。于是 \(\beta_p=\bigl\lceil\sum_w[K_w:\mathbb Q_p]v_w(\mathrm{Det}\,X)\bigr\rceil=v_p(N_{K/\mathbb Q}(\mathrm{Det}\,X))\)：张量侧下界恰好等于整数本身的赋值。这是 X7 草案在单个半不变式上的平凡情形；一般情形（\(\mathcal C\) 全体）是第五周的任务，本周不证明。
 
@@ -454,6 +464,26 @@ M\Bigl(B+\frac bm\Bigr)-R_\mu\ \le\ H(X). \tag{8.2}
 **规则核对.** (1) E1–E6 都至少出现在一行中；E7 标为「Bridge Spec 未覆盖」。(2) S3、S4 标为「第三阶段新增，不是 R8 条件」。(3) 部分对应的差别都已写明。
 
 **建议（由审核决定）.** 把 E7 作为 R5 的附加条件写入冻结版本：「R5 另须满足 E7：不使用外部未核验结论，经典结果列出出处」。项目方不自行修改冻结集合。
+
+**审核决定（归档修订）.** 第一周审核采纳，冻结措辞为：「R5 除满足 S1–S10 外，还必须满足 E7：所有外部引用的数学定理、文献和证明输入均有可核验出处；未核验内容不得作为证明前提；经典结果必须标明来源和适用条件。」已写入 `Plan/Phase3.md` §3.3 的 R5。
+
+### 9.1 E7 核验表（归档修订）
+
+本文引用而**未逐页核验**的外部出处，以及未在本项目内独立审核的输入。已有手写证明的项只核对引用是否准确、假设是否匹配。「状态」只描述出处核验，不改变数学结论的审核等级。
+
+| # | 引用 | 本文用途 | 所用版本与适用条件 | 本项目的独立论证 | 出处核验状态 |
+|---|---|---|---|---|---|
+| E7-1 | Neukirch，*Algebraic Number Theory*，第二章 (4.8)（\(K\otimes\mathbb Q_p\cong\prod_{w\mid p}K_w\)）与 (8.3)（赋值延拓 \(v_E=v_p\circ N_{E/\mathbb Q_p}/[E:\mathbb Q_p]\)） | (F5) 的证明 | \(K\) 数域，\(p\) 素数；\(E/\mathbb Q_p\) 有限扩张 | 无（两条事实作为输入） | **待核验**：编号凭记忆，书目版次与条目编号未逐页核对。核验前 (F5) 的结论按审核意见「数学通过、引用待核验」处理，不作为 R5 的证明前提 |
+| E7-2 | Hensel 引理（强形式） | §5.5 D5 (iii)；第二阶段引理 W3.4 第 2 条 | \(\mathcal O_L\) 完备离散赋值环，\(F\in\mathcal O_L[Y]\)，\(y\in\mathcal O_L\)，\(v(F(y))>2v(F'(y))\) ⇒ \(F\) 在 \(\mathcal O_L\) 中有根 \(\equiv y\)。本文只用于 \(F=Y^2-D\) | 无（作为经典输入；可用 Newton 迭代自证，本周不补） | **待核验**：未指定书目与条目。所用假设与上式逐项匹配（\(v(F'(y))=v(2)+v(D)/2\)） |
+| E7-3 | `R8_Reductions.md` :: 命题 2 | 命题 7.4（M2 的必要条件） | 原文假设：\(q\ge2\)，\(J\ge2\)，\(d\in\mathbb N\)，\(\kappa\in(0,1]\)，\(w\ge0\) 且 \(\kappa\frac{\log p}p\le w(p)\)（\(p\in[X/b^2,U]\)），\(b\ge b_2=\max(q,e^{(B+1)/(2\kappa)+2})\)，band \(H\subseteq[1/b,b]\) 的对数直径 \(\le\varepsilon_0=\frac1{16U}\) | ANTP-RH 内部手写证明，已审核（只读） | **引用已核对**（本次重读原文）：§7.3 的前提与原文一致；原文另有 \(q\ge2\)、\(J\ge2\)、\(d\in\mathbb N\)、\(w\ge0\) 四条，在 ANTP-RH 的设定中恒成立，§7.3 补记于此 |
+| E7-4 | 同上 :: 推论 2′ | 命题 7.3（M1）、命题 7.6 第 2 条 | 假设同命题 2（\(b\ge b_2\)，\(s_0\in[1/b,b]\)） | 同上 | **引用已核对**：两处只用推论 2′ 第一句（单点前提由真实配置满足），与原文一致 |
+| E7-5 | 同上 :: 命题 4 | §7.4 的 X2 对照义务 | \(I\subseteq[-\log b,\log b]\) 为区间，\(C\) 为有限个区间之并，\(w\ge0\) | 同上 | **引用已核对**：本文只登记对照义务，不使用其结论作证明前提 |
+| E7-6 | 同上 :: 引理 M（K1） | 例 8.5 第 2 条 | 对实数 \(x\ge2\)：\(\lvert S(x)-\log x\rvert<2\)。原文证明用 Legendre 公式与 \(\theta(n)\le n\log4\)，后者引 Mathlib（`Chebyshev.theta_le_log4_mul_x`） | ANTP-RH 内部证明，已审核；\(\theta(n)\le n\log4\) 另有本文引理 7.2 的自包含证明 | **引用已核对**；Mathlib 条目是机器核验的外部输入，本文未重新核对其版本 |
+| E7-7 | 赋值延拓的唯一性；\(\mathcal O_L\) 上的 Smith 标准形；线性规划强对偶 | 只作为已审核结论（定义 W1.1、命题 W1.8、W4.6）的依赖，见 §1 | 各自的标准假设（完备域的有限扩张；PID；有限维可行 LP） | 无 | **待核验**：未指定书目。本文不直接使用它们作新的证明前提 |
+| E7-8 | Cayley 不变式环、Gauss 引理 | 不使用 | — | 命题 S0.3 与脚本 (H) 的精确展开替代 | 不需要 |
+| E7-9 | Chebyshev 型上界 | 引理 7.2（A5） | — | 本文自包含证明 | 不需要 |
+
+**结论.** E7-1、E7-2、E7-7 的出处待核验；在核验之前，它们不得作为任何 R5 候选的证明前提（冻结措辞第二句）。本周的结论中只有 (F5) 直接依赖待核验出处（E7-1），状态如审核所定：数学通过，引用待核验。
 
 **进入 R8 第二周条件的对照.** `Month12.md` §2.1 末段：E1–E5 全部手写论证，§2.3 依赖表完整，E6 已列出，E7 满足。按上表，满足 S1–S10 且满足 E7 的候选覆盖这一条件；所以「R5 + E7」才构成 R8 的重启输入。本阶段不预期达到，也不声称获得 R8 重启资格。
 
@@ -493,7 +523,7 @@ M\Bigl(B+\frac bm\Bigr)-R_\mu\ \le\ H(X). \tag{8.2}
 | R8 对应表 | §9；E7 的增补待审核决定 | §9 |
 | 定义表 | §2 | §2 |
 
-**提请审核决定的三点.** (1) 是否把 E7 写入 R5（§9）。(2) 是否在 R4 的文字中明确「S5、S9 须经 (IC) 对同一个 \(N\) 成立」（本文已按此执行，计划原文没有）。(3) 是否接受 M3 不作 RH 接口的结论（§7.5）。
+**提请审核决定的三点.** (1) 是否把 E7 写入 R5（§9）——**已采纳**，冻结措辞见 §9。(2) 是否在 R4 的文字中明确「S5、S9 须经 (IC) 对同一个 \(N\) 成立」（本文已按此执行，计划原文没有）。(3) 是否接受 M3 不作 RH 接口的结论（§7.5）。
 
 **未结案.** C 层（第二阶段第一周）仍暂缓独立结论，在依赖表（§1）中标为未结案；§3 的开放问题不在本周处理。
 
