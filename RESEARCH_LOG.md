@@ -547,3 +547,26 @@ S4、S6 的问题确实在源文件中：公式写在表格单元格里，\(\log
 不做新计算、不改脚本；不写 Lean，不修改 ANTP-RH，不重启 R8。审核正式批准前不开始第一周。在此停下等待启动审核。
 
 **RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。**
+
+## 2026-12-24 · 第三阶段启动审核；第一周：基础复核、定义冻结与 Bridge Spec（待审核）
+
+**计划基准（启动审核要求记录）.** `Plan/Phase3.md` V2 = 提交 `d5cfc1b`，CI #22，run 51505302932，成功（GitHub Actions 记录）；固定链接 `https://github.com/dgdxzgj-prog/ATG-PM/blob/d5cfc1b/Plan/Phase3.md`。审核读到的普通文件页面显示 V1、Raw 显示 V2，判断为页面缓存；后续审核以该提交为准。
+
+### 审核意见
+
+存档于 `Audit/Phase3_Week1_Launch.md`：**原则上批准启动第一周**，范围只限基础复核、定义与经典数据冻结、Bridge Spec 验证、S5 证明、S5/S9 共同整数接口与 `Phase3/Week1_Foundations.md` 交付；不包括第二周及以后，不代表 RH 主线准入。新增强制验收 W1-S5/S9（解析指数 \(\alpha_p\) 与张量下界 \(\beta_p\) 对同一个 \(N\)：\(0\le\alpha_p\le\beta_p\le v_p(N)\)，支撑有限，\(\sum\alpha_p\log p\le\log\lvert N\rvert\)）与 M2 的测度尺度。
+
+### 第一周交付（`Phase3/Week1_Foundations.md`，HAND PROOF，L0）
+
+- 依赖表与开放问题表；复核未发现第一、二阶段已审核结论的错误（停止条件五不触发）。
+- 定义表：\(\kappa_L\)、\(\nu_w\) 推广到 \(\mathcal O_L\) 系数（引理 W1.5 的证明不变）；\(e_{\min}\le4\)，\(p=2\) 秩 \(\ge2\) 时 \(\le2\)，\(p\) 奇秩 \(\ge2\) 时 \(=1\)。
+- D1–D6：\(Q_k(gT)(z)=\det g_i\det g_j\,Q_k(T)(zg_k)\)；三个判别式相同的手算证明；\(\mathrm{Det}\) 的类、容量、模 \(p\) 秩的不变性；\(\sigma_D(L)\le v(D)+2v(2)\)（非平方时，Hensel）且取到、单调、共轭不变、只依赖 \([D]_L\)。
+- Bridge Spec S1–S11 写定稿与量纲表；(F1)、(F5)、(F6)、(F7) 的证明；S7 的逻辑地位（反证结构）写明。
+- W1-S5：M2 规范化 \(\mu(H)=1\)，A1–A6；自包含 Chebyshev 界 \(\prod_{p\le n}p\le4^{n-1}\)；必要条件（R8 推论 2′、命题 2 的权重假设下）：M1 不可用，M2 须 \(\operatorname{supp}\mu\) 对数直径 \(>\varepsilon_0\) 并对照 X2；M3 只形成与 M1 同强度的全局下界，**不作 RH 接口**。
+- W1-S5/S9：接口引理 \(0\le\beta_p\le v_p(N)\)、支撑有限、\(\sum\beta_p\log p\le\log\lvert N\rvert\)；接口条件 \(\alpha_p\le\beta_p\) 是逐候选义务，本周无候选；与 \(b\) 无关的候选不可能；例：全局上界整数满足接口条件但不提供信息（X6 形状），单个半不变式的 \(\beta_p\) 等于整数本身的赋值。
+- R8 对应表：E1–E6 均有对应（多为部分对应，差别写明）；**E7 未被 Bridge Spec 覆盖**，建议审核把 E7 写入 R5。
+- 准入门槛自评：S5、S9 分别证明，接口在结构上成立、在实例上未建立；M3 门槛触发（只对 M3）；其余未触发。是否进入第二周由审核裁定。
+
+不做新计算、不写新脚本；不写 Lean，不修改 ANTP-RH，不重启 R8；不开始第二周。在此停下等待第一周审核。
+
+**RH 仍未由 ANTP-RH 或 ATG-PM 项目证明。**
