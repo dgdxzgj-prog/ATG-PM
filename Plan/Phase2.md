@@ -9,7 +9,7 @@
 | 第二周 | **A−，有条件通过，已归档**（[`Audit/Phase2_Week2_Review.md`](../Audit/Phase2_Week2_Review.md)；[`Phase2/Week2_T2.md`](../Phase2/Week2_T2.md)） |
 | 第三周 | **A−，修订已完成**（[`Audit/Phase2_Week3_Review.md`](../Audit/Phase2_Week3_Review.md)；[`Phase2/Week3_General.md`](../Phase2/Week3_General.md)；修订在 `1e03c0d`） |
 | 第四周 | **A−，有条件通过**（[`Audit/Phase2_Week4_Review.md`](../Audit/Phase2_Week4_Review.md)）：W4.1–W4.10 通过，可归档；W4.11、W4.12 保持开放。成果 [`Phase2/Week4_Interface.md`](../Phase2/Week4_Interface.md)、`scripts/phase2_w4_check.py` 于 `1e03c0d` 提交（CI #17，run 51240812199，成功）；两项文档修订在本次提交完成，待确认 |
-| 阶段审计 | **终稿已提交**（[`Audit/Phase2.md`](../Audit/Phase2.md)，`52287c2`，CI #18）：研究任务执行合格，ATG 接口未通过，建议结束当前 ATG 对接路线。审核原则上认可自审结论，**不批准直接进入下一阶段 ATG 几何研究**。用户随后要求制定第三阶段计划；第三阶段计划 V0 审核 B+、有条件通过，**确认第二阶段 ATG 接口研究路线结束**（[`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)）；V1 再次审核 A−、有条件通过（[`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md)）；[`Plan/Phase3.md`](Phase3.md) V1.1 待最终启动审核 |
+| 阶段审计 | **终稿已提交**（[`Audit/Phase2.md`](../Audit/Phase2.md)，`52287c2`，CI #18）：研究任务执行合格，ATG 接口未通过，建议结束当前 ATG 对接路线。审核原则上认可自审结论，**不批准直接进入下一阶段 ATG 几何研究**。用户随后要求制定第三阶段计划；第三阶段计划 V0 审核 B+、有条件通过，**确认第二阶段 ATG 接口研究路线结束**（[`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)）；V1 再次审核 A−、有条件通过（[`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md)）；再次审核维持 A−（[`Audit/Phase3_PlanV1_Recheck.md`](../Audit/Phase3_PlanV1_Recheck.md)）；[`Plan/Phase3.md`](Phase3.md) V2 待启动审核 |
 
 | 项 | 内容 |
 |---|---|
