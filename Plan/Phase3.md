@@ -1,9 +1,10 @@
-# ATG-PM 第三阶段计划（V1，待审核；未启动）
+# ATG-PM 第三阶段计划（V1.1，待最终启动审核；未启动）
 
 | 当前状态 | 内容 |
 |---|---|
-| 计划版本 | **V1**（本次提交），待审核。V0（`fa48548`，CI #19，run 51278703425，成功）审核 **B+，有条件通过**，战略方向通过、暂不批准启动（[`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)）。V1 处理六项必须修订与四项建议修订（§11）。**审核正式批准前不开始第一周，不做任何新计算，不写 Lean** |
-| 依据 | 第二阶段阶段审计终稿 [`Audit/Phase2.md`](../Audit/Phase2.md)（`52287c2`，CI #18）；第四周审核 [`Audit/Phase2_Week4_Review.md`](../Audit/Phase2_Week4_Review.md)；第三阶段计划意见 [`Audit/Phase3_PlanGuidance.md`](../Audit/Phase3_PlanGuidance.md)；V0 审核 [`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md) |
+| 计划版本 | **V1.1**（本次提交），待最终启动审核。V0（`fa48548`，CI #19）审核 B+，有条件通过（[`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)）。V1（`cf7ff42`，CI #20，run 51301676682，成功）再次审核 **A−，有条件通过**，暂不批准第一周启动（[`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md)）。V1.1 只处理该审核列出的五项启动前修改与相关建议（§11），不扩大范围。**审核正式批准前不开始第一周，不做任何新计算，不写 Lean** |
+| 版本核对 | V1 审核时 Raw 读到 V0。项目方核对：`HEAD` = `origin/master` = `cf7ff42`；`Plan/Phase3.md` blob `0abe147`（GitHub contents API 同值）；Raw 的 `master` 与 `cf7ff42` 两个地址返回的文件与本地 sha256 相同，首行为 V1。判断为 Raw 缓存所致。V1.1 提交后按同一方法再核对，结果记入下一次提交 |
+| 依据 | 第二阶段阶段审计终稿 [`Audit/Phase2.md`](../Audit/Phase2.md)（`52287c2`，CI #18）；第四周审核 [`Audit/Phase2_Week4_Review.md`](../Audit/Phase2_Week4_Review.md)；第三阶段计划意见 [`Audit/Phase3_PlanGuidance.md`](../Audit/Phase3_PlanGuidance.md)；V0 审核 [`Audit/Phase3_PlanReview.md`](../Audit/Phase3_PlanReview.md)；V1 审核 [`Audit/Phase3_PlanV1_Review.md`](../Audit/Phase3_PlanV1_Review.md) |
 | 定位 | **第二阶段 ATG 接口研究路线结束。第三阶段不是 ATG 接口续研，而是独立的局部张量结构探索，并接受 RH 需求的筛选**（V0 审核，审批事项 1）。这不意味着第二阶段的数学成果失去价值 |
 | 周期 | 六个研究周期（称第一至六周），以「提交—审核」为单位，不是日历周。第一周须先通过审核；第四周内设一个审核检查点（§5）。不增加第七周，不增加形式化任务 |
 | 交付形式 | 手写证明（Markdown）、可独立复算的 Python 脚本（3.8.2，只用标准库）、审计文档。**不写 Lean** |
@@ -78,25 +79,38 @@
 | S1 参数与层次 | 沿用 R8 的参数依赖表（`Month12.md` §2.3）：层 0 绝对常数；层 1 \(q,J\)；层 2 \(b\)（\(\ge b_0(q,J)\)）与 \(m,X\)；层 3 \(H,d,w\) 与 \(L,\mathrm{core}\)；层 4 \(s\in H\)（从而 \(P(s)\)）。候选张量 \(T_X\) 与整数 \(N_X\) 必须登记在哪一层选定、依赖哪些量 |
 | S2 解析侧超额 \(\mathcal B(X)\) | 超额项 \(\mathcal B(X):=\frac bm=b^{1-J}=X^{-\frac{J-1}{2J+100}}\)（\(=X^{-1/2+O(1/J)}\)），**单位是加权素数和**（\(w(p)\lesssim\frac{\log p}p\)），相对主项 \(B\) 计量。不同于对数高度单位 |
 | S3 素数求和范围 | 只计 \(p\in P(s)\)（core 内）；core 外、\(L\) 内、\(L\) 外的素数分别记账 |
-| S4 统一量纲 | **对数单位**：对非零整数 \(N\)，\(\log|N|=\sum_pv_p(N)\log p\)。局部一侧：候选给出的赋值下界 \(a_p\le v_p(N)\)，总量 \(\mathcal A=\sum_pa_p\log p\)。三种口径分别写明且不混用：单素数赋值 \(a_p\)；求和量 \(\mathcal A\)；归一化增益 \(\mathcal A/\log|N|\) 或 \(\mathcal A/H\) |
-| S5 换算引理 | 把 S2 的加权素数和换成 S4 的对数单位：对每种允许的指数分配 \(a_p=a_p(w,M,\dots)\)（例如 R8 命题 8 注释中的 \(k_p\approx M/p\)），写出 \(\mathcal A=\mathcal A_{\mathrm{main}}+\mathcal A_{\mathrm{exc}}+\mathcal A_{\mathrm{round}}\)，其中 \(\mathcal A_{\mathrm{exc}}\) 是超额贡献（含换算尺度 \(\mathcal S(X)\)，\(\mathcal A_{\mathrm{exc}}\approx\mathcal S(X)\mathcal B(X)\)），\(\mathcal A_{\mathrm{round}}\) 是取整误差。HAND PROOF |
-| S6 高度预算 | 阿基米德上界 \(\log|N_X|\le H(X)=H_{\mathrm{main}}(X)+H_{\mathrm{err}}(X)\)，上界的数学机制须符合 E3（不得仅凭节点间距、Stirling 或一般增长） |
-| S7 缺口不等式 | 待证关系：\(\mathcal A(T_X,X)>H(X)\)，具体化为 (i) 主项：\(\mathcal A_{\mathrm{main}}/H_{\mathrm{main}}\ge c_0\)（E5 型，\(c_0\) 显式）且主项相消的方式写明；(ii) 超额：\(\mathcal A_{\mathrm{exc}}\ge c\,\mathcal S(X)\mathcal B(X)\)；(iii) 误差：\(|\mathcal A_{\mathrm{round}}|+H_{\mathrm{err}}<c\,\mathcal S(X)\mathcal B(X)\)（E6 型） |
+| S4 统一量纲 | **高度单位是自然对数（nat）.** 非零整数 \(N\) 的高度 \(h(N):=\log\lvert N\rvert\)；由算术基本定理，\(\log\lvert N\rvert=\sum_pv_p(N)\log p\)（HAND PROOF，一行）。局部一侧：赋值要求 \(a_p\in\mathbb Z_{\ge0}\)，满足 \(a_p\le v_p(N)\)；总量 \(\mathcal A:=\sum_pa_p\log p\)，单位 nat。\(\mathcal A\)、\(\mathcal A_{\mathrm{main}}\)、\(\mathcal A_{\mathrm{exc}}\)、\(\mathcal A_{\mathrm{round}}\)、\(H\)、\(H_{\mathrm{main}}\)、\(H_{\mathrm{err}}\) 都以 nat 计；S2 的 \(B\)、\(\mathcal B(X)\) 是无量纲的加权素数和，只能经 S5 换成 nat。三种口径分别写明且不混用：单素数赋值 \(a_p\)（整数）；求和量 \(\mathcal A\)（nat）；归一化增益 \(\mathcal A/h(N)\) 或 \(\mathcal A/H\)（无量纲） |
+| S5 换算引理 | **参考分配规则（草案，第一周给出 HAND PROOF）.** 取 \(s\in H\)（层 4）与整数 \(M\ge1\)（须登记所在层与依赖的量），令 \(a_p=\Phi^{\mathrm{ref}}_p(w,M,s):=\lfloor Mw(p)/\log p\rfloor\)（\(p\in P(s)\)），其余 \(a_p=0\)（\(w(p)=\frac{\log p}p\) 时即 R8 命题 8 注释中的 \(k_p=\lfloor M/p\rfloor\)）。须证明：**P1** \(a_p\in\mathbb Z_{\ge0}\)（因 \(w\ge0\)）；**P2** 只有有限多个 \(a_p\ne0\)（\(P(s)\) 有限）；**P3** 精确换算 \(\mathcal A=M\sum_{p\in P(s)}w(p)-R_s\)，\(0\le R_s<\theta_s:=\sum_{p\in P(s)}\log p\)；由 `BandExcess`（\(d=1\)）得 \(\mathcal A\ge\mathcal A_{\mathrm{main}}+\mathcal A_{\mathrm{exc}}+\mathcal A_{\mathrm{round}}\)，其中 \(\mathcal A_{\mathrm{main}}=MB\)，\(\mathcal A_{\mathrm{exc}}=M\mathcal B(X)\)（换算尺度 \(\mathcal S(X)=M\)），\(\mathcal A_{\mathrm{round}}=-R_s\)；**P4** 取整不吞超额的充分条件 \(\theta_s<c\,M\mathcal B(X)\)，即 \(M>\theta_s\,m/(c\,b)\)，并用 Chebyshev 型上界（经典，第一周核对引用）把它写成 \(M\) 关于 \(X,b,m,s\) 的显式条件；**P5** 参数依赖：\(w\)、core 属层 3，\(s\)、\(P(s)\) 属层 4，\(M\) 的层次与依赖须与 S1 兼容。候选若使用其他分配 \(\Phi_p\)，须登记并对它证明 P1–P5；只写数量级 \(\mathcal A_{\mathrm{exc}}\asymp\mathcal S(X)\mathcal B(X)\) 不算换算引理 |
+| S6 高度预算 | **阿基米德上界的登记义务**（本阶段没有候选，所以 S6 冻结的是格式与要求，不是某个具体的上界）：每个候选须写出显式函数 \(H(X)=H_{\mathrm{main}}(X)+H_{\mathrm{err}}(X)\)（nat），并给出 HAND PROOF：对登记的参数范围内一切参数，\(\log\lvert N_X\rvert\le H(X)\)。须写明：(a) \(H\) 依赖的全部参数（\(q,J,b,m,X,M\)、格式、次数、\([K:\mathbb Q]\)、系数界等）；(b) 每个参数的层次，且 \(H\) 只依赖不晚于 \(N_X\) 选定的层（S1）；(c) 机制须符合 E3（Schwarz 型、Siegel 型或 Padé 型，指出具体定理、假设、主项、误差），**不得**仅凭节点间距、Stirling 公式或一般增长估计；(d) 机制不得以张量数据本身作为小性来源（S10 的 CP3） |
+| S7 缺口不等式 | 待证关系：\(\mathcal A(T_X,X)>H(X)\)，具体化为 (i) 主项：\(\mathcal A_{\mathrm{main}}/H_{\mathrm{main}}\ge c_0\)（E5 型，\(c_0\) 显式）且主项相消的方式写明；(ii) 超额：\(\mathcal A_{\mathrm{exc}}\ge c\,\mathcal S(X)\mathcal B(X)\)；(iii) 误差：\(\lvert\mathcal A_{\mathrm{round}}\rvert+H_{\mathrm{err}}<c\,\mathcal S(X)\mathcal B(X)\)（E6 型） |
 | S8 超额进入 | 超额进入非零性或局部下界的位置，且该侧**不能无条件证明**（E4）；若候选不依赖层 3、4 的量，超额无法进入，直接判定不满足 |
-| S9 张量量的代入口径 | 张量给出的赋值下界：对 \(N=N_{K/\mathbb Q}(f(X_T))\)，\(a_p=\deg f\sum_{w\mid p}[K_w:\mathbb Q_p]\,\nu_w(X_T)\)（或以 \(\kappa\) 代 \(\nu\) 得到可证书化的下界）。\(\nu_p,d_p,\Gamma_p\) 等量**只能经此式进入 \(\mathcal A\)**；张量随 \(X\) 变化时，它们是 \(X\) 的函数，不预设 \(O(1)\) |
+| S9 张量量的代入口径 | **归一化.** 一律取 \(v_w(p)=1\)（\(v_w\) 延拓 \(v_p\)，与第二阶段 \(\kappa_L\)、\(\nu_p\) 的约定一致，`Phase2/Week1_Extensions.md` :: 引理 W1.5）；另一归一化 \(\mathrm{ord}_w(\pi_w)=1\) 下系数为剩余次数 \(f_w\)，二者不混用。**强制 HAND PROOF（第一周）**：(a) 范数公式 \(v_p\bigl(N_{K/\mathbb Q}(\alpha)\bigr)=\sum_{w\mid p}[K_w:\mathbb Q_p]\,v_w(\alpha)\)，\(\alpha\in K^\times\)；(b) 对 \(\mathcal O_{K_w}\) 系数张量 \(X\) 与 \(d\) 次整系数半不变式 \(f\)（\(f(X)\ne0\)），定义 \(\nu_w(X):=\inf_fv_w(f(X))/\deg f\)，并证明 \(v_w(f(X))\ge\deg f\,\nu_w(X)\ge\deg f\,\kappa_w(X)\)（前者由定义，后者由引理 W1.5 的论证）；(c) 由 (a)(b) 与 \(v_p(N)\in\mathbb Z\)，\(N=N_{K/\mathbb Q}(f(X))\) 满足 \(v_p(N)\ge a_p:=\bigl\lceil\deg f\sum_{w\mid p}[K_w:\mathbb Q_p]\,\nu_w(X)\bigr\rceil\)。以 \(\kappa_w\) 代 \(\nu_w\) 得到较弱、但可由显式基变换证书化的下界。\(\nu_p,d_p,\Gamma_p\) 等量**只能经此式进入 \(\mathcal A\)**；张量随 \(X\) 变化时，它们是 \(X\) 的函数，不预设 \(O(1)\) |
 | S10 跨素数耦合的准入 | (CP1) 构造依赖层 3 或层 4（否则 S8 不满足）；(CP2) 局部下界不是各素数处由构造本身付费的下界之和（不落入 X6）；(CP3) 有独立于张量数据的阿基米德上界（S6）。三条缺一即不进入 RH 主线 |
 | S11 排除清单 | X1–X6 照用；第一周另写 X7 草案：「局部下界由张量半不变式的值付费」（§5 第五周的否定命题若成立即定稿） |
 
 V0 中「\(\nu_p,d_p,\Gamma_p\) 是 \(O(1)\) 赋值，与 \(X^{-1/2+o(1)}\) 比较」的写法删去：两者单位不同（S2 对 S4），比较须经 S5、S9。
 
+**排版约定.** 表格单元格中的绝对值一律写 `\lvert\,\rvert`，不写竖线 `|`（GitHub 把表格中的 `|` 当作列分隔符；V1 的 S4、S6、S7 因此在网页上被截断）。
+
 ### 3.2 经典数据的冻结（第一周交付，审核后冻结）
 
 | 记号 | 内容（非退化 2×2×2 的草案；其他格式在第四周 4a 另行冻结） |
 |---|---|
-| \(I(T)\) | \(p\)；\(v_p(\mathrm{Det}\,T)\)；\(\mathrm{Det}\,T\) 在 \(\mathbb Q_p^\times/(\mathbb Z_p^\times)^2\) 中的类；三条腿的二元型 \(Q_k(T)\) 模 \(p\) 是否为零（模 \(p\) 秩）；容量 \(\min_xv_p(T_x)\) |
-| \(I^+(T,L)\) | \(I(T)\)；\(e_L\)、\(f_L\)；\(\mathrm{Det}\,T\) 在 \(L^\times/(\mathcal O_L^\times)^2\) 中的类；\(\sigma_{\mathrm{Det}\,T}(L)=\sup_{y\in\mathcal O_L}v(\mathrm{Det}\,T-y^2)\) |
+| \(I(T)\) | \(p\)；\(v_p(\mathrm{Det}\,T)\)；\(\mathrm{Det}\,T\) 在 \(\mathbb Q_p^\times/(\mathbb Z_p^\times)^2\) 中的类（D4）；三条腿的二元型 \(Q_k(T)\)（D1）模 \(p\) 是否为零，即模 \(p\) 秩 \(r_p(T)\)（D2）；容量 \(c_p(T)=\min_xv_p(T_x)\)（D3） |
+| \(I^+(T,L)\) | \(I(T)\)；\(e_L\)、\(f_L\)；\(\mathrm{Det}\,T\) 在 \(L^\times/(\mathcal O_L^\times)^2\) 中的类（D4）；\(\sigma_{\mathrm{Det}\,T}(L)=\sup_{y\in\mathcal O_L}v(\mathrm{Det}\,T-y^2)\in[0,+\infty]\)（D5） |
 | \(I^+_{\mathrm{all}}(T)\) | 整个扩张族上的数据 \(\bigl(I^+(T,L)\bigr)_{L}\)，\(L\) 取遍 \(\bar{\mathbb Q}_p\) 中 \(\mathbb Q_p\) 的有限子扩张 |
 | 等价 | \(T_1\sim T_2\) 若 \(T_2\in G(\mathbb Z_p)\cdot T_1\)（\(G=\prod_k\mathrm{GL}_{n_k}\)）或差一个单位标量；分叉只对不等价的张量计 |
+
+**分量的严格定义（V1.1；第一周对 D1–D6 给出 HAND PROOF，不增加新的不变量）.** 记号：\(L\) 取遍固定代数闭包 \(\bar{\mathbb Q}_p\) 中 \(\mathbb Q_p\) 的有限子扩张；\(v\) 是 \(v_p\) 在 \(L\) 上的唯一延拓（\(v(p)=1\)，取值于 \(\frac1{e_L}\mathbb Z\cup\{+\infty\}\)），约定 \(v(0)=+\infty\)；\(T\in\mathbb Z_p^{2\times2\times2}\)，\(D=\mathrm{Det}\,T\ne0\)；\(G=\mathrm{GL}_2^3\)。
+
+| # | 分量 | 定义与须证明的性质 |
+|---|---|---|
+| D1 | \(Q_k(T)\) | 沿腿 \(k\) 取两个切片 \(A_k,B_k\)（\(x_k=0,1\)，2×2 矩阵），\(Q_k(T)(x,y):=\det(xA_k+yB_k)\)，系数在 \(\mathbb Z_p\) 中的二元二次型（`Phase2/Week3_General.md` §1 的定义）。基变换：对 \(g=(g_1,g_2,g_3)\in G(\mathcal O_L)\)，\(Q_k(gT)=\det g_i\,\det g_j\cdot\bigl(Q_k(T)\circ g_k^{\mathsf T}\bigr)\)（\(\{i,j,k\}=\{1,2,3\}\)；转置与否按切片约定在第一周核定），即腿 \(k\) 做变量替换、另两条腿乘以单位。判别式 \(\mathrm{disc}\,Q_k(T)=D\)（Cayley，经典，第一周核对引用） |
+| D2 | 模 \(p\) 秩 \(r_p(T)\) | 只用 \(Q_k\) 定义，不依赖 \(\bar{\mathbb F}_p\) 上的轨道分类：\(r_p=0\) 若 \(T\equiv0\pmod p\)；\(r_p=1\) 若 \(T\not\equiv0\) 且三个 \(Q_k\equiv0\pmod p\)；\(r_p=2\)（即「秩 \(\ge2\)」）若某个 \(Q_k\not\equiv0\pmod p\)。由 D1，\(r_p\) 在 \(G(\mathbb Z_p)\) 与单位标量下不变；对 \(\mathbb Z_p\) 系数张量，「模 \(\pi_L\)」与「模 \(p\)」给出同一个 \(r_p\) |
+| D3 | 容量 \(c_p(T)\) | \(c_p(T):=\min_xv_p(T_x)\in\mathbb Z_{\ge0}\)；在 \(G(\mathbb Z_p)\) 与单位标量下不变（\(g\)、\(g^{-1}\) 都是整的） |
+| D4 | \(D\) 的类 | \([D]_p\in\mathbb Q_p^\times/(\mathbb Z_p^\times)^2\)，\([D]_L\in L^\times/(\mathcal O_L^\times)^2\)。由 \(\mathrm{Det}(gT)=\prod_k(\det g_k)^2\,\mathrm{Det}\,T\) 与 \(\mathrm{Det}(\lambda T)=\lambda^4\,\mathrm{Det}\,T\)，二者在 \(G(\mathbb Z_p)\) 与单位标量下不变 |
+| D5 | \(\sigma_D(L)\) | \(\sigma_D(L):=\sup_{y\in\mathcal O_L}v(D-y^2)\in[0,+\infty]\)。须证明：(i) \(\sigma_D(L)\ge v(D)\ge0\)（取 \(y=0\)）；(ii) \(\sigma_D(L)=+\infty\) 当且仅当 \(D\) 是 \(L\) 中的平方，此时在 \(y=\sqrt D\in\mathcal O_L\) 处取到；(iii) 否则 \(y\mapsto v(D-y^2)\) 在紧集 \(\mathcal O_L\) 上局部常值且处处有限，所以上确界有限且取到，属于 \(\frac1{e_L}\mathbb Z\)；(iv) \(L\subseteq L'\) 蕴含 \(\sigma_D(L)\le\sigma_D(L')\)；\(L\) 与 \(L'\) 共轭（\(\mathbb Q_p\)-同构）时相等；(v) \(\sigma_{u^2D}(L)=\sigma_D(L)\)（\(u\in\mathcal O_L^\times\)），故 \(\sigma\) 在 \(G(\mathbb Z_p)\) 与单位标量下不变。与第二阶段的 \(U_L(D)=\min(v(D),\sigma_D(L)-2)\) 一致（\(\sigma=+\infty\) 时 \(U_L=v(D)\)） |
+| D6 | \(I^+\) 的比较 | 对同一个 \(L\)：\(I^+(T_1,L)=I^+(T_2,L)\) 指各分量逐项相等（\(e_L,f_L\) 自动相同）。\(I^+_{\mathrm{all}}(T_1)=I^+_{\mathrm{all}}(T_2)\) 指对一切 \(L\) 都相等。不同 \(L\) 之间只比较 \(\sigma\)（D5 (iv)）与 \(e_L,f_L\)，不定义跨域的类比较 |
 
 第一周可以对草案提出增删，须在冻结前说明理由。
 
@@ -108,10 +122,22 @@ V0 中「\(\nu_p,d_p,\Gamma_p\) 是 \(O(1)\) 赋值，与 \(X^{-1/2+o(1)}\) 比�
 | R1 | 经典坍缩 | 已证明候选量由冻结的 \(I\)、\(I^+\) 或 \(I^+_{\mathrm{all}}\) 决定，或候选是经典理论的改写。**含「经典局部数据响应」**：\(I(T_1)=I(T_2)\) 而 \(\kappa_L(T_1)\ne\kappa_L(T_2)\)，但 \(I^+(T_1,L)\ne I^+(T_2,L)\) 且差异已被 \(I^+\) 解释——不计入反坍缩 |
 | R2 | 初步分叉 | \(T_1\not\sim T_2\)，\(I(T_1)=I(T_2)\)，且存在 \(L\) 使 \(I^+(T_1,L)=I^+(T_2,L)\) 而 \(\kappa_L(T_1)\ne\kappa_L(T_2)\)；须写明已检查 \(I^+\) 不能解释该分叉。或 §2 第 6 条意义下的结构定理 |
 | R3 | 经典数据之外的局部结构 | \(I^+_{\mathrm{all}}(T_1)=I^+_{\mathrm{all}}(T_2)\)，且在一族 \(L_n\) 上有可证的结构化响应差异（例如 \(e_{\min}(T_1)\ne e_{\min}(T_2)\)，或差值函数 \(L\mapsto\kappa_L(T_1)-\kappa_L(T_2)\) 的精确形式），并有可证的严格局部增益 |
-| R4 | 可入整数对象 | R3 的增益经 Bridge Spec S9 进入一个显式定义的非零整数 \(N_X\)，满足 S1、S4、S6（赋值下界与 E3 型阿基米德上界都有证明），但 S7 不成立或未证 |
+| R4 | 可入整数对象 | R3（或 §3.3.1 的 Γ-R3）的增益进入一个显式定义的非零整数 \(N_X\)，并满足 Bridge Spec 的 **S1、S4、S5、S6、S8、S9**：参数层次登记；统一量纲；指数分配与换算（P1–P5）；E3 型阿基米德上界有证明；超额进入的位置写明且该侧不能无条件证明；张量量经 S9 代入且赋值下界有证明。**不要求 S7 的最终不等式成立** |
 | R5 | 全局接口 | 满足 Bridge Spec S1–S10（相当于 R8 的 E1–E7）。达到即构成 R8 的重启输入，交 ANTP-RH 的审核程序；**本阶段不预期达到** |
 
 一项候选可以有分层结论（例如「子类 A 为 R1，子类 B 为 R2」），须分别写出。
+
+#### 3.3.1 交互项评级（V1.1 新增；第三周使用）
+
+记 \(\Gamma_L(T,U):=\kappa_L(T\otimes U)-\kappa_L(T)-\kappa_L(U)\)（\(\Gamma_p=\Gamma_{\mathbb Q_p}\)）。交互项分叉的是 \(\Gamma\)，不是单个张量的 \(\kappa_L\)，所以**不直接套用 R2、R3**，另设三档：
+
+| 等级 | 名称 | 判据（手写证明） |
+|---|---|---|
+| Γ-R1 | 交互项坍缩 | 在写定的块类上证明 \(\Gamma_L(T,U)=\Phi\bigl(I^+(T,L),I^+(U,L)\bigr)\) 或 \(\Gamma_p(T,U)=\Phi_p\bigl(I^+_{\mathrm{all}}(T),I^+_{\mathrm{all}}(U)\bigr)\)（B1） |
+| Γ-R2 | **交互项反坍缩** | \(I^+_{\mathrm{all}}(T_1)=I^+_{\mathrm{all}}(T_2)\)，\(I^+_{\mathrm{all}}(U_1)=I^+_{\mathrm{all}}(U_2)\)，而 \(\Gamma_p(T_1,U_1)\ne\Gamma_p(T_2,U_2)\)（B2）。限定：比较只针对**块**的冻结数据；积格式（例如 4×4×4）的经典数据本阶段未冻结，若事后发现积格式的经典不变量解释了该分叉，按停止条件四降为 Γ-R1 |
+| Γ-R3 | 交互项的局部结构 | Γ-R2，且另有 (i) 一族 \(L_n\) 上可证的结构化差异（例如 \(L\mapsto\Gamma_L(T_1,U_1)-\Gamma_L(T_2,U_2)\) 的精确形式）；(ii) 严格局部增益由整基变换**实际取到**（不是 LP 松弛值或理论上界，见 B3） |
+
+Γ-R2 不等于 R2 或 R3，第六周单列。只有 Γ-R3 可以作为 R4 的输入；仅凭 \(\Gamma_p\) 分叉不得称为 R3。
 
 ### 3.4 四步漏斗
 
@@ -119,8 +145,8 @@ V0 中「\(\nu_p,d_p,\Gamma_p\) 是 \(O(1)\) 赋值，与 \(X^{-1/2+o(1)}\) 比�
 |---|---|---|---|
 | 1 RH 缺口 | 代入第一周冻结的 Bridge Spec | 候选写明它在 S5–S10 的哪一项提供输入及口径 | 不进入 RH 主线；仍可作为纯局部研究到第 3 关 |
 | 2 纤维内对照 | 固定 \(I\)、\(I^+\) 或 \(I^+_{\mathrm{all}}\)，排除等价，寻找严格分叉 | 有分叉（搜索证据只记 R0） | 无分叉：不得声称独立信息 |
-| 3 严格证明 | LP 对偶证书、边界退化分析（双探针）、轨道几何、局部表示论或算术几何 | 证明分叉及机制 ⇒ R2、R3；证明坍缩 ⇒ R1 | 只有搜索证据：R0 |
-| 4 全局接口 | 经 S9 进入整数对象，与 S6、S7 比较 | R4 或 R5 | 转入纯局部张量研究 |
+| 3 严格证明 | LP 对偶证书、边界退化分析（双探针）、轨道几何、局部表示论或算术几何 | 证明分叉及机制 ⇒ R2、R3（交互项：Γ-R2、Γ-R3）；证明坍缩 ⇒ R1（Γ-R1） | 只有搜索证据：R0 |
+| 4 全局接口 | 经 S5、S9 进入整数对象，与 S6、S8 核对，再与 S7 比较 | R4 或 R5 | 转入纯局部张量研究 |
 
 ### 3.5 候选筛选记录（每个候选一张）
 
@@ -161,8 +187,8 @@ HAND PROOF / EXACT CERTIFICATE / EXACT EXHAUSTIVE / EXACT SAMPLE / REPORT ONLY�
 2. **定理依赖图**：第一、二阶段的结论，标出审核等级、证据标签、依赖的经典定理与未结案项。
 3. **开放问题表**：W3.8、第一阶段猜想 5.3、W4.11、W4.12、一般格式第二层、\(\kappa^{\mathrm{rad}}\) 与 \(\kappa^\infty\)、C 层。
 4. **§1 的已证事实**写成 HAND PROOF；§1.3 标为背景猜测。
-5. **Bridge Spec**：§3.1 的 S1–S11 全部写定，S5 的换算引理与 S9 的代入式给出手写证明；**未给出统一量纲与归一化，第二至四周不能获得 RH 主线准入**。
-6. **冻结**：§3.2 的 \(I\)、\(I^+\)、\(I^+_{\mathrm{all}}\)、等价关系；§3.3 的 R0–R5。
+5. **Bridge Spec**：§3.1 的 S1–S11 全部写定。强制 HAND PROOF：S4 的高度恒等式；S5 参考分配的 P1–P5（含 P3 的精确换算恒等式与 P4 的显式条件）；S9 的 (a) 范数公式（归一化 \(v_w(p)=1\)）、(b) 半不变式下界、(c) 取上整。S6 写成登记格式。**未给出统一量纲与归一化，第二至四周不能获得 RH 主线准入**。
+6. **冻结**：§3.2 的 \(I\)、\(I^+\)、\(I^+_{\mathrm{all}}\)、等价关系，以及 D1–D6 的手写证明；§3.3 的 R0–R5 与 §3.3.1 的 Γ-R1–Γ-R3。
 7. **筛选记录**：第 2 类一张（只写准入分析）；第 3 类的 S10 条件。
 8. **第一周 C 层**：暂缓独立结论（V0 审核，审批事项 5）；只在依赖图中标为未结案。
 
@@ -186,7 +212,7 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 集合非空（定理 W4.5 给出 \([L:\mathbb Q_p]\le4\) 的 \(L\)），取值为正整数，所以最小值存在且 \(\le4\)。秩 \(\ge2\)、\(p=2\) 时 \(\le2\)（推论 W3.5）。**本定义只用于非退化 2×2×2**，不直接推广到其他格式。
 
 **任务.**
-1. 证明 \(\mathrm{(Col)}\)（对 \(p=2\)、\(p\) 奇分别），或证明一个分叉并按 §3.3 判定 R1（经典局部数据响应）/ R2 / R3。
+1. 证明 \(\mathrm{(Col)}\)，或证明一个分叉并按 §3.3 判定 R1（经典局部数据响应）/ R2 / R3。**\(p=2\) 与 \(p\) 奇分别裁定、分别写结论**（两者的候选 \(F\)、证明工具与前期结果都不同）：一种情形的结论不替代另一种；\(p\) 奇时只证部分素数，按已证的素数集合写结论。
 2. 对 \(\mathcal T_1(p)\) 给出 \(e_{\min}\) 的精确值或上下界；若 \(I^+_{\mathrm{all}}\) 相同而 \(e_{\min}\) 不同，即 R3 候选。
 3. 有限计算只在已审核的归约引理（`Phase2/Week1_Extensions.md` :: 引理 W1.13、`Phase2/Week3_General.md` :: 引理 W3.4）给出的模数内精确穷举；其余 REPORT ONLY。
 
@@ -200,11 +226,16 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 
 | 目标 | 陈述 | 意义 |
 |---|---|---|
-| **B1** 经典数据决定性 | 对写定的块类（例如非退化 2×2×2，\(p=2\)），存在 \(\Phi_p\) 使 \(\Gamma_p(T,U)=\Phi_p\bigl(I^+_{\mathrm{all}}(T),I^+_{\mathrm{all}}(U)\bigr)\) | 坍缩结论（R1） |
-| **B2** 纤维内分叉 | \(I^+_{\mathrm{all}}(T_1)=I^+_{\mathrm{all}}(T_2)\)，\(I^+_{\mathrm{all}}(U_1)=I^+_{\mathrm{all}}(U_2)\)，各对不等价，而 \(\Gamma_p(T_1,U_1)\ne\Gamma_p(T_2,U_2)\) | 反坍缩（R2 或 R3） |
+| **B1** 经典数据决定性 | 对写定的块类（例如非退化 2×2×2，\(p=2\)），存在 \(\Phi_p\) 使 \(\Gamma_p(T,U)=\Phi_p\bigl(I^+_{\mathrm{all}}(T),I^+_{\mathrm{all}}(U)\bigr)\) | 交互项坍缩（Γ-R1） |
+| **B2** 纤维内分叉 | \(I^+_{\mathrm{all}}(T_1)=I^+_{\mathrm{all}}(T_2)\)，\(I^+_{\mathrm{all}}(U_1)=I^+_{\mathrm{all}}(U_2)\)，各对不等价，而 \(\Gamma_p(T_1,U_1)\ne\Gamma_p(T_2,U_2)\) | 交互项反坍缩（Γ-R2）；另证结构化差异与可实现增益才为 Γ-R3（§3.3.1） |
 | **B3** 联合 LP 对偶定理 | 张量积的联合对偶可行域有不能分解为两个单独对偶问题之和的结构，并给出**可实现**的严格增益 | 须严格区分：LP 给出的理论上界或松弛值；整基变换实际达到的下界。二者关系被证明后才称局部能量增益 |
 
 已知部分（§1.2）照用，不重证。W4.11、W4.12 若在所选目标中被用到，须给出证明，不以爬山证据代替。
+
+**选定规则（V1.1）.**
+- 第三周开始时只选**一个**目标，在文档首页写明：块类与素数；目标陈述；**失败判据**（B1：找到同一经典数据下 \(\Gamma\) 不同的一对，或本周期结束时没有证明；B2：本周期结束时没有经手写证明的一对；B3：只得到 LP 松弛值或理论上界，没有可实现的严格增益）；**停止时限**为第三周这一个「提交—审核」周期，不延长。
+- 三个目标不是同一周内可以依次切换的备选任务。本周内**不切换**目标；B1 做不出时，不得未经审核转 B2，再转 B3。失败即按停止条件二提交失败报告；若失败过程中得到另一目标的线索（例如 B1 的反例），只记录，是否列为后续任务由审核决定，且不增加周期。
+- 结果按 §3.3.1 评级（Γ-R1 / Γ-R2 / Γ-R3），不按单张量的 R2、R3 评级。
 
 **交付**：`Phase3/Week3_Interaction.md`、`scripts/phase3_w3_check.py`。
 **停止条件二**：所选目标不能完成，且只有孤立的超可加例子、没有统一定理或可检验分类时，方向 B 记为开放并停止，不扩大搜索规模。
@@ -233,8 +264,15 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
    \[
    N=\prod_{i=1}^r N_{K_i/\mathbb Q}\bigl(f_i(X_i)\bigr)\ne0,
    \]
-   其中 \(K_i\) 为数域；\(X_i\) 是 \(\mathcal O_{K_i}\) 系数张量，由整系数的基本张量（非退化 2×2×2，或第四周冻结的格式）经有限次 \(\otimes\)、\(\oplus\)、限制标量（\(\mathbb Z\) 上的版本，`Phase2/Week4_Interface.md` :: 定理 W4.9 的整体化）与基变换得到；\(f_i\) 是 \(X_i\) 所在格式上的整系数齐次半不变式。\(X_i\)、\(f_i\)、\(r\) 可以依赖 Bridge Spec S1 的任意层（含层 4）。
-3. **封闭引理**（HAND PROOF）：(i) 上述运算把整张量变为整张量，\(\mathcal C\) 对乘积封闭；(ii) 追踪复合后的次数 \(\deg f_i\)、权、\(\otimes\)、\(\oplus\)、限制标量下格式与半不变式次数的变化；(iii) 取范数的次数因子：\(v_p\bigl(N_{K/\mathbb Q}(\alpha)\bigr)=\sum_{w\mid p}[K_w:\mathbb Q_p]\,v_w(\alpha)\)（\(v_w(p)=1\)）；(iv) 由此得 S9 的代入式 \(a_p(N)=\sum_i\deg f_i\sum_{w\mid p}[K_{i,w}:\mathbb Q_p]\,\nu_w(X_i)\le v_p(N)\)。
+   其中 \(K_i\) 为数域；\(X_i\) 是 \(\mathcal O_{K_i}\) 系数张量，由整系数的基本张量（非退化 2×2×2，或第四周冻结的格式）经有限次 \(\otimes\)、\(\oplus\)、限制标量与基变换得到；\(f_i\) 是 \(X_i\) 所在格式上的整系数齐次半不变式。\(X_i\)、\(f_i\)、\(r\) 可以依赖 Bridge Spec S1 的任意层（含层 4）。
+   - **基变换只允许整系数环上的可逆变换** \(g\in\prod_k\mathrm{GL}_{n_k}(\mathcal O_{K_i})\)（\(g\) 与 \(g^{-1}\) 都是整的）。本阶段**不允许分母**；含分母的变换不属于 \(\mathcal C\)，若以后要纳入，须另立条款写明允许的分母及其局部赋值成本，并重新证明封闭引理。
+   - **限制标量**在第五周先给出完整定义（\(\mathbb Z\) 上的版本，例如经 \(\mathcal O_K\) 的结构张量 \(S_K\) 作张量积，取定整基），写明它作用于哪类张量、得到什么格式。`Phase2/Week4_Interface.md` :: 定理 W4.9 只是局部的能量不等式（且只对 Eisenstein 生成的完全分歧扩张），**不是**半不变式的封闭性证明，只作为前置结果引用。
+3. **封闭引理**（HAND PROOF；**是本周真正的数学任务，不预先视为已解决**）：
+   - (i) 整性：\(\otimes\)、\(\oplus\)、限制标量、\(\prod\mathrm{GL}_{n_k}(\mathcal O_{K_i})\) 基变换把整张量变为整张量；\(\mathcal C\) 对乘积封闭。
+   - (ii) 格式与半不变式：逐项写出每种运算后的格式；对限制标量，须证明 (a) 新格式；(b) 原格式的整系数半不变式是否诱导新格式上的**整系数**半不变式（给出构造或反例）；(c) 诱导后的次数、权（特征 \(\chi(g)=\prod_k\det(g_k)^{d/n_k}\) 的指数）与局部赋值如何变化；(d) 取范数后，局部赋值下界如何对应到全局整数 \(N\) 的 \(v_p(N)\) 与 \(\log\lvert N\rvert\)。\(\otimes\)、\(\oplus\) 同样写出 (a)–(c)。
+   - (iii) 取范数的次数因子：\(v_p\bigl(N_{K/\mathbb Q}(\alpha)\bigr)=\sum_{w\mid p}[K_w:\mathbb Q_p]\,v_w(\alpha)\)（\(v_w(p)=1\)，即 S9 (a)）。
+   - (iv) 由此得 S9 的代入式 \(a_p(N)=\sum_i\bigl\lceil\deg f_i\sum_{w\mid p}[K_{i,w}:\mathbb Q_p]\,\nu_w(X_i)\bigr\rceil\le v_p(N)\)。
+   - **若某种运算的封闭性证不出或不成立**，把它从 \(\mathcal C\) 中删去，否定命题只对缩小后的类陈述，并在文档首页写明删去了什么、为什么。
 4. **否定命题**（预期形式，须证明后才定稿为 X7）：对 \(\mathcal C\) 的**每一个**元素，张量数据给出的局部下界 \(\mathcal A_{\mathrm{tens}}(N)=\sum_pa_p(N)\log p\le\log|N|\)；张量数据不给出 \(\log|N|\) 的任何上界。所以 \(\mathcal C\) 中的候选要满足 S7，其阿基米德上界 S6 必须来自 \(\mathcal C\) 之外的 E3 型机制。须说明此命题为什么对 \(\mathcal C\) 全体成立（经封闭引理对一切元素统一成立），而不只针对某个写法；并写明 \(\mathcal C\) **之外**的哪些构造不受它约束。
 5. **第 5 类对照**：张量的阿基米德极小范数（Kempf–Ness）与 \(p\)-进能量合成的高度属于哪个经典理论（核对文献后再定措辞），它能否提供 E3 意义下的独立小性。只写对照，不设研究任务。
 
@@ -274,6 +312,8 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 - 不研究谱几何、非交换几何、统计物理；不引入 von Neumann 熵、KMS 状态、配分函数作为研究对象。
 - 不把反坍缩写成局部增益，不把局部增益写成全局增益；不把任何结果写成 RH 进展。
 - 不为五类构造分别开研发任务；不放宽冻结的定义。
+- 不扩大第三阶段的范围：V1.1 之后不新增方向、不新增计算任务（V1 审核）。
+- 不把第二、三周发现的局部张量结构称为 RH 研究进展；只有经过第五周的整数对象、赋值下界与独立高度上界三重检验，才讨论是否接近 RH 的证明接口。
 
 ## 8. 风险
 
@@ -292,7 +332,7 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 
 | 周 | 文档 | 脚本 |
 |---|---|---|
-| 计划 | `Plan/Phase3.md`、`Audit/Phase3_PlanGuidance.md`、`Audit/Phase3_PlanReview.md` | — |
+| 计划 | `Plan/Phase3.md`、`Audit/Phase3_PlanGuidance.md`、`Audit/Phase3_PlanReview.md`、`Audit/Phase3_PlanV1_Review.md` | — |
 | 第一周 | `Phase3/Week1_Foundations.md`（含 Bridge Spec） | — |
 | 第二周 | `Phase3/Week2_Response.md` | `scripts/phase3_w2_check.py` |
 | 第三周 | `Phase3/Week3_Interaction.md` | `scripts/phase3_w3_check.py` |
@@ -304,15 +344,34 @@ e_{\min}(T)=\min\bigl\{e(L/\mathbb Q_p):\ [L:\mathbb Q_p]<\infty,\ \kappa_L(T)=\
 
 ## 10. 审批记录与待定事项
 
-| 事项 | V0 审核裁定 | V1 状态 |
-|---|---|---|
-| 1. 第二阶段 ATG 对接路线结束 | 同意 | 写入头部「定位」 |
-| 2. 冻结 \(I,I^+\) 与 R0–R5 | 修订后同意 | §3.2 增加 \(I^+_{\mathrm{all}}\)；§3.3 统一数据标准；待审核 |
-| 3. 第二、三周主问题 | 修订后同意 | 第二周 \(\mathrm{(Col)}\)；第三周 B1/B2/B3；待审核 |
-| 4. 第五周只做需求设计，不重启 R8 | 同意 | Bridge Spec 移到第一周；第五周只代入与构造类否定 |
-| 5. 第一周 C 层结案 | 暂缓独立结论 | §1.3 改为背景猜测 |
+| 事项 | V0 审核裁定 | V1 审核 | V1.1 状态 |
+|---|---|---|---|
+| 1. 第二阶段 ATG 对接路线结束 | 同意 | — | 头部「定位」 |
+| 2. 冻结 \(I,I^+\) 与 R0–R5 | 修订后同意 | 基本解决；R4 缺 S5、S8；\(I^+\) 分量须严格定义 | §3.2 D1–D6；§3.3 R4；待最终启动审核 |
+| 3. 第二、三周主问题 | 修订后同意 | 第二周通过（两种素数情形分别裁定）；第三周须补交互项评级与选定规则 | §5 第二周；§3.3.1；§5 第三周；待最终启动审核 |
+| 4. 第五周只做需求设计，不重启 R8 | 同意 | 通过；封闭引理须补强 | §5 第五周；待最终启动审核 |
+| 5. 第一周 C 层结案 | 暂缓独立结论 | — | §1.3 背景猜测 |
+| 6. Bridge Spec | — | 基本解决；S5、S9 须做实；S4、S6 须核实原文 | §3.1；待最终启动审核 |
+| 7. 第一周启动 | — | **暂不批准** | 待最终启动审核 |
 
-## 11. V0 → V1 修订记录
+## 11. 修订记录
+
+### V1 → V1.1（V1 审核 A−，有条件通过）
+
+| 意见 | 修订 | 位置 |
+|---|---|---|
+| 启动前 1：R4 增加 S5、S8 | R4 改为要求 S1、S4、S5、S6、S8、S9，明确不要求 S7；R5 仍为 S1–S10；漏斗第 4 关同步 | §3.3、§3.4 |
+| 启动前 2：B2 的交互项评级 | 新增 §3.3.1：Γ-R1（交互项坍缩）、Γ-R2（交互项反坍缩）、Γ-R3（另需结构化差异与可实现增益）；Γ-R2 不等于 R2、R3；只有 Γ-R3 可作 R4 输入；积格式经典数据未冻结的限定 | §3.3.1、§5 第三周 |
+| 启动前 3：\(\mathcal C\) 的封闭证明要求 | 基变换限定为 \(\prod_k\mathrm{GL}_{n_k}(\mathcal O_{K_i})\)，不允许分母；限制标量须先给定义并证明格式、诱导半不变式、次数/权/局部赋值、取范数后的对应四项；W4.9 只是前置结果；证不出的运算从 \(\mathcal C\) 删去 | §5 第五周 |
+| 启动前 4：\(I^+\) 分量的严格定义 | D1–D6：\(Q_k\) 与基变换行为、模 \(p\) 秩（只用 \(Q_k\) 定义）、容量、\(\mathrm{Det}\) 的类、\(\sigma_D(L)\)（\(v(0)=+\infty\)，取值 \([0,+\infty]\)，\(+\infty\) 当且仅当 \(D\) 在 \(L\) 中是平方，有限时取到，随 \(L\) 单调、共轭不变）、\(I^+\) 的比较方式；不增加新不变量 | §3.2 |
+| 启动前 5：S4、S6 与版本一致性 | S4、S6、S7 的竖线在 GitHub 表格中被当作列分隔符，单元格被截断，改用 `\lvert\,\rvert` 并加排版约定；S4 规定高度单位为 nat；S6 改为显式上界的登记义务（参数、层次、E3 机制、不以张量数据为小性来源）；版本核对结果写入头部 | 头部、§3.1 |
+| 1 之 S5 | 参考分配 \(\Phi^{\mathrm{ref}}_p=\lfloor Mw(p)/\log p\rfloor\)（\(p\in P(s)\)）与 P1–P5；P3 精确换算 \(\mathcal A=M\sum_{P(s)}w-R_s\)，\(0\le R_s<\theta_s\)；P4 条件 \(M>\theta_s m/(cb)\) | §3.1 S5 |
+| 1 之 S9 | 归一化 \(v_w(p)=1\)（不与 \(\mathrm{ord}_w\) 混用）；范数公式、半不变式下界、取上整为强制 HAND PROOF | §3.1 S9、§5 第一周 |
+| 3：\(\mathrm{(Col)}\) | \(p=2\) 与 \(p\) 奇分别裁定、分别写结论 | §5 第二周 |
+| 5：第三周选定规则 | 选定时写失败判据与停止时限；周内不切换；切换须经审核且不增加周期 | §5 第三周 |
+| 战略 | 不扩大范围；局部结构不称 RH 进展 | §7 |
+
+### V0 → V1
 
 | 意见 | 修订 | 位置 |
 |---|---|---|
